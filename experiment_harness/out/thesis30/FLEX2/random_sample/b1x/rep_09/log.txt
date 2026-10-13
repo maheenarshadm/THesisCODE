@@ -1,0 +1,81 @@
+
+=== 2026-09-29T07:36:56 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b1x\rep_09 FLEX2 random_sample 1 9 1009 301532
+Traceback (most recent call last):
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 1018, in <module>
+    job_search(d, cs, setup, int(k), int(rep), int(seed), int(budget))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 243, in job_search
+    archive, history, population = _run_algorithm(setup, records, case_study, budget, seed, trace)
+                                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 208, in _run_algorithm
+    return random_sampling.run_random_sampling(records, case_study, max_evaluations=budget,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                               rng=rng, trace=trace)
+                                               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\random_sampling.py", line 132, in run_random_sampling
+    update_archive(_random_individual(base, records, case_study, table_cache, rng))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\random_sampling.py", line 95, in _random_individual
+    apply_mutation(r, candidate, focal_maps[rid], scenario, var_name, node, value,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   genome.get(var_name), owner_id=rid)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\mutation.py", line 1205, in apply_mutation
+    touched = _apply_row_count_mutation(node, value, candidate, scenario, current, focal, owner_id=owner_id)
+  File "D:\maheen\THesisCODE\generator\mutation.py", line 1154, in _apply_row_count_mutation
+    row = _row_from_filter_conjuncts(node.get('filter_text'), scenario, owner_id,
+                                      candidate, focal, self_table, table=table)
+  File "D:\maheen\THesisCODE\generator\mutation.py", line 921, in _row_from_filter_conjuncts
+    outer_val = _construct_subquery_parent(m_sub, candidate, focal, scenario, self_table, owner_id=owner_id)
+  File "D:\maheen\THesisCODE\generator\candidate.py", line 529, in _construct_subquery_parent
+    inner_row[select_col] = _fresh_id_value(candidate, inner_table, select_col)
+                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\candidate.py", line 453, in _fresh_id_value
+    if isinstance(value(r), (int, float)) and not isinstance(value(r), bool)}
+                  ~~~~~^^^
+  File "D:\maheen\THesisCODE\generator\candidate.py", line 451, in value
+    return next((v for k, v in r.items() if k.upper() == column.upper()), None)
+KeyboardInterrupt
+
+=== 2026-09-29T12:58:04 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b1x\rep_09 FLEX2 random_sample 1 9 1009 301532
+search done: 301532/301532 evaluations, 3916 iterations, 60/77 records claimed, 1399.6s
+
+=== 2026-09-29T13:21:24 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b1x\rep_09 FLEX2 full
+full validation: 36 distinct individuals (36 in archive, 0 in final)
+  individual 1/36: 35 rule(s)
+  individual 2/36: 31 rule(s)
+  individual 3/36: 33 rule(s)
+  individual 4/36: 37 rule(s)
+  individual 5/36: 10 rule(s)
+  individual 6/36: 35 rule(s)
+  individual 7/36: 33 rule(s)
+  individual 8/36: 32 rule(s)
+  individual 9/36: 34 rule(s)
+  individual 10/36: 37 rule(s)
+  individual 11/36: 32 rule(s)
+  individual 12/36: 32 rule(s)
+  individual 13/36: 30 rule(s)
+  individual 14/36: 32 rule(s)
+  individual 15/36: 31 rule(s)
+  individual 16/36: 34 rule(s)
+  individual 17/36: 36 rule(s)
+  individual 18/36: 37 rule(s)
+  individual 19/36: 27 rule(s)
+  individual 20/36: 33 rule(s)
+  individual 21/36: 35 rule(s)
+  individual 22/36: 33 rule(s)
+  individual 23/36: 33 rule(s)
+  individual 24/36: 35 rule(s)
+  individual 25/36: 29 rule(s)
+  individual 26/36: 32 rule(s)
+  individual 27/36: 32 rule(s)
+  individual 28/36: 33 rule(s)
+  individual 29/36: 35 rule(s)
+  individual 30/36: 32 rule(s)
+  individual 31/36: 34 rule(s)
+  individual 32/36: 35 rule(s)
+  individual 33/36: 36 rule(s)
+  individual 34/36: 35 rule(s)
+  individual 35/36: 31 rule(s)
+  individual 36/36: 30 rule(s)
+validated: archive 47, final -, union 47 of 50 in-scope rules; suite size {'archive': {'pool': 36, 'greedy': 5, 'min': 5, 'optimal': True}, 'union': {'pool': 36, 'greedy': 5, 'min': 5, 'optimal': True}} (0 errors, 369.9s)

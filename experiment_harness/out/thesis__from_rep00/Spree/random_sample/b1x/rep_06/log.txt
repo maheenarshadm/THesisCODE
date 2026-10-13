@@ -1,0 +1,16 @@
+
+=== 2026-09-27T08:49:24 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\Spree\random_sample\b1x\rep_06 Spree random_sample 1 6 1006 86297
+search done: 86297/86297 evaluations, 3922 iterations, 16/22 records claimed, 81.4s
+
+=== 2026-09-27T08:50:46 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\Spree\random_sample\b1x\rep_06 Spree full
+full validation: 9 distinct individuals (9 in archive, 0 in final)
+  individual 1/9: 13 rule(s)
+  individual 2/9: 14 rule(s)
+  individual 3/9: 13 rule(s)
+  individual 4/9: 12 rule(s)
+  individual 5/9: 13 rule(s)
+  individual 6/9: 14 rule(s)
+  individual 7/9: 15 rule(s)
+  individual 8/9: 16 rule(s)
+  individual 9/9: 12 rule(s)
+validated: archive 16, final -, union 16 of 21 in-scope rules; suite size {'archive': {'pool': 9, 'greedy': 1, 'min': 1, 'optimal': True}, 'union': {'pool': 9, 'greedy': 1, 'min': 1, 'optimal': True}} (0 errors, 1.8s)

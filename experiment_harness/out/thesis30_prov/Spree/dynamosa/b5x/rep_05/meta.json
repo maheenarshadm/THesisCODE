@@ -1,0 +1,41 @@
+{
+  "case_study": "Spree",
+  "setup": "dynamosa",
+  "budget_multiplier": 5,
+  "rep": 5,
+  "seed": 5005,
+  "budget_evaluations": 431485,
+  "evaluations_used": 431485,
+  "stopped_because": "budget",
+  "iterations": 202,
+  "population_size": 30,
+  "runtime_seconds": 121.67,
+  "claimed_records_archive": 21,
+  "finished_at": "2026-09-27T08:45:02",
+  "distinct_individuals_validated": 28,
+  "archive_individuals_validated": 16,
+  "final_individuals_validated": 12,
+  "validation_mode": "full",
+  "suite_size": {
+    "archive": {
+      "pool": 16,
+      "greedy": 7,
+      "min": 7,
+      "optimal": true
+    },
+    "final": {
+      "pool": 12,
+      "greedy": 1,
+      "min": 1,
+      "optimal": true
+    },
+    "union": {
+      "pool": 28,
+      "greedy": 2,
+      "min": 2,
+      "optimal": true
+    }
+  },
+  "validation_errors": [],
+  "validation_seconds": 4.9
+}

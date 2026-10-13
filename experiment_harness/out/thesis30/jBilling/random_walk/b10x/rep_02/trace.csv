@@ -1,0 +1,18 @@
+evaluations,record_id
+1,jBilling::Invoice Overdue Check::Decision_InvoiceOverdue_Rule_1
+3,jBilling::Ageing Step Advancement::Decision_AgeingStepAdvancement_Rule_1
+5,jBilling::Ageing Status Change Order Action::Decision_AgeingStatusChangeOrderAction_Rule_4
+6,jBilling::Ageing Step Config Validation::Decision_AgeingStepConfigValidation_Rule_1
+9,jBilling::Currency Exchange Rate Source::Decision_CurrencyExchangeRateSource_Rule_2
+14,jBilling::Blacklist Filter Enabled::Decision_BlacklistFilterEnabled_Rule_1
+15,jBilling::Cycle Start Source::Decision_CycleStartSource_Rule_1
+19,jBilling::Tax Calculation Mode::Decision_TaxCalculationMode_Rule_1
+640,jBilling::Tax Calculation Mode::Decision_TaxCalculationMode_Rule_2
+870,jBilling::Currency Exchange Rate Source::Decision_CurrencyExchangeRateSource_Rule_3
+991,jBilling::Order Period Already Invoiced::Decision_OrderPeriodAlreadyInvoiced_Rule_1
+1778,jBilling::Tax Calculation Needed::Decision_TaxCalculationNeeded_Rule_2
+2476,jBilling::Cycle Start Source::Decision_CycleStartSource_Rule_2
+2504,jBilling::Ageing Step Advancement::Decision_AgeingStepAdvancement_Rule_2
+2592,jBilling::Order Period Already Invoiced::Decision_OrderPeriodAlreadyInvoiced_Rule_2
+3327,jBilling::Ageing Step Config Validation::Decision_AgeingStepConfigValidation_Rule_2
+6217,jBilling::Cycle Start Source::Decision_CycleStartSource_Rule_3

@@ -1,0 +1,33 @@
+
+=== 2026-09-27T00:25:40 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\jBilling\dynamosa\b10x\rep_05 jBilling dynamosa 10 5 10005 789700
+search done: 789700/789700 evaluations, 406 iterations, 19/20 records claimed, 208.0s
+
+=== 2026-09-27T00:29:09 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\jBilling\dynamosa\b10x\rep_05 jBilling full
+full validation: 26 distinct individuals (12 in archive, 14 in final)
+  individual 1/26: 12 rule(s)
+  individual 2/26: 13 rule(s)
+  individual 3/26: 12 rule(s)
+  individual 4/26: 17 rule(s)
+  individual 5/26: 12 rule(s)
+  individual 6/26: 12 rule(s)
+  individual 7/26: 16 rule(s)
+  individual 8/26: 12 rule(s)
+  individual 9/26: 14 rule(s)
+  individual 10/26: 14 rule(s)
+  individual 11/26: 12 rule(s)
+  individual 12/26: 13 rule(s)
+  individual 13/26: 17 rule(s)
+  individual 14/26: 17 rule(s)
+  individual 15/26: 17 rule(s)
+  individual 16/26: 17 rule(s)
+  individual 17/26: 17 rule(s)
+  individual 18/26: 17 rule(s)
+  individual 19/26: 17 rule(s)
+  individual 20/26: 17 rule(s)
+  individual 21/26: 17 rule(s)
+  individual 22/26: 17 rule(s)
+  individual 23/26: 17 rule(s)
+  individual 24/26: 17 rule(s)
+  individual 25/26: 17 rule(s)
+  individual 26/26: 17 rule(s)
+validated: archive 18, final 17, union 18 of 20 in-scope rules; suite size {'archive': {'pool': 12, 'greedy': 2, 'min': 2, 'optimal': True}, 'final': {'pool': 14, 'greedy': 1, 'min': 1, 'optimal': True}, 'union': {'pool': 26, 'greedy': 2, 'min': 2, 'optimal': True}} (0 errors, 6.2s)

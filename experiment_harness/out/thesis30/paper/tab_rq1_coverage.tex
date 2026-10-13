@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Mean Verified Rule Coverage (\%) over 30 Runs - RQ1, RQ2}
+\label{tab:rq1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|cccc|cccc|cccc|}
+\hline
+\multirow{2}{*}{\textbf{Case study}} & \multicolumn{4}{c|}{\textbf{Budget $1B$}} & \multicolumn{4}{c|}{\textbf{Budget $5B$}} & \multicolumn{4}{c|}{\textbf{Budget $10B$}} \\
+\cline{2-13}
+ & BRIDGE & GM & GS & SR & BRIDGE & GM & GS & SR & BRIDGE & GM & GS & SR \\
+\hline
+C01 FLEX2 & \textbf{98.00} & 88.33 & 94.00 & 28.48$^{\dagger}$ & \textbf{98.00} & 91.00 & 93.93 & 38.83$^{\dagger}$ & \textbf{98.00} & 91.80 & 93.93 & 42.48$^{\dagger}$ \\
+C02 jBilling & \textbf{90.00} & 85.00 & 85.00 & 75.00 & \textbf{90.00} & 85.00 & 85.00 & 75.00 & \textbf{90.00} & 85.00 & 85.00 & 75.00 \\
+C03 OpenMRS & \textbf{96.36} & 95.88 & \textbf{96.36} & 52.85$^{\dagger}$ & \textbf{96.36} & \textbf{96.36} & \textbf{96.36} & 53.35$^{\dagger}$ & \textbf{96.36} & \textbf{96.36} & \textbf{96.36} & 54.04$^{\dagger}$ \\
+C04 Spree & \textbf{99.05} & 76.19 & 76.19 & 76.19 & \textbf{98.89} & 76.19 & 76.19 & 76.19 & \textbf{98.57} & 76.19 & 76.19 & 76.19 \\
+\hline
+\textbf{Aggregated} & \textbf{96.44} & 88.97 & 91.10 & 50.90$^{\dagger}$ & \textbf{96.42} & 90.07 & 91.07 & 54.63$^{\dagger}$ & \textbf{96.37} & 90.34 & 91.07 & 56.14$^{\dagger}$ \\
+\hline
+\textbf{Non-trivial rules} & \textbf{98.67} & 26.00 & 46.67 & 33.33$^{\dagger}$ & \textbf{98.44} & 36.67 & 46.44 & 34.71$^{\dagger}$ & \textbf{98.00} & 39.33 & 46.44 & 35.40$^{\dagger}$ \\
+\hline
+\end{tabular}}
+\\[2pt]
+\footnotesize{Aggregated: verified rules of all four case studies. Non-trivial rules: coverage of the rules that BRIDGE, GM and GS do not all verify in every run, excluding the rules none of them verifies. Best value per case study and budget in bold. $^{\dagger}$ Based on 29 runs for SR in FLEX2 and OpenMRS.}
+\end{table*}

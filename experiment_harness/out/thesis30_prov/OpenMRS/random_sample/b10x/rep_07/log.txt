@@ -1,0 +1,23 @@
+
+=== 2026-09-27T11:28:20 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\OpenMRS\random_sample\b10x\rep_07 OpenMRS random_sample 10 7 10007 2079200
+search done: 2079200/2079200 evaluations, 37803 iterations, 48/55 records claimed, 2647.1s
+
+=== 2026-09-27T12:12:29 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\OpenMRS\random_sample\b10x\rep_07 OpenMRS full
+full validation: 16 distinct individuals (16 in archive, 0 in final)
+  individual 1/16: 27 rule(s)
+  individual 2/16: 35 rule(s)
+  individual 3/16: 36 rule(s)
+  individual 4/16: 33 rule(s)
+  individual 5/16: 36 rule(s)
+  individual 6/16: 36 rule(s)
+  individual 7/16: 38 rule(s)
+  individual 8/16: 34 rule(s)
+  individual 9/16: 34 rule(s)
+  individual 10/16: 35 rule(s)
+  individual 11/16: 34 rule(s)
+  individual 12/16: 36 rule(s)
+  individual 13/16: 29 rule(s)
+  individual 14/16: 39 rule(s)
+  individual 15/16: 35 rule(s)
+  individual 16/16: 38 rule(s)
+validated: archive 53, final -, union 53 of 55 in-scope rules; suite size {'archive': {'pool': 16, 'greedy': 6, 'min': 5, 'optimal': True}, 'union': {'pool': 16, 'greedy': 6, 'min': 5, 'optimal': True}} (0 errors, 22.5s)

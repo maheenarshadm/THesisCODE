@@ -1,0 +1,75 @@
+{
+  "archive": {
+    "pool": 70,
+    "greedy": 10,
+    "min": 9,
+    "optimal": true,
+    "min_members": [
+      15,
+      24,
+      38,
+      39,
+      42,
+      47,
+      64,
+      65,
+      69
+    ],
+    "greedy_members": [
+      7,
+      8,
+      15,
+      22,
+      38,
+      39,
+      42,
+      64,
+      65,
+      69
+    ]
+  },
+  "final": {
+    "pool": 30,
+    "greedy": 6,
+    "min": 6,
+    "optimal": true,
+    "min_members": [
+      75,
+      77,
+      85,
+      91,
+      93,
+      96
+    ],
+    "greedy_members": [
+      75,
+      77,
+      85,
+      91,
+      93,
+      96
+    ]
+  },
+  "union": {
+    "pool": 100,
+    "greedy": 6,
+    "min": 6,
+    "optimal": true,
+    "min_members": [
+      24,
+      35,
+      75,
+      85,
+      91,
+      96
+    ],
+    "greedy_members": [
+      24,
+      35,
+      75,
+      85,
+      91,
+      96
+    ]
+  }
+}

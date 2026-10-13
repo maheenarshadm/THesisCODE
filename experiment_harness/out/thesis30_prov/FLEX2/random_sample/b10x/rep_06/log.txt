@@ -1,0 +1,38 @@
+
+=== 2026-09-28T10:50:00 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b10x\rep_06 FLEX2 random_sample 10 6 10006 3015320
+
+=== 2026-09-28T15:52:02 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b10x\rep_06 FLEX2 random_sample 10 6 10006 3015320
+search done: 3015320/3015320 evaluations, 39160 iterations, 60/77 records claimed, 16562.7s
+
+=== 2026-09-28T20:28:05 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b10x\rep_06 FLEX2 full
+full validation: 29 distinct individuals (29 in archive, 0 in final)
+  individual 1/29: 36 rule(s)
+  individual 2/29: 40 rule(s)
+  individual 3/29: 37 rule(s)
+  individual 4/29: 34 rule(s)
+  individual 5/29: 10 rule(s)
+  individual 6/29: 35 rule(s)
+  individual 7/29: 37 rule(s)
+  individual 8/29: 33 rule(s)
+  individual 9/29: 33 rule(s)
+  individual 10/29: 35 rule(s)
+  individual 11/29: 32 rule(s)
+  individual 12/29: 36 rule(s)
+  individual 13/29: 33 rule(s)
+  individual 14/29: 30 rule(s)
+  individual 15/29: 35 rule(s)
+  individual 16/29: 37 rule(s)
+  individual 17/29: 34 rule(s)
+  individual 18/29: 34 rule(s)
+  individual 19/29: 31 rule(s)
+  individual 20/29: 33 rule(s)
+  individual 21/29: 36 rule(s)
+  individual 22/29: 34 rule(s)
+  individual 23/29: 31 rule(s)
+  individual 24/29: 35 rule(s)
+  individual 25/29: 33 rule(s)
+  individual 26/29: 31 rule(s)
+  individual 27/29: 39 rule(s)
+  individual 28/29: 34 rule(s)
+  individual 29/29: 38 rule(s)
+validated: archive 47, final -, union 47 of 50 in-scope rules; suite size {'archive': {'pool': 29, 'greedy': 5, 'min': 4, 'optimal': True}, 'union': {'pool': 29, 'greedy': 5, 'min': 4, 'optimal': True}} (0 errors, 382.7s)

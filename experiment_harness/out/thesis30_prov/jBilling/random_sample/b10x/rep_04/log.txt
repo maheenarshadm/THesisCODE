@@ -1,0 +1,17 @@
+
+=== 2026-09-27T00:25:00 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\jBilling\random_sample\b10x\rep_04 jBilling random_sample 10 4 10004 789700
+search done: 789700/789700 evaluations, 39485 iterations, 17/20 records claimed, 504.3s
+
+=== 2026-09-27T00:33:24 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\jBilling\random_sample\b10x\rep_04 jBilling full
+full validation: 10 distinct individuals (10 in archive, 0 in final)
+  individual 1/10: 12 rule(s)
+  individual 2/10: 14 rule(s)
+  individual 3/10: 14 rule(s)
+  individual 4/10: 13 rule(s)
+  individual 5/10: 14 rule(s)
+  individual 6/10: 16 rule(s)
+  individual 7/10: 15 rule(s)
+  individual 8/10: 14 rule(s)
+  individual 9/10: 17 rule(s)
+  individual 10/10: 14 rule(s)
+validated: archive 17, final -, union 17 of 20 in-scope rules; suite size {'archive': {'pool': 10, 'greedy': 1, 'min': 1, 'optimal': True}, 'union': {'pool': 10, 'greedy': 1, 'min': 1, 'optimal': True}} (0 errors, 1.9s)

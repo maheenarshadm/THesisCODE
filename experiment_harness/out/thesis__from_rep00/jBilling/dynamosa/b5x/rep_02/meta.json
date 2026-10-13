@@ -1,0 +1,41 @@
+{
+  "case_study": "jBilling",
+  "setup": "dynamosa",
+  "budget_multiplier": 5,
+  "rep": 2,
+  "seed": 5002,
+  "budget_evaluations": 394850,
+  "evaluations_used": 394850,
+  "stopped_because": "budget",
+  "iterations": 203,
+  "population_size": 30,
+  "runtime_seconds": 101.63,
+  "claimed_records_archive": 19,
+  "finished_at": "2026-09-27T00:17:38",
+  "distinct_individuals_validated": 27,
+  "archive_individuals_validated": 12,
+  "final_individuals_validated": 15,
+  "validation_mode": "full",
+  "suite_size": {
+    "archive": {
+      "pool": 12,
+      "greedy": 2,
+      "min": 2,
+      "optimal": true
+    },
+    "final": {
+      "pool": 15,
+      "greedy": 1,
+      "min": 1,
+      "optimal": true
+    },
+    "union": {
+      "pool": 27,
+      "greedy": 2,
+      "min": 2,
+      "optimal": true
+    }
+  },
+  "validation_errors": [],
+  "validation_seconds": 4.3
+}

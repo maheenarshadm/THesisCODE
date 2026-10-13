@@ -1,0 +1,35 @@
+{
+  "case_study": "OpenMRS",
+  "setup": "random_sample",
+  "budget_multiplier": 5,
+  "rep": 3,
+  "seed": 5003,
+  "budget_evaluations": 1039600,
+  "evaluations_used": 1039600,
+  "stopped_because": "budget",
+  "iterations": 18901,
+  "population_size": null,
+  "runtime_seconds": 1320.76,
+  "claimed_records_archive": 48,
+  "finished_at": "2026-09-27T10:50:23",
+  "distinct_individuals_validated": 11,
+  "archive_individuals_validated": 11,
+  "final_individuals_validated": null,
+  "validation_mode": "full",
+  "suite_size": {
+    "archive": {
+      "pool": 11,
+      "greedy": 6,
+      "min": 5,
+      "optimal": true
+    },
+    "union": {
+      "pool": 11,
+      "greedy": 6,
+      "min": 5,
+      "optimal": true
+    }
+  },
+  "validation_errors": [],
+  "validation_seconds": 18.2
+}

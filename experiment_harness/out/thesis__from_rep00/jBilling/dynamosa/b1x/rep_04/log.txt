@@ -1,0 +1,25 @@
+
+=== 2026-09-27T00:22:21 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\jBilling\dynamosa\b1x\rep_04 jBilling dynamosa 1 4 1004 78970
+search done: 78970/78970 evaluations, 39 iterations, 19/20 records claimed, 18.1s
+
+=== 2026-09-27T00:22:39 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\jBilling\dynamosa\b1x\rep_04 jBilling full
+full validation: 18 distinct individuals (12 in archive, 7 in final)
+  individual 1/18: 12 rule(s)
+  individual 2/18: 13 rule(s)
+  individual 3/18: 12 rule(s)
+  individual 4/18: 17 rule(s)
+  individual 5/18: 12 rule(s)
+  individual 6/18: 12 rule(s)
+  individual 7/18: 14 rule(s)
+  individual 8/18: 13 rule(s)
+  individual 9/18: 15 rule(s)
+  individual 10/18: 14 rule(s)
+  individual 11/18: 12 rule(s)
+  individual 12/18: 13 rule(s)
+  individual 13/18: 17 rule(s)
+  individual 14/18: 17 rule(s)
+  individual 15/18: 17 rule(s)
+  individual 16/18: 17 rule(s)
+  individual 17/18: 17 rule(s)
+  individual 18/18: 17 rule(s)
+validated: archive 18, final 17, union 18 of 20 in-scope rules; suite size {'archive': {'pool': 12, 'greedy': 2, 'min': 2, 'optimal': True}, 'final': {'pool': 7, 'greedy': 1, 'min': 1, 'optimal': True}, 'union': {'pool': 18, 'greedy': 2, 'min': 2, 'optimal': True}} (0 errors, 2.9s)

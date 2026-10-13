@@ -1,0 +1,21 @@
+{
+  "merges": [
+    {
+      "merged_at": "2026-09-30T10:03:20",
+      "parts": [
+        "thesis__from_rep00",
+        "thesis__from_rep10",
+        "thesis__from_rep20"
+      ],
+      "runs_copied": 1080,
+      "runs_already_present": 0,
+      "duplicates_skipped": [],
+      "unfinished_skipped": 0,
+      "skip_pickles": true,
+      "warnings": [
+        "thesis__from_rep10: git commit 6fe41d4b137a7b3a93ff67abcdcd19d037ad224a vs thesis__from_rep00: e36875812fa4eec047bb8862a37731145be80a33",
+        "thesis__from_rep20: git commit 6fe41d4b137a7b3a93ff67abcdcd19d037ad224a vs thesis__from_rep00: e36875812fa4eec047bb8862a37731145be80a33"
+      ]
+    }
+  ]
+}

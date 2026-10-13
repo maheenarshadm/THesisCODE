@@ -1,0 +1,41 @@
+{
+  "case_study": "FLEX2",
+  "setup": "dynamosa",
+  "budget_multiplier": 1,
+  "rep": 4,
+  "seed": 1004,
+  "budget_evaluations": 301532,
+  "evaluations_used": 301532,
+  "stopped_because": "budget",
+  "iterations": 40,
+  "population_size": 30,
+  "runtime_seconds": 557.15,
+  "claimed_records_archive": 76,
+  "finished_at": "2026-09-27T21:52:21",
+  "distinct_individuals_validated": 96,
+  "archive_individuals_validated": 68,
+  "final_individuals_validated": 30,
+  "validation_mode": "full",
+  "suite_size": {
+    "archive": {
+      "pool": 68,
+      "greedy": 11,
+      "min": 10,
+      "optimal": true
+    },
+    "final": {
+      "pool": 30,
+      "greedy": 7,
+      "min": 6,
+      "optimal": true
+    },
+    "union": {
+      "pool": 96,
+      "greedy": 6,
+      "min": 6,
+      "optimal": true
+    }
+  },
+  "validation_errors": [],
+  "validation_seconds": 1242.8
+}

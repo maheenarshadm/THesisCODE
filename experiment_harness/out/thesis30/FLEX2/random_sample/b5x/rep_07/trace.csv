@@ -1,0 +1,61 @@
+evaluations,record_id
+5,FLEX2::Academic Warning Status::Decision_AcademicWarningStatus_Rule_5
+11,FLEX2::Course Load Limit::Decision_CourseLoadLimit_Rule_3::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_5
+19,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_2::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_5
+43,FLEX2::Course Replacement Eligibility::Decision_CourseReplacementEligibility_Rule_2
+49,FLEX2::Credit Transfer Exemption::Decision_CreditTransferExemption_Rule_2
+52,FLEX2::Attendance Eligibility For Final Exam::Decision_AttendanceEligibility_Rule_2
+69,FLEX2::Graduation Eligibility::Decision_GraduationEligibility_Rule_2
+75,FLEX2::Summer Semester Registration::Decision_SummerSemesterRegistration_Rule_3
+78,FLEX2::Academic Warning Status::Decision_AcademicWarningStatus_Rule_1
+83,FLEX2::Academic Warning Status::Decision_AcademicWarningStatus_Rule_6
+84,FLEX2::Course Load Limit::Decision_CourseLoadLimit_Rule_1::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_1
+119,FLEX2::Course Replacement Eligibility::Decision_CourseReplacementEligibility_Rule_1
+130,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_1
+133,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_4
+142,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_13
+143,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_14
+145,FLEX2::Graduation Eligibility::Decision_GraduationEligibility_Rule_1
+150,FLEX2::Summer Semester Registration::Decision_SummerSemesterRegistration_Rule_1
+172,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_1
+185,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_1+Course Load Limit::Decision_CourseLoadLimit_Rule_1+Academic Warning Status::Decision_AcademicWarningStatus_Rule_1
+204,FLEX2::Credit Transfer Exemption::Decision_CreditTransferExemption_Rule_3
+208,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_2
+246,FLEX2::Course Load Limit::Decision_CourseLoadLimit_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_4
+301,FLEX2::Graduation Eligibility::Decision_GraduationEligibility_Rule_3
+312,FLEX2::Academic Warning Status::Decision_AcademicWarningStatus_Rule_4
+352,FLEX2::Course Replacement Eligibility::Decision_CourseReplacementEligibility_Rule_3
+359,FLEX2::Attendance Eligibility For Final Exam::Decision_AttendanceEligibility_Rule_1
+367,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_7
+440,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_3
+461,FLEX2::Summer Semester Registration::Decision_SummerSemesterRegistration_Rule_4
+476,FLEX2::Course Load Limit::Decision_CourseLoadLimit_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_3
+485,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_3::via::Course Load Limit::Decision_CourseLoadLimit_Rule_2+Academic Warning Status::Decision_AcademicWarningStatus_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_4
+520,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_6
+525,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_11
+529,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_15
+533,FLEX2::Graduation Eligibility::Decision_GraduationEligibility_Rule_4
+599,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_8
+601,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_10
+782,FLEX2::Course Load Limit::Decision_CourseLoadLimit_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_1
+795,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_3::via::Course Load Limit::Decision_CourseLoadLimit_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_1+Academic Warning Status::Decision_AcademicWarningStatus_Rule_1
+857,FLEX2::Course Load Limit::Decision_CourseLoadLimit_Rule_2::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_4
+882,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_3+Course Load Limit::Decision_CourseLoadLimit_Rule_1+Academic Warning Status::Decision_AcademicWarningStatus_Rule_3
+883,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_3+Course Load Limit::Decision_CourseLoadLimit_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_3
+892,FLEX2::Course Replacement Eligibility::Decision_CourseReplacementEligibility_Rule_4
+970,FLEX2::Course Replacement Eligibility::Decision_CourseReplacementEligibility_Rule_5
+1105,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_3::via::Course Load Limit::Decision_CourseLoadLimit_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_3+Academic Warning Status::Decision_AcademicWarningStatus_Rule_3
+1135,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_5
+1164,FLEX2::Course Load Limit::Decision_CourseLoadLimit_Rule_1::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_3
+1788,FLEX2::Course Load Limit::Decision_CourseLoadLimit_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_6
+1799,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_3::via::Course Load Limit::Decision_CourseLoadLimit_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_4
+2217,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_9
+2313,FLEX2::Academic Warning Status::Decision_AcademicWarningStatus_Rule_3
+2347,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_4+Course Load Limit::Decision_CourseLoadLimit_Rule_2+Academic Warning Status::Decision_AcademicWarningStatus_Rule_4
+3144,FLEX2::Grade Points and Interpretation::Decision_GradePointsAndInterpretation_Rule_12
+3388,FLEX2::Summer Semester Registration::Decision_SummerSemesterRegistration_Rule_5
+3435,FLEX2::Course Replacement Eligibility::Decision_CourseReplacementEligibility_Rule_6
+3572,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_3::via::Course Load Limit::Decision_CourseLoadLimit_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_6+Academic Warning Status::Decision_AcademicWarningStatus_Rule_6
+4036,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_1+Course Load Limit::Decision_CourseLoadLimit_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_1
+6044,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_4+Course Load Limit::Decision_CourseLoadLimit_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_4
+6278,FLEX2::Course Registration Eligibility::Decision_CourseRegistrationEligibility_Rule_4::via::Academic Warning Status::Decision_AcademicWarningStatus_Rule_6+Course Load Limit::Decision_CourseLoadLimit_Rule_4+Academic Warning Status::Decision_AcademicWarningStatus_Rule_6

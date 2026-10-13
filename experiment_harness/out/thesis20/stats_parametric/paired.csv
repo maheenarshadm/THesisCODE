@@ -1,0 +1,49 @@
+case_study,metric,technique,budget,comparison,n_pairs,mean_archive,mean_final,test,statistic,df,p,normality_of_differences,p_holm,significant
+FLEX2,verified,BRIDGE,1x,archive vs final,20,49,48,Wilcoxon signed-rank,78,,0.002104,non-normal,0.01263,True
+FLEX2,verified,BRIDGE,5x,archive vs final,20,49,49,identical (no test),,,1,constant,1,False
+FLEX2,verified,BRIDGE,10x,archive vs final,20,49,49,identical (no test),,,1,constant,1,False
+FLEX2,verified,GM,1x,archive vs final,20,44.15,43.85,Wilcoxon signed-rank,31.5,,0.04108,non-normal,0.2054,False
+FLEX2,verified,GM,5x,archive vs final,20,45.15,45.15,Wilcoxon signed-rank,14,,1,non-normal,1,False
+FLEX2,verified,GM,10x,archive vs final,20,45.4,45.6,Wilcoxon signed-rank,26,,0.2669,non-normal,1,False
+OpenMRS,verified,BRIDGE,1x,archive vs final,20,53,53,identical (no test),,,1,constant,1,False
+OpenMRS,verified,BRIDGE,5x,archive vs final,20,53,53,identical (no test),,,1,constant,1,False
+OpenMRS,verified,BRIDGE,10x,archive vs final,20,53,53,identical (no test),,,1,constant,1,False
+OpenMRS,verified,GM,1x,archive vs final,20,52.5,52.4,Wilcoxon signed-rank,17.5,,0.5877,non-normal,1,False
+OpenMRS,verified,GM,5x,archive vs final,20,53,51.85,Wilcoxon signed-rank,210,,2.511e-05,non-normal,0.0001255,True
+OpenMRS,verified,GM,10x,archive vs final,20,53,52,Wilcoxon signed-rank,210,,8.554e-06,constant,5.132e-05,True
+Spree,verified,BRIDGE,1x,archive vs final,20,20.6,20.5,Wilcoxon signed-rank,45.5,,0.5941,non-normal,1,False
+Spree,verified,BRIDGE,5x,archive vs final,20,20.5,20.3,Wilcoxon signed-rank,52,,0.2669,non-normal,1,False
+Spree,verified,BRIDGE,10x,archive vs final,20,20.5,20.2,Wilcoxon signed-rank,44,,0.06579,non-normal,0.3947,False
+Spree,verified,GM,1x,archive vs final,20,16,16,identical (no test),,,1,constant,1,False
+Spree,verified,GM,5x,archive vs final,20,16,16,identical (no test),,,1,constant,1,False
+Spree,verified,GM,10x,archive vs final,20,16,16,identical (no test),,,1,constant,1,False
+jBilling,verified,BRIDGE,1x,archive vs final,20,17.85,17.45,Wilcoxon signed-rank,82.5,,0.03551,non-normal,0.1421,False
+jBilling,verified,BRIDGE,5x,archive vs final,20,17.9,17,Wilcoxon signed-rank,171,,2.467e-05,non-normal,0.0001233,True
+jBilling,verified,BRIDGE,10x,archive vs final,20,17.95,17,Wilcoxon signed-rank,190,,1.451e-05,non-normal,8.708e-05,True
+jBilling,verified,GM,1x,archive vs final,20,16.95,17,Wilcoxon signed-rank,0,,1,non-normal,1,False
+jBilling,verified,GM,5x,archive vs final,20,17,17,identical (no test),,,1,constant,1,False
+jBilling,verified,GM,10x,archive vs final,20,17,17,identical (no test),,,1,constant,1,False
+FLEX2,suite_size,BRIDGE,1x,archive vs final,20,10.85,7.35,paired t-test,7.489,19,4.404e-07,normal,1.762e-06,True
+FLEX2,suite_size,BRIDGE,5x,archive vs final,20,10.55,4.3,paired t-test,14.38,19,1.149e-11,normal,5.745e-11,True
+FLEX2,suite_size,BRIDGE,10x,archive vs final,20,10.6,2.75,paired t-test,24.03,19,1.105e-15,normal,6.628e-15,True
+FLEX2,suite_size,GM,1x,archive vs final,20,3.9,3.15,Wilcoxon signed-rank,113,,0.001243,non-normal,0.003729,True
+FLEX2,suite_size,GM,5x,archive vs final,20,3.8,3.5,Wilcoxon signed-rank,58.5,,0.09148,non-normal,0.183,False
+FLEX2,suite_size,GM,10x,archive vs final,20,4,3.65,Wilcoxon signed-rank,85,,0.1319,non-normal,0.183,False
+OpenMRS,suite_size,BRIDGE,1x,archive vs final,20,14.3,8.1,paired t-test,13.58,19,3.12e-11,normal,1.248e-10,True
+OpenMRS,suite_size,BRIDGE,5x,archive vs final,20,14.15,3.85,paired t-test,25.46,19,3.807e-16,normal,1.904e-15,True
+OpenMRS,suite_size,BRIDGE,10x,archive vs final,20,14,2.6,paired t-test,30.02,19,1.788e-17,normal,1.073e-16,True
+OpenMRS,suite_size,GM,1x,archive vs final,20,5.65,3.65,Wilcoxon signed-rank,206.5,,0.0001375,non-normal,0.0002749,True
+OpenMRS,suite_size,GM,5x,archive vs final,20,5.35,3.3,Wilcoxon signed-rank,171,,0.0001565,non-normal,0.0002749,True
+OpenMRS,suite_size,GM,10x,archive vs final,20,5.65,3.3,Wilcoxon signed-rank,210,,7.462e-05,non-normal,0.0002239,True
+Spree,suite_size,BRIDGE,1x,archive vs final,20,5.3,1.1,Wilcoxon signed-rank,209,,8.676e-05,non-normal,0.0003714,True
+Spree,suite_size,BRIDGE,5x,archive vs final,20,5.3,1.05,Wilcoxon signed-rank,210,,7.428e-05,non-normal,0.0003714,True
+Spree,suite_size,BRIDGE,10x,archive vs final,20,5,1,paired t-test,14.74,19,7.521e-12,normal,4.513e-11,True
+Spree,suite_size,GM,1x,archive vs final,20,1.45,1.3,Wilcoxon signed-rank,42,,0.3929,non-normal,1,False
+Spree,suite_size,GM,5x,archive vs final,20,1.55,1.4,Wilcoxon signed-rank,30,,0.3506,non-normal,1,False
+Spree,suite_size,GM,10x,archive vs final,20,1.6,1.45,Wilcoxon signed-rank,30,,0.3506,non-normal,1,False
+jBilling,suite_size,BRIDGE,1x,archive vs final,20,2.6,1,Wilcoxon signed-rank,210,,5.366e-05,non-normal,0.0002147,True
+jBilling,suite_size,BRIDGE,5x,archive vs final,20,2.3,1,Wilcoxon signed-rank,210,,3.239e-05,non-normal,0.0001937,True
+jBilling,suite_size,BRIDGE,10x,archive vs final,20,2.25,1,Wilcoxon signed-rank,210,,3.228e-05,non-normal,0.0001937,True
+jBilling,suite_size,GM,1x,archive vs final,20,1.95,1.55,Wilcoxon signed-rank,49.5,,0.01342,non-normal,0.02685,True
+jBilling,suite_size,GM,5x,archive vs final,20,1.95,1.5,Wilcoxon signed-rank,45,,0.003353,non-normal,0.01006,True
+jBilling,suite_size,GM,10x,archive vs final,20,1.95,1.6,Wilcoxon signed-rank,32,,0.04183,non-normal,0.04183,True

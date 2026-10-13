@@ -1,0 +1,69 @@
+
+=== 2026-09-28T23:46:03 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b10x\rep_08 FLEX2 random_sample 10 8 10008 3015320
+Traceback (most recent call last):
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 1018, in <module>
+    job_search(d, cs, setup, int(k), int(rep), int(seed), int(budget))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 243, in job_search
+    archive, history, population = _run_algorithm(setup, records, case_study, budget, seed, trace)
+                                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 208, in _run_algorithm
+    return random_sampling.run_random_sampling(records, case_study, max_evaluations=budget,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                               rng=rng, trace=trace)
+                                               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\random_sampling.py", line 132, in run_random_sampling
+    update_archive(_random_individual(base, records, case_study, table_cache, rng))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\random_sampling.py", line 95, in _random_individual
+    apply_mutation(r, candidate, focal_maps[rid], scenario, var_name, node, value,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   genome.get(var_name), owner_id=rid)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\mutation.py", line 1216, in apply_mutation
+    _repair_row(candidate, table, row, record['case_study'])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\mutation.py", line 637, in _repair_row
+    v = pr.get(ref_col, pr.get(ref_col.upper(), pr.get(ref_col.lower())))
+                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+=== 2026-09-29T10:34:10 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b10x\rep_08 FLEX2 random_sample 10 8 10008 3015320
+search done: 3015320/3015320 evaluations, 39160 iterations, 60/77 records claimed, 13514.9s
+
+=== 2026-09-29T14:19:26 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\random_sample\b10x\rep_08 FLEX2 full
+full validation: 33 distinct individuals (33 in archive, 0 in final)
+  individual 1/33: 37 rule(s)
+  individual 2/33: 33 rule(s)
+  individual 3/33: 37 rule(s)
+  individual 4/33: 10 rule(s)
+  individual 5/33: 37 rule(s)
+  individual 6/33: 35 rule(s)
+  individual 7/33: 35 rule(s)
+  individual 8/33: 34 rule(s)
+  individual 9/33: 36 rule(s)
+  individual 10/33: 35 rule(s)
+  individual 11/33: 30 rule(s)
+  individual 12/33: 37 rule(s)
+  individual 13/33: 36 rule(s)
+  individual 14/33: 34 rule(s)
+  individual 15/33: 35 rule(s)
+  individual 16/33: 33 rule(s)
+  individual 17/33: 32 rule(s)
+  individual 18/33: 35 rule(s)
+  individual 19/33: 33 rule(s)
+  individual 20/33: 34 rule(s)
+  individual 21/33: 35 rule(s)
+  individual 22/33: 36 rule(s)
+  individual 23/33: 30 rule(s)
+  individual 24/33: 32 rule(s)
+  individual 25/33: 32 rule(s)
+  individual 26/33: 33 rule(s)
+  individual 27/33: 32 rule(s)
+  individual 28/33: 33 rule(s)
+  individual 29/33: 37 rule(s)
+  individual 30/33: 31 rule(s)
+  individual 31/33: 31 rule(s)
+  individual 32/33: 31 rule(s)
+  individual 33/33: 36 rule(s)
+validated: archive 47, final -, union 47 of 50 in-scope rules; suite size {'archive': {'pool': 33, 'greedy': 4, 'min': 4, 'optimal': True}, 'union': {'pool': 33, 'greedy': 4, 'min': 4, 'optimal': True}} (0 errors, 356.5s)

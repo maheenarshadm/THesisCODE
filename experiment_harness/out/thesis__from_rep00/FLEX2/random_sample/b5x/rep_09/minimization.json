@@ -1,0 +1,42 @@
+{
+  "archive": {
+    "pool": 29,
+    "greedy": 5,
+    "min": 5,
+    "optimal": true,
+    "min_members": [
+      0,
+      4,
+      9,
+      16,
+      23
+    ],
+    "greedy_members": [
+      0,
+      4,
+      9,
+      16,
+      23
+    ]
+  },
+  "union": {
+    "pool": 29,
+    "greedy": 5,
+    "min": 5,
+    "optimal": true,
+    "min_members": [
+      0,
+      4,
+      9,
+      16,
+      23
+    ],
+    "greedy_members": [
+      0,
+      4,
+      9,
+      16,
+      23
+    ]
+  }
+}

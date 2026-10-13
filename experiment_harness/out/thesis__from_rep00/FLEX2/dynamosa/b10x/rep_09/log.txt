@@ -1,0 +1,150 @@
+
+=== 2026-09-29T06:35:24 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\dynamosa\b10x\rep_09 FLEX2 dynamosa 10 9 10009 3015320
+Traceback (most recent call last):
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 1018, in <module>
+    job_search(d, cs, setup, int(k), int(rep), int(seed), int(budget))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 243, in job_search
+    archive, history, population = _run_algorithm(setup, records, case_study, budget, seed, trace)
+                                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\experiment_harness\harness.py", line 201, in _run_algorithm
+    return dynamosa.run_dynamosa(records, case_study, population_size=POPULATION_SIZE,
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 generations=None, rng=rng, max_evaluations=budget, trace=trace)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\dynamosa.py", line 1345, in run_dynamosa
+    return _run_dynamosa_loop(records, case_study, population_size, generations, rng,
+                              mutations_per_child, kick_probability, dynamic_gating,
+                              use_local_burst, trace, max_evaluations is not None)
+  File "D:\maheen\THesisCODE\generator\dynamosa.py", line 1360, in _run_dynamosa_loop
+    _dynamosa_generations(records, case_study, population_size, generations, rng,
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          mutations_per_child, kick_probability, dynamic_gating,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          use_local_burst, trace, state)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\dynamosa.py", line 1460, in _dynamosa_generations
+    fitness_vectors = [[evaluate_objective(r, ind[0], ind[1], ind[2], table_cache)
+                        ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\dynamosa.py", line 305, in evaluate_objective
+    genome = derive_genome(record, candidate, focal, scenario, owner_id=record['record_id'])
+  File "D:\maheen\THesisCODE\generator\candidate.py", line 1275, in derive_genome
+    walk(var, node)
+    ~~~~^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\candidate.py", line 1272, in walk
+    genome[var_name] = derive_value(var_name, node, candidate, focal, scenario, warnings, owner_id=owner_id)
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\maheen\THesisCODE\generator\candidate.py", line 1139, in derive_value
+    return _raw_sql_boolean_value(node, candidate, scenario, warnings)
+  File "D:\maheen\THesisCODE\generator\candidate.py", line 921, in _raw_sql_boolean_value
+    placeholders = ', '.join('?' for _ in cols)
+  File "D:\maheen\THesisCODE\generator\candidate.py", line 921, in <genexpr>
+    placeholders = ', '.join('?' for _ in cols)
+    
+KeyboardInterrupt
+
+=== 2026-09-29T10:34:10 _search D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\dynamosa\b10x\rep_09 FLEX2 dynamosa 10 9 10009 3015320
+search done: 3015320/3015320 evaluations, 394 iterations, 76/77 records claimed, 3413.4s
+
+=== 2026-09-29T11:31:07 _validate D:\maheen\THesisCODE\experiment_harness\out\thesis__from_rep00\FLEX2\dynamosa\b10x\rep_09 FLEX2 full
+full validation: 99 distinct individuals (69 in archive, 30 in final)
+  individual 1/99: 16 rule(s)
+  individual 2/99: 12 rule(s)
+  individual 3/99: 14 rule(s)
+  individual 4/99: 14 rule(s)
+  individual 5/99: 10 rule(s)
+  individual 6/99: 11 rule(s)
+  individual 7/99: 15 rule(s)
+  individual 8/99: 14 rule(s)
+  individual 9/99: 26 rule(s)
+  individual 10/99: 17 rule(s)
+  individual 11/99: 22 rule(s)
+  individual 12/99: 14 rule(s)
+  individual 13/99: 16 rule(s)
+  individual 14/99: 15 rule(s)
+  individual 15/99: 12 rule(s)
+  individual 16/99: 14 rule(s)
+  individual 17/99: 13 rule(s)
+  individual 18/99: 25 rule(s)
+  individual 19/99: 17 rule(s)
+  individual 20/99: 23 rule(s)
+  individual 21/99: 14 rule(s)
+  individual 22/99: 21 rule(s)
+  individual 23/99: 16 rule(s)
+  individual 24/99: 28 rule(s)
+  individual 25/99: 23 rule(s)
+  individual 26/99: 16 rule(s)
+  individual 27/99: 14 rule(s)
+  individual 28/99: 21 rule(s)
+  individual 29/99: 18 rule(s)
+  individual 30/99: 16 rule(s)
+  individual 31/99: 22 rule(s)
+  individual 32/99: 14 rule(s)
+  individual 33/99: 21 rule(s)
+  individual 34/99: 23 rule(s)
+  individual 35/99: 22 rule(s)
+  individual 36/99: 12 rule(s)
+  individual 37/99: 25 rule(s)
+  individual 38/99: 20 rule(s)
+  individual 39/99: 11 rule(s)
+  individual 40/99: 20 rule(s)
+  individual 41/99: 12 rule(s)
+  individual 42/99: 13 rule(s)
+  individual 43/99: 12 rule(s)
+  individual 44/99: 11 rule(s)
+  individual 45/99: 19 rule(s)
+  individual 46/99: 16 rule(s)
+  individual 47/99: 13 rule(s)
+  individual 48/99: 10 rule(s)
+  individual 49/99: 11 rule(s)
+  individual 50/99: 11 rule(s)
+  individual 51/99: 11 rule(s)
+  individual 52/99: 11 rule(s)
+  individual 53/99: 11 rule(s)
+  individual 54/99: 11 rule(s)
+  individual 55/99: 16 rule(s)
+  individual 56/99: 15 rule(s)
+  individual 57/99: 11 rule(s)
+  individual 58/99: 13 rule(s)
+  individual 59/99: 13 rule(s)
+  individual 60/99: 12 rule(s)
+  individual 61/99: 11 rule(s)
+  individual 62/99: 13 rule(s)
+  individual 63/99: 10 rule(s)
+  individual 64/99: 15 rule(s)
+  individual 65/99: 25 rule(s)
+  individual 66/99: 11 rule(s)
+  individual 67/99: 10 rule(s)
+  individual 68/99: 13 rule(s)
+  individual 69/99: 12 rule(s)
+  individual 70/99: 34 rule(s)
+  individual 71/99: 37 rule(s)
+  individual 72/99: 45 rule(s)
+  individual 73/99: 36 rule(s)
+  individual 74/99: 40 rule(s)
+  individual 75/99: 37 rule(s)
+  individual 76/99: 37 rule(s)
+  individual 77/99: 38 rule(s)
+  individual 78/99: 39 rule(s)
+  individual 79/99: 39 rule(s)
+  individual 80/99: 37 rule(s)
+  individual 81/99: 39 rule(s)
+  individual 82/99: 37 rule(s)
+  individual 83/99: 45 rule(s)
+  individual 84/99: 39 rule(s)
+  individual 85/99: 37 rule(s)
+  individual 86/99: 39 rule(s)
+  individual 87/99: 37 rule(s)
+  individual 88/99: 40 rule(s)
+  individual 89/99: 38 rule(s)
+  individual 90/99: 39 rule(s)
+  individual 91/99: 39 rule(s)
+  individual 92/99: 34 rule(s)
+  individual 93/99: 34 rule(s)
+  individual 94/99: 39 rule(s)
+  individual 95/99: 38 rule(s)
+  individual 96/99: 40 rule(s)
+  individual 97/99: 38 rule(s)
+  individual 98/99: 38 rule(s)
+  individual 99/99: 39 rule(s)
+validated: archive 49, final 49, union 49 of 50 in-scope rules; suite size {'archive': {'pool': 69, 'greedy': 11, 'min': 10, 'optimal': True}, 'final': {'pool': 30, 'greedy': 3, 'min': 3, 'optimal': True}, 'union': {'pool': 99, 'greedy': 3, 'min': 3, 'optimal': True}} (0 errors, 798.2s)
