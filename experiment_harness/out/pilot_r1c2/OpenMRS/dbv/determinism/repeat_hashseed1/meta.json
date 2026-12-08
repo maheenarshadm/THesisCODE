@@ -10,23 +10,24 @@
   "max_vectors_of_a_rule": 81,
   "evaluation_equivalents": 4510,
   "leaf_assignments": {
-    "applied": 1222,
+    "applied": 1129,
     "already_at_value": 594,
     "skipped_not_derivable": 0,
-    "skipped_unresolved": 36,
-    "skipped_not_applicable": 0
+    "skipped_unresolved": 18,
+    "skipped_not_applicable": 0,
+    "skipped_column_nulled_by_vector": 111
   },
-  "seconds_plan": 0.04,
-  "seconds_generate": 0.28,
-  "seconds_score_instrumentation": 0.62,
+  "seconds_plan": 0.07,
+  "seconds_generate": 0.52,
+  "seconds_score_instrumentation": 1.22,
   "seconds_validate": 0.0,
-  "seconds_total": 0.99,
+  "seconds_total": 1.91,
   "validated": false,
-  "claimed_records": 51,
+  "claimed_records": 52,
   "validation_errors": [],
   "suite_size_firstfit": 0,
-  "git_commit": "156cf85c5460f2f984da34c76f31536344fcce0a",
+  "git_commit": "82ca9e6c250506ea4d6e19d3c042fd7ff1002163 (uncommitted changes present)",
   "compiled_constraints_sha256": "57ee26c6b8b41f0af57177c08165018b8654f18de2762993ac49f359d9ab78b8",
   "pythonhashseed": "1",
-  "finished_at": "2026-12-05T21:44:31"
+  "finished_at": "2026-12-08T20:08:08"
 }

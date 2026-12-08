@@ -7,6 +7,13 @@ independent validator (`validation_oracle`), using the same disclosed `not_persi
 Nothing in the existing BRIDGE, GM, GS or SR code, rules, mappings or results was changed (`git status` shows only new
 files).
 
+**Update 2026-12-08: DBV rerun after the null-check fix.** The flaw found in the pilot (§6, OpenMRS Patient State Date
+Validity Rule_2) was fixed in `generator/deterministic_bv.py`, and DBV was rerun on all four case studies, including
+the determinism repeats. All DBV numbers below are post-fix. The pre-fix outputs are kept in `<CaseStudy>/dbv_prefix/`
+and the pre-fix summaries in `pilot_*_prefix.csv`. Effect: OpenMRS 52 → 53 verified (Rule_2 now verified). Nothing else
+changed. FLEX2's 1,801 databases are byte-identical before and after (its rules have no null-check inputs). On jBilling,
+OpenMRS and Spree the database contents changed, but their verified rules did not, except the OpenMRS rule above.
+
 ## 1. Implementation changes
 
 | File | Status | What |
@@ -96,7 +103,7 @@ effort as a fraction of B, rather than forcing it to spend B.
 | DBV repeat, same hash seed (PYTHONHASHSEED=0, the protocol) | **Byte-identical** databases, plan, trace (all 4 case studies) |
 | DBV repeat, different hash seed (1) | Plan and trace identical. Databases identical on jBilling/Spree/OpenMRS. On FLEX2 the pickle bytes differ, but the content (tables, rows, row order, values) is identical: only the key order inside row dicts changes. Already present in database 0, the shared seed built by BRIDGE's existing `_seed_shared_population`, so it is not DBV behaviour. |
 | Budget | BRIDGE and BA used exactly B in every run |
-| Database construction and validation | 0 validation errors in all 34 jobs |
+| Database construction and validation | 0 validation errors in all 34 jobs, and in the 12 post-fix DBV jobs |
 
 ## 4. Preliminary verified coverage (in-scope rules; BRIDGE/BA = union of archive and final population)
 
@@ -104,7 +111,7 @@ effort as a fraction of B, rather than forcing it to spend B.
 |---|---|---|---|
 | C01 FLEX2 (50) | 49 / 49 / 49 | 49 / 49 / 49 | 47 |
 | C02 jBilling (20) | 18 / 18 / 18 | 18 / 18 / 18 | 18 |
-| C03 OpenMRS (55) | 53 / 53 / 53 | 53 / 53 / 53 | 52 |
+| C03 OpenMRS (55) | 53 / 53 / 53 | 53 / 53 / 53 | 53 |
 | C04 Spree (21) | 21 / 21 / 21 | 21 / 21 / 21 | 21 |
 
 Archive-only coverage is the same, except Spree seed 1002 (archive 20, union 21) for both BRIDGE and BA.
@@ -121,7 +128,7 @@ Claimed in-scope rules by fraction of B (BRIDGE/BA: three seeds; DBV: evaluation
 | jBilling | BRIDGE = BA | 9 | 16 | 18 | 18 | 19 | 19 |
 | jBilling | DBV | 18 | 18 | 18 | 18 | 18 | 18 |
 | OpenMRS | BRIDGE = BA | 17 | 35 | 44 | 51 | 53 | 53 |
-| OpenMRS | DBV | 51 | 51 | 51 | 51 | 51 | 51 |
+| OpenMRS | DBV | 52 | 52 | 52 | 52 | 52 | 52 |
 | Spree | BRIDGE = BA | 6 | 18 | 20 | 21 | 21 | 21 |
 | Spree | DBV | 21 | 21 | 21 | 21 | 21 | 21 |
 
@@ -131,10 +138,10 @@ Effort:
 
 | Case study | BRIDGE / BA | DBV: test vectors | DBV: databases | DBV: evaluation-equivalents (% of B) | DBV: last new verified rule at database | DBV time (generate / validate) |
 |---|---|---|---|---|---|---|
-| FLEX2 | B = 301,532; 38–40 gens; ~6.4 min search | 28,893 | 1,801 | 138,677 (46%) | 23 (≈0.6% of B) | 4.2 min / 51.5 min |
-| jBilling | B = 78,970; 39–40 gens; ~13 s | 122 | 33 | 660 (0.8%) | 1 | <1 s / 3 s |
-| OpenMRS | B = 207,920; 39–40 gens; ~40 s | 603 | 82 | 4,510 (2.2%) | 1 | <1 s / 42 s |
-| Spree | B = 86,297; 39–40 gens; ~16 s | 131 | 19 | 418 (0.5%) | 1 | <1 s / 1 s |
+| FLEX2 | B = 301,532; 38–40 gens; ~6.4 min search | 28,893 | 1,801 | 138,677 (46%) | 23 (≈0.6% of B) | 3.3 min / 46.4 min |
+| jBilling | B = 78,970; 39–40 gens; ~13 s | 122 | 33 | 660 (0.8%) | 1 | <1 s / 6 s |
+| OpenMRS | B = 207,920; 39–40 gens; ~40 s | 603 | 82 | 4,510 (2.2%) | 1 | <1 s / 62 s |
+| Spree | B = 86,297; 39–40 gens; ~16 s | 131 | 19 | 418 (0.5%) | 1 | <1 s / 2 s |
 
 DBV's first-fit suite is 2 databases (jBilling, Spree, OpenMRS) and 5 (FLEX2). Its cost is dominated by validation,
 not generation.
@@ -145,7 +152,7 @@ not generation.
 |---|---|---|---|---|---|
 | FLEX2 | Attendance Eligibility For Final Exam :: Rule_1 | 3/3 | 3/3 | 0/1 | DBV never claims it. Cause confirmed: DBV pins lectures held = 30, computes 24 attended lectures for 80%, but building the 24 attendance rows also adds lecture rows (held becomes 54, attendance 44%). A one-pass generator cannot see this coupling; BRIDGE corrects it through fitness feedback. |
 | FLEX2 | Course Replacement Eligibility :: Rule_3 | 3/3 | 3/3 | 0/1 | DBV never claims it. Needs `creditsEarned < degreeTotalCredits` (an aggregate SUM). BRIDGE's solution drives `creditsEarned` to −2 with the total at 0. DBV holds `creditsEarned` at the seed value and sets the SUM relative to it. Cause not yet confirmed; likely the same kind of coupled related-row construction. |
-| OpenMRS | Patient State Date Validity :: Rule_2 | 3/3 | 3/3 | 0/1 | **A DBV implementation flaw**: the rule needs `startDate` null. DBV sets the null check to False, then writes a relative boundary value into `startDate` (same column), undoing it. Fix: skip a column value when its own null check is false in the same vector. Only null-check inputs are affected, and FLEX2 has none. |
+| OpenMRS | Patient State Date Validity :: Rule_2 | 3/3 | 3/3 | 1/1 (pre-fix 0/1) | **Was a DBV implementation flaw, now fixed**: the rule needs `startDate` null. DBV set the null check to False, then wrote a relative boundary value into `startDate` (same column), undoing it. Fix: skip a column value when its own null check asks for an empty value in the same vector. After the rerun DBV verifies it. Only null-check inputs are affected, and FLEX2 has none. |
 | FLEX2 | Summer Semester Registration :: Rule_2 | 0/3 | 0/3 | 0/1 | Unreachable for all (raw-SQL input; known threat in EXPERIMENT_DESIGN.md §9) |
 | jBilling | Ageing Step Config Validation :: Rule_2, Rule_5 | 0/3 | 0/3 | 0/1 | Unreached by all |
 | OpenMRS | Identifier Format Validity :: Rule_1; Identifier Uniqueness Check :: Rule_2 | 0/3 | 0/3 | 0/1 | Unreached by all |
@@ -158,16 +165,17 @@ No rule is reached by DBV but not by BRIDGE. BA and BRIDGE reach exactly the sam
 2. **On FLEX2, gating gives a small early-speed advantage and no final-coverage advantage at 1B**: both reach 49/50 on
    every seed. BA claims fewer rules at 1% B (8 vs 10–13), and with all 77 objectives active it gets fewer generations
    per budget. The difference is small with n = 3.
-3. **DBV is a strong baseline.** With exhaustive grounded boundary values it matches BRIDGE on jBilling and Spree,
-   and is one rule short on OpenMRS (the null-check flaw) and two short on FLEX2 (coupled aggregates), at well under B.
+3. **DBV is a strong baseline.** With exhaustive grounded boundary values it matches BRIDGE on jBilling, OpenMRS and
+   Spree (after the null-check fix), and is two rules short on FLEX2 (coupled related rows/aggregates), at well under B.
    Almost all of its coverage comes from the first two databases (seed + all-in-points vectors).
-4. **The DBV null-check flaw** (OpenMRS Rule_2, above) should be fixed before the formal runs.
+4. **The DBV null-check flaw** (OpenMRS Rule_2, above) is fixed and rerun; DBV now verifies that rule.
 5. **Hash-seed sensitivity of row key order** in the existing seed construction (§3). It is harmless for coverage, but
    determinism should be stated as "under the fixed protocol (PYTHONHASHSEED=0)".
 6. Several in-scope rules are unreachable by every technique (§6), which caps the maximum for all alike.
 
 ## 8. Recommendations for the formal evaluation
-1. **Fix the DBV null-check coupling**, re-check OpenMRS Rule_2, then freeze DBV.
+1. ~~Fix the DBV null-check coupling, re-check OpenMRS Rule_2, then freeze DBV.~~ Done 2026-12-08 (OpenMRS 53/55).
+   DBV is now frozen.
 2. **Run BA only where it can differ**: FLEX2, 30 seeds, 1B (and 5B/10B if the budget RQ needs it). Report for the
    other three that BA is identical by construction (no gated objectives), backed by the identity check above.
 3. **Run DBV once per case study** (it is deterministic), exhaustively, and report its effort in evaluation-equivalents,
@@ -180,6 +188,28 @@ No rule is reached by DBV but not by BRIDGE. BA and BRIDGE reach exactly the sam
 6. **Keep the pilot's checks in the formal run**: reproduction of BRIDGE against the stored runs, BA = BRIDGE where
    nothing is gated, DBV hash repeat.
 
+## 9. DBV in Table 4 terms (post-fix)
+
+DBV is deterministic and stops well under B (at most 46% of B, on FLEX2), so 5B and 10B give exactly the same result
+as 1B, and 30 runs would repeat one result 30 times. It enters Table 4 as one value per case study, the same in the
+1B, 5B and 10B columns.
+
+| Case study | In-scope rules | DBV verified | DBV % |
+|---|---|---|---|
+| C01 FLEX2 | 50 | 47 | 94.00 |
+| C02 jBilling | 20 | 18 | 90.00 |
+| C03 OpenMRS | 55 | 53 | 96.36 |
+| C04 Spree | 21 | 21 | 100.00 |
+| **Aggregated (pooled)** | 146 | 139 | **95.21** (pre-fix 94.52) |
+| **Non-trivial rules** (thesis30 definition, 15 rules) | 15 | 14 | **93.33** (unchanged) |
+
+- The one non-trivial rule DBV misses is FLEX2 Attendance Eligibility Rule_1, the coupling case in §6.
+- FLEX2 Course Replacement Eligibility Rule_3 counts as *trivial* under the thesis30 definition: every BRIDGE, GM and
+  GS run verifies it. DBV is the only technique that misses it, so it lowers DBV's aggregate but not its non-trivial
+  score.
+- If DBV is added as a technique, the trivial / non-trivial split can be recomputed over all techniques. Rule_3 would
+  then become non-trivial (16 rules), giving DBV 14/16 = 87.50%. This is a reporting choice for the paper.
+
 ## Files
 - `pilot_runs.csv`: one row per run (coverage, evaluations, generations/databases, time, active-set sizes).
 - `pilot_per_rule.csv`: per rule, verified in x of n runs per setup.
@@ -188,3 +218,4 @@ No rule is reached by DBV but not by BRIDGE. BA and BRIDGE reach exactly the sam
 - `<CaseStudy>/<setup>/b1x/rep_NN/`: per-run outputs (harness format; BRIDGE/BA also `activation.csv`; DBV also
   `plan.json`, `progression.csv`, `db_hashes.txt`, `suite.pkl`).
 - `<CaseStudy>/dbv/determinism/`: the two DBV repeat runs.
+- `<CaseStudy>/dbv_prefix/` and `pilot_*_prefix.csv`: DBV outputs and summaries from before the null-check fix.

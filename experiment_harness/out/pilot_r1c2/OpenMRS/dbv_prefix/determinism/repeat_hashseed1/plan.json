@@ -1,0 +1,5824 @@
+{
+ "OpenMRS::Concept Locale-Preferred-Name Uniqueness::Decision_ConceptLocalePreferredNameUniqueness_Rule_1": {
+  "inputs": [
+   {
+    "variable": "localePreferredNameCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(2)",
+     "const(3)",
+     "const(1)",
+     "const(0)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   4
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "OpenMRS::Concept Locale-Preferred-Name Uniqueness::Decision_ConceptLocalePreferredNameUniqueness_Rule_2": {
+  "inputs": [
+   {
+    "variable": "localePreferredNameCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)",
+     "const(2)",
+     "const(3)"
+    ],
+    "domain_scores": [
+     1001,
+     1001,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   4
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "OpenMRS::Concept Fully-Specified-Name Uniqueness Per Locale::Decision_ConceptFullySpecifiedNameUniquenessPerLocale_Rule_1": {
+  "inputs": [
+   {
+    "variable": "fullySpecifiedNameCountInLocale",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(2)",
+     "const(3)",
+     "const(1)",
+     "const(0)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   4
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "OpenMRS::Concept Fully-Specified-Name Uniqueness Per Locale::Decision_ConceptFullySpecifiedNameUniquenessPerLocale_Rule_2": {
+  "inputs": [
+   {
+    "variable": "fullySpecifiedNameCountInLocale",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)",
+     "const(2)",
+     "const(3)"
+    ],
+    "domain_scores": [
+     1001,
+     1001,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   4
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "OpenMRS::Concept Short-Name Uniqueness Per Locale::Decision_ConceptShortNameUniquenessPerLocale_Rule_1": {
+  "inputs": [
+   {
+    "variable": "shortNameCountInLocale",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(2)",
+     "const(3)",
+     "const(1)",
+     "const(0)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   4
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "OpenMRS::Concept Short-Name Uniqueness Per Locale::Decision_ConceptShortNameUniquenessPerLocale_Rule_2": {
+  "inputs": [
+   {
+    "variable": "shortNameCountInLocale",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)",
+     "const(2)",
+     "const(3)"
+    ],
+    "domain_scores": [
+     1001,
+     1001,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   4
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "OpenMRS::Concept Fully-Specified-Name Presence Requirement::Decision_ConceptFullySpecifiedNamePresenceRequirement_Rule_1": {
+  "inputs": [
+   {
+    "variable": "fullySpecifiedNameCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(1)",
+     "const(2)",
+     "const(0)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Concept Fully-Specified-Name Presence Requirement::Decision_ConceptFullySpecifiedNamePresenceRequirement_Rule_2": {
+  "inputs": [
+   {
+    "variable": "fullySpecifiedNameCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)",
+     "const(2)"
+    ],
+    "domain_scores": [
+     1001,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Obs Value Required By Datatype::Decision_ObsValueRequiredByDatatype_Rule_1": {
+  "inputs": [
+   {
+    "variable": "isObsGroup",
+    "kind": "exists",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Obs Value Required By Datatype::Decision_ObsValueRequiredByDatatype_Rule_2": {
+  "inputs": [
+   {
+    "variable": "conceptDatatype",
+    "kind": "schema_column",
+    "domain": [
+     "const('Boolean')",
+     "const('9000001_')"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "isObsGroup",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Obs Value Required By Datatype::Decision_ObsValueRequiredByDatatype_Rule_3": {
+  "inputs": [
+   {
+    "variable": "conceptDatatype",
+    "kind": "schema_column",
+    "domain": [
+     "const('Coded')",
+     "const('10000001_')",
+     "const('Boolean')"
+    ],
+    "domain_scores": [
+     1001,
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "isObsGroup",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   2
+  ],
+  "full_product": 6,
+  "vectors_enumerated": 6,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Obs Value Required By Datatype::Decision_ObsValueRequiredByDatatype_Rule_4": {
+  "inputs": [
+   {
+    "variable": "conceptDatatype",
+    "kind": "schema_column",
+    "domain": [
+     "const('Date')",
+     "const('Datetime')",
+     "const('Time')",
+     "const('11000001_')",
+     "const('Boolean')",
+     "const('Coded')"
+    ],
+    "domain_scores": [
+     1002,
+     1002,
+     1002,
+     2,
+     1,
+     1
+    ]
+   },
+   {
+    "variable": "isObsGroup",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     2
+    ]
+   }
+  ],
+  "domain_sizes": [
+   6,
+   2
+  ],
+  "full_product": 12,
+  "vectors_enumerated": 12,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Obs Value Required By Datatype::Decision_ObsValueRequiredByDatatype_Rule_5": {
+  "inputs": [
+   {
+    "variable": "conceptDatatype",
+    "kind": "schema_column",
+    "domain": [
+     "const('Numeric')",
+     "const('12000001_')",
+     "const('Boolean')",
+     "const('Coded')",
+     "const('Date')",
+     "const('Datetime')",
+     "const('Time')"
+    ],
+    "domain_scores": [
+     1003,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "variable": "isObsGroup",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     3
+    ]
+   }
+  ],
+  "domain_sizes": [
+   7,
+   2
+  ],
+  "full_product": 14,
+  "vectors_enumerated": 14,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Obs Value Required By Datatype::Decision_ObsValueRequiredByDatatype_Rule_6": {
+  "inputs": [
+   {
+    "variable": "conceptDatatype",
+    "kind": "schema_column",
+    "domain": [
+     "const('Text')",
+     "const('13000001_')",
+     "const('Boolean')",
+     "const('Coded')",
+     "const('Date')",
+     "const('Datetime')",
+     "const('Numeric')",
+     "const('Time')"
+    ],
+    "domain_scores": [
+     1004,
+     4,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   {
+    "variable": "isObsGroup",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     4
+    ]
+   }
+  ],
+  "domain_sizes": [
+   8,
+   2
+  ],
+  "full_product": 16,
+  "vectors_enumerated": 16,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Precision Validity::Decision_NumericPrecisionValidity_Rule_1": {
+  "inputs": [
+   {
+    "variable": "allowDecimal",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Absolute Range Validity::Decision_NumericAbsoluteRangeValidity_Rule_1": {
+  "inputs": [
+   {
+    "variable": "hiAbsolute",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiAbsolute < other-1)",
+     "rel(hiAbsolute < other+0)",
+     "rel(hiAbsolute < other+1)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "hiAbsoluteSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "valueNumeric",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   2,
+   1
+  ],
+  "full_product": 6,
+  "vectors_enumerated": 6,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    2,
+    1,
+    0
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Absolute Range Validity::Decision_NumericAbsoluteRangeValidity_Rule_2": {
+  "inputs": [
+   {
+    "variable": "lowAbsolute",
+    "kind": "schema_column",
+    "domain": [
+     "rel(lowAbsolute > other+1)",
+     "rel(lowAbsolute > other-1)",
+     "rel(lowAbsolute > other+0)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "lowAbsoluteSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "valueNumeric",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "hiAbsoluteSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "hiAbsolute",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiAbsolute >= other+0)",
+     "rel(hiAbsolute >= other+1)",
+     "rel(hiAbsolute >= other-1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   2,
+   1,
+   2,
+   3
+  ],
+  "full_product": 36,
+  "vectors_enumerated": 36,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    2,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    2
+   ],
+   [
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    1,
+    2
+   ],
+   [
+    2,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    2,
+    1,
+    0,
+    1,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Absolute Range Validity::Decision_NumericAbsoluteRangeValidity_Rule_3": {
+  "inputs": [
+   {
+    "variable": "hiAbsoluteSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "valueNumeric",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "hiAbsolute",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiAbsolute >= other+0)",
+     "rel(hiAbsolute >= other+1)",
+     "rel(hiAbsolute >= other-1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "lowAbsoluteSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "lowAbsolute",
+    "kind": "schema_column",
+    "domain": [
+     "rel(lowAbsolute <= other-1)",
+     "rel(lowAbsolute <= other+0)",
+     "rel(lowAbsolute <= other+1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   1,
+   3,
+   2,
+   3
+  ],
+  "full_product": 36,
+  "vectors_enumerated": 36,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    2,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    1,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Interpretation Classification::Decision_NumericInterpretationClassification_Rule_1": {
+  "inputs": [
+   {
+    "variable": "hiCritical",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiCritical <= other-1)",
+     "rel(hiCritical <= other+0)",
+     "rel(hiCritical <= other+1)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "valueNumeric",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   1
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Interpretation Classification::Decision_NumericInterpretationClassification_Rule_2": {
+  "inputs": [
+   {
+    "variable": "hiNormal",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiNormal < other-1)",
+     "rel(hiNormal < other+0)",
+     "rel(hiNormal < other+1)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "valueNumeric",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "hiCritical",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiCritical > other+1)",
+     "rel(hiCritical > other-1)",
+     "rel(hiCritical > other+0)"
+    ],
+    "domain_scores": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   1,
+   3
+  ],
+  "full_product": 9,
+  "vectors_enumerated": 9,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Interpretation Classification::Decision_NumericInterpretationClassification_Rule_3": {
+  "inputs": [
+   {
+    "variable": "lowCritical",
+    "kind": "schema_column",
+    "domain": [
+     "rel(lowCritical >= other+0)",
+     "rel(lowCritical >= other+1)",
+     "rel(lowCritical >= other-1)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "valueNumeric",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "hiCritical",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiCritical > other+1)",
+     "rel(hiCritical > other-1)",
+     "rel(hiCritical > other+0)"
+    ],
+    "domain_scores": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "hiNormal",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiNormal >= other+0)",
+     "rel(hiNormal >= other+1)",
+     "rel(hiNormal >= other-1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   1,
+   3,
+   3
+  ],
+  "full_product": 27,
+  "vectors_enumerated": 27,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    0,
+    1,
+    0
+   ],
+   [
+    2,
+    0,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    2
+   ],
+   [
+    2,
+    0,
+    1,
+    1
+   ],
+   [
+    2,
+    0,
+    1,
+    2
+   ],
+   [
+    2,
+    0,
+    2,
+    1
+   ],
+   [
+    2,
+    0,
+    2,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Interpretation Classification::Decision_NumericInterpretationClassification_Rule_4": {
+  "inputs": [
+   {
+    "variable": "lowNormal",
+    "kind": "schema_column",
+    "domain": [
+     "rel(lowNormal > other+1)",
+     "rel(lowNormal > other-1)",
+     "rel(lowNormal > other+0)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "valueNumeric",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "hiCritical",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiCritical > other+1)",
+     "rel(hiCritical > other-1)",
+     "rel(hiCritical > other+0)"
+    ],
+    "domain_scores": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "hiNormal",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiNormal >= other+0)",
+     "rel(hiNormal >= other+1)",
+     "rel(hiNormal >= other-1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "lowCritical",
+    "kind": "schema_column",
+    "domain": [
+     "rel(lowCritical < other-1)",
+     "rel(lowCritical < other+0)",
+     "rel(lowCritical < other+1)"
+    ],
+    "domain_scores": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   1,
+   3,
+   3,
+   3
+  ],
+  "full_product": 81,
+  "vectors_enumerated": 81,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    2,
+    2,
+    0
+   ],
+   [
+    2,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    2,
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    2,
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    2,
+    0,
+    2,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    2,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    2,
+    2
+   ],
+   [
+    1,
+    0,
+    2,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    2,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    2,
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    2,
+    0,
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    0,
+    1,
+    2,
+    2
+   ],
+   [
+    2,
+    0,
+    2,
+    1,
+    1
+   ],
+   [
+    2,
+    0,
+    2,
+    1,
+    2
+   ],
+   [
+    2,
+    0,
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    0,
+    2,
+    2,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Numeric Interpretation Classification::Decision_NumericInterpretationClassification_Rule_5": {
+  "inputs": [
+   {
+    "variable": "valueNumeric",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "hiCritical",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiCritical > other+1)",
+     "rel(hiCritical > other-1)",
+     "rel(hiCritical > other+0)"
+    ],
+    "domain_scores": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "hiNormal",
+    "kind": "schema_column",
+    "domain": [
+     "rel(hiNormal >= other+0)",
+     "rel(hiNormal >= other+1)",
+     "rel(hiNormal >= other-1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "lowCritical",
+    "kind": "schema_column",
+    "domain": [
+     "rel(lowCritical < other-1)",
+     "rel(lowCritical < other+0)",
+     "rel(lowCritical < other+1)"
+    ],
+    "domain_scores": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "lowNormal",
+    "kind": "schema_column",
+    "domain": [
+     "rel(lowNormal <= other-1)",
+     "rel(lowNormal <= other+0)",
+     "rel(lowNormal <= other+1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   3,
+   3,
+   3,
+   3
+  ],
+  "full_product": 81,
+  "vectors_enumerated": 81,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    2,
+    0
+   ],
+   [
+    0,
+    2,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    2,
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   [
+    0,
+    1,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    0,
+    2
+   ],
+   [
+    0,
+    2,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    0,
+    2
+   ],
+   [
+    0,
+    2,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    2,
+    2,
+    0,
+    2
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    2,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    2,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    2,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    2,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    2,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    2,
+    2
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    1,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   [
+    0,
+    1,
+    2,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    2,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    2,
+    2
+   ],
+   [
+    0,
+    2,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    2,
+    1,
+    2,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    2,
+    2
+   ],
+   [
+    0,
+    2,
+    2,
+    1,
+    1
+   ],
+   [
+    0,
+    2,
+    2,
+    1,
+    2
+   ],
+   [
+    0,
+    2,
+    2,
+    2,
+    1
+   ],
+   [
+    0,
+    2,
+    2,
+    2,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Concept Preferred Name Validity::Decision_ConceptPreferredNameValidity_Rule_1": {
+  "inputs": [
+   {
+    "variable": "localePreferred",
+    "kind": "schema_column",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Concept Preferred Name Validity::Decision_ConceptPreferredNameValidity_Rule_2": {
+  "inputs": [
+   {
+    "variable": "isIndexTerm",
+    "kind": "derived_case",
+    "domain": [
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000
+    ]
+   },
+   {
+    "variable": "localePreferred",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Concept Preferred Name Validity::Decision_ConceptPreferredNameValidity_Rule_3": {
+  "inputs": [
+   {
+    "variable": "isIndexTerm",
+    "kind": "derived_case",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "isShortName",
+    "kind": "derived_case",
+    "domain": [
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000
+    ]
+   },
+   {
+    "variable": "localePreferred",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   1,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Concept Preferred Name Validity::Decision_ConceptPreferredNameValidity_Rule_4": {
+  "inputs": [
+   {
+    "variable": "isIndexTerm",
+    "kind": "derived_case",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   },
+   {
+    "variable": "isShortName",
+    "kind": "derived_case",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "localePreferred",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     2
+    ]
+   },
+   {
+    "variable": "voided",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "full_product": 16,
+  "vectors_enumerated": 16,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Concept Preferred Name Validity::Decision_ConceptPreferredNameValidity_Rule_5": {
+  "inputs": [
+   {
+    "variable": "isIndexTerm",
+    "kind": "derived_case",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     2
+    ]
+   },
+   {
+    "variable": "isShortName",
+    "kind": "derived_case",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   },
+   {
+    "variable": "localePreferred",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     3
+    ]
+   },
+   {
+    "variable": "voided",
+    "kind": "schema_column",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "full_product": 16,
+  "vectors_enumerated": 16,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Order Scheduled Date Urgency Consistency::Decision_OrderScheduledDateUrgencyConsistency_Rule_1": {
+  "inputs": [
+   {
+    "variable": "scheduledDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "urgency",
+    "kind": "schema_column",
+    "domain": [
+     "const('ON_SCHEDULED_DATE')",
+     "const('1_')"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Order Scheduled Date Urgency Consistency::Decision_OrderScheduledDateUrgencyConsistency_Rule_2": {
+  "inputs": [
+   {
+    "variable": "scheduledDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     1
+    ]
+   },
+   {
+    "variable": "urgency",
+    "kind": "schema_column",
+    "domain": [
+     "const('1_')",
+     "const('ON_SCHEDULED_DATE')"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Order Scheduled Date Urgency Consistency::Decision_OrderScheduledDateUrgencyConsistency_Rule_3": {
+  "inputs": [
+   {
+    "variable": "scheduledDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1002,
+     0
+    ]
+   },
+   {
+    "variable": "urgency",
+    "kind": "schema_column",
+    "domain": [
+     "const('ON_SCHEDULED_DATE')",
+     "const('1_')"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Order Scheduled Date Urgency Consistency::Decision_OrderScheduledDateUrgencyConsistency_Rule_4": {
+  "inputs": [
+   {
+    "variable": "scheduledDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1002,
+     1
+    ]
+   },
+   {
+    "variable": "urgency",
+    "kind": "schema_column",
+    "domain": [
+     "const('1_')",
+     "const('ON_SCHEDULED_DATE')"
+    ],
+    "domain_scores": [
+     1002,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Preferred Identifier Requirement::Decision_PreferredIdentifierRequirement_Rule_1": {
+  "inputs": [
+   {
+    "variable": "preferredIdentifierCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(1)",
+     "const(2)",
+     "const(0)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Preferred Identifier Requirement::Decision_PreferredIdentifierRequirement_Rule_2": {
+  "inputs": [
+   {
+    "variable": "identifierCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(1)",
+     "const(2)",
+     "const(0)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "preferredIdentifierCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)",
+     "const(2)"
+    ],
+    "domain_scores": [
+     1001,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   3
+  ],
+  "full_product": 9,
+  "vectors_enumerated": 9,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Preferred Identifier Requirement::Decision_PreferredIdentifierRequirement_Rule_3": {
+  "inputs": [
+   {
+    "variable": "identifierCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(2)",
+     "const(0)",
+     "const(1)"
+    ],
+    "domain_scores": [
+     1001,
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "preferredIdentifierCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)",
+     "const(2)"
+    ],
+    "domain_scores": [
+     1001,
+     1,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   3
+  ],
+  "full_product": 9,
+  "vectors_enumerated": 9,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Location Requirement::Decision_IdentifierLocationRequirement_Rule_1": {
+  "inputs": [
+   {
+    "variable": "locationSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Location Requirement::Decision_IdentifierLocationRequirement_Rule_2": {
+  "inputs": [
+   {
+    "variable": "locationBehavior",
+    "kind": "schema_column",
+    "domain": [
+     "const('REQUIRED')",
+     "const('1_')"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "locationSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Location Requirement::Decision_IdentifierLocationRequirement_Rule_3": {
+  "inputs": [
+   {
+    "variable": "locationBehavior",
+    "kind": "schema_column",
+    "domain": [
+     "const('NOT_USED')",
+     "const('1_')",
+     "const('REQUIRED')"
+    ],
+    "domain_scores": [
+     1001,
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "locationSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   2
+  ],
+  "full_product": 6,
+  "vectors_enumerated": 6,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Uniqueness Check::Decision_IdentifierUniquenessCheck_Rule_1": {
+  "inputs": [
+   {
+    "variable": "uniquenessBehavior",
+    "kind": "schema_column",
+    "domain": [
+     "const('NON_UNIQUE')",
+     "const('1_')"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Uniqueness Check::Decision_IdentifierUniquenessCheck_Rule_2": {
+  "inputs": [
+   {
+    "variable": "inUseByAnotherPatient",
+    "kind": "exists",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "uniquenessBehavior",
+    "kind": "schema_column",
+    "domain": [
+     "const('1_')",
+     "const('NON_UNIQUE')"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Uniqueness Check::Decision_IdentifierUniquenessCheck_Rule_3": {
+  "inputs": [
+   {
+    "variable": "duplicateWithinSamePatient",
+    "kind": "exists",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "inUseByAnotherPatient",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "uniquenessBehavior",
+    "kind": "schema_column",
+    "domain": [
+     "const('1_')",
+     "const('NON_UNIQUE')"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Format Validity::Decision_IdentifierFormatAndCheckDigitValidity_Rule_1": {
+  "inputs": [
+   {
+    "variable": "identifierBlank",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Format Validity::Decision_IdentifierFormatAndCheckDigitValidity_Rule_2": {
+  "inputs": [
+   {
+    "variable": "formatSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "identifierBlank",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "identifierMatchesFormat",
+    "kind": "regex_match",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Format Validity::Decision_IdentifierFormatAndCheckDigitValidity_Rule_3": {
+  "inputs": [
+   {
+    "variable": "formatSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     1
+    ]
+   },
+   {
+    "variable": "identifierBlank",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   },
+   {
+    "variable": "identifierMatchesFormat",
+    "kind": "regex_match",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Identifier Format Validity::Decision_IdentifierFormatAndCheckDigitValidity_Rule_4": {
+  "inputs": [
+   {
+    "variable": "formatSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1002,
+     0
+    ]
+   },
+   {
+    "variable": "identifierBlank",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     2
+    ]
+   },
+   {
+    "variable": "identifierMatchesFormat",
+    "kind": "regex_match",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Birthdate Validity::Decision_BirthdateValidity_Rule_1": {
+  "inputs": [
+   {
+    "variable": "birthdate",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "evaluationTime",
+    "kind": "not_persisted",
+    "domain": [
+     "rel(evaluationTime < other-1)",
+     "rel(evaluationTime < other+0)",
+     "rel(evaluationTime < other+1)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Death Record Consistency::Decision_DeathRecordConsistency_Rule_1": {
+  "inputs": [
+   {
+    "variable": "dead",
+    "kind": "schema_column",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Death Record Consistency::Decision_DeathRecordConsistency_Rule_2": {
+  "inputs": [
+   {
+    "variable": "causeOfDeathNonCodedSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "causeOfDeathSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "dead",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Death Record Consistency::Decision_DeathRecordConsistency_Rule_3": {
+  "inputs": [
+   {
+    "variable": "causeOfDeathNonCodedSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "causeOfDeathSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "dead",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Death Record Consistency::Decision_DeathRecordConsistency_Rule_4": {
+  "inputs": [
+   {
+    "variable": "causeOfDeathNonCodedSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   },
+   {
+    "variable": "causeOfDeathSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   },
+   {
+    "variable": "dead",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     2
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Death Record Consistency::Decision_DeathRecordConsistency_Rule_5": {
+  "inputs": [
+   {
+    "variable": "causeOfDeathNonCodedSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1002,
+     1
+    ]
+   },
+   {
+    "variable": "causeOfDeathSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1002,
+     1
+    ]
+   },
+   {
+    "variable": "dead",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     3
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Patient State Date Validity::Decision_PatientStateDateValidity_Rule_1": {
+  "inputs": [
+   {
+    "variable": "endDate",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "endDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "startDate",
+    "kind": "schema_column",
+    "domain": [
+     "rel(startDate > other+1)",
+     "rel(startDate > other-1)",
+     "rel(startDate > other+0)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "startDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   2,
+   3,
+   2
+  ],
+  "full_product": 12,
+  "vectors_enumerated": 12,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Patient State Date Validity::Decision_PatientStateDateValidity_Rule_2": {
+  "inputs": [
+   {
+    "variable": "endDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     1
+    ]
+   },
+   {
+    "variable": "startDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "endDate",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "startDate",
+    "kind": "schema_column",
+    "domain": [
+     "rel(startDate <= other-1)",
+     "rel(startDate <= other+0)",
+     "rel(startDate <= other+1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   1,
+   3
+  ],
+  "full_product": 12,
+  "vectors_enumerated": 12,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    2
+   ]
+  ]
+ },
+ "OpenMRS::Patient State Date Validity::Decision_PatientStateDateValidity_Rule_3": {
+  "inputs": [
+   {
+    "variable": "endDate",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "endDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     2
+    ]
+   },
+   {
+    "variable": "startDate",
+    "kind": "schema_column",
+    "domain": [
+     "rel(startDate <= other-1)",
+     "rel(startDate <= other+0)",
+     "rel(startDate <= other-1)",
+     "rel(startDate <= other+0)",
+     "rel(startDate <= other+1)",
+     "rel(startDate <= other+1)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "startDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   2,
+   6,
+   2
+  ],
+  "full_product": 24,
+  "vectors_enumerated": 24,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    3,
+    0
+   ],
+   [
+    0,
+    0,
+    4,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    3,
+    0
+   ],
+   [
+    0,
+    1,
+    4,
+    0
+   ],
+   [
+    0,
+    1,
+    5,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    3,
+    1
+   ],
+   [
+    0,
+    0,
+    4,
+    1
+   ],
+   [
+    0,
+    0,
+    5,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    3,
+    1
+   ],
+   [
+    0,
+    1,
+    4,
+    1
+   ],
+   [
+    0,
+    1,
+    5,
+    1
+   ]
+  ]
+ },
+ "OpenMRS::Patient State Date Validity::Decision_PatientStateDateValidity_Rule_4": {
+  "inputs": [
+   {
+    "variable": "endDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1003,
+     0
+    ]
+   },
+   {
+    "variable": "startDateSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     2,
+     1
+    ]
+   },
+   {
+    "variable": "endDate",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "startDate",
+    "kind": "schema_column",
+    "domain": [
+     "rel(startDate <= other-1)",
+     "rel(startDate <= other+0)",
+     "rel(startDate > other+1)",
+     "rel(startDate <= other+1)",
+     "rel(startDate > other-1)",
+     "rel(startDate > other+0)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   1,
+   6
+  ],
+  "full_product": 24,
+  "vectors_enumerated": 24,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    4
+   ],
+   [
+    0,
+    0,
+    0,
+    5
+   ],
+   [
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    3
+   ],
+   [
+    1,
+    0,
+    0,
+    4
+   ],
+   [
+    1,
+    0,
+    0,
+    5
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    0,
+    1,
+    0,
+    3
+   ],
+   [
+    0,
+    1,
+    0,
+    4
+   ],
+   [
+    0,
+    1,
+    0,
+    5
+   ],
+   [
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    2
+   ],
+   [
+    1,
+    1,
+    0,
+    3
+   ],
+   [
+    1,
+    1,
+    0,
+    4
+   ],
+   [
+    1,
+    1,
+    0,
+    5
+   ]
+  ]
+ }
+}

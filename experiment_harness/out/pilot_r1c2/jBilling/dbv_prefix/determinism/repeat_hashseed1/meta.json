@@ -1,0 +1,32 @@
+{
+  "case_study": "jBilling",
+  "setup": "dbv",
+  "max_vectors_per_rule": null,
+  "databases": 33,
+  "vectors_total": 122,
+  "boundary_product_total": 122,
+  "exhaustive_rules": 20,
+  "records": 20,
+  "max_vectors_of_a_rule": 32,
+  "evaluation_equivalents": 660,
+  "leaf_assignments": {
+    "applied": 231,
+    "already_at_value": 127,
+    "skipped_not_derivable": 0,
+    "skipped_unresolved": 0,
+    "skipped_not_applicable": 0
+  },
+  "seconds_plan": 0.01,
+  "seconds_generate": 0.06,
+  "seconds_score_instrumentation": 0.07,
+  "seconds_validate": 0.0,
+  "seconds_total": 0.15,
+  "validated": false,
+  "claimed_records": 18,
+  "validation_errors": [],
+  "suite_size_firstfit": 0,
+  "git_commit": "156cf85c5460f2f984da34c76f31536344fcce0a",
+  "compiled_constraints_sha256": "57ee26c6b8b41f0af57177c08165018b8654f18de2762993ac49f359d9ab78b8",
+  "pythonhashseed": "1",
+  "finished_at": "2026-12-05T21:50:41"
+}

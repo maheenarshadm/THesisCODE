@@ -1,4 +1,4 @@
-case_study,rule_id,decision,bridge_archive_verified_reps,bridge_union_verified_reps,bridge_all_archive_verified_reps,bridge_all_union_verified_reps,dbv_archive_verified_reps,dbv_union_verified_reps
+case_study,rule_id,decision,bridge_1B_archive_verified_reps,bridge_1B_union_verified_reps,bridge_all_1B_archive_verified_reps,bridge_all_1B_union_verified_reps,dbv_1B_archive_verified_reps,dbv_1B_union_verified_reps
 jBilling,Decision_AgeingStatusChangeOrderAction_Rule_4,Ageing Status Change Order Action,3/3,3/3,3/3,3/3,1/1,1/1
 jBilling,Decision_AgeingStepAdvancement_Rule_1,Ageing Step Advancement,3/3,3/3,3/3,3/3,1/1,1/1
 jBilling,Decision_AgeingStepAdvancement_Rule_2,Ageing Step Advancement,3/3,3/3,3/3,3/3,1/1,1/1
@@ -89,7 +89,7 @@ OpenMRS,Decision_OrderScheduledDateUrgencyConsistency_Rule_2,Order Scheduled Dat
 OpenMRS,Decision_OrderScheduledDateUrgencyConsistency_Rule_3,Order Scheduled Date Urgency Consistency,3/3,3/3,3/3,3/3,1/1,1/1
 OpenMRS,Decision_OrderScheduledDateUrgencyConsistency_Rule_4,Order Scheduled Date Urgency Consistency,3/3,3/3,3/3,3/3,1/1,1/1
 OpenMRS,Decision_PatientStateDateValidity_Rule_1,Patient State Date Validity,3/3,3/3,3/3,3/3,1/1,1/1
-OpenMRS,Decision_PatientStateDateValidity_Rule_2,Patient State Date Validity,3/3,3/3,3/3,3/3,0/1,0/1
+OpenMRS,Decision_PatientStateDateValidity_Rule_2,Patient State Date Validity,3/3,3/3,3/3,3/3,1/1,1/1
 OpenMRS,Decision_PatientStateDateValidity_Rule_3,Patient State Date Validity,3/3,3/3,3/3,3/3,1/1,1/1
 OpenMRS,Decision_PatientStateDateValidity_Rule_4,Patient State Date Validity,3/3,3/3,3/3,3/3,1/1,1/1
 OpenMRS,Decision_PreferredIdentifierRequirement_Rule_1,Preferred Identifier Requirement,3/3,3/3,3/3,3/3,1/1,1/1

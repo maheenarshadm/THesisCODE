@@ -1,0 +1,32 @@
+{
+  "case_study": "FLEX2",
+  "setup": "dbv",
+  "max_vectors_per_rule": null,
+  "databases": 1801,
+  "vectors_total": 28893,
+  "boundary_product_total": 28893,
+  "exhaustive_rules": 77,
+  "records": 77,
+  "max_vectors_of_a_rule": 1800,
+  "evaluation_equivalents": 138677,
+  "leaf_assignments": {
+    "applied": 113626,
+    "already_at_value": 46753,
+    "skipped_not_derivable": 0,
+    "skipped_unresolved": 0,
+    "skipped_not_applicable": 9583
+  },
+  "seconds_plan": 0.36,
+  "seconds_generate": 315.05,
+  "seconds_score_instrumentation": 147.71,
+  "seconds_validate": 0.0,
+  "seconds_total": 466.11,
+  "validated": false,
+  "claimed_records": 74,
+  "validation_errors": [],
+  "suite_size_firstfit": 0,
+  "git_commit": "156cf85c5460f2f984da34c76f31536344fcce0a",
+  "compiled_constraints_sha256": "57ee26c6b8b41f0af57177c08165018b8654f18de2762993ac49f359d9ab78b8",
+  "pythonhashseed": "1",
+  "finished_at": "2026-12-05T21:40:46"
+}

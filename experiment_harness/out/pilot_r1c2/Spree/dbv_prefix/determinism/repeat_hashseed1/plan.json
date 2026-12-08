@@ -1,0 +1,1415 @@
+{
+ "Spree::Promotion Customer Group Eligibility::Decision_PromotionCustomerGroupEligibility_rule_1": {
+  "inputs": [
+   {
+    "variable": "customerIdPresent",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "Spree::Promotion Customer Group Eligibility::Decision_PromotionCustomerGroupEligibility_rule_2": {
+  "inputs": [
+   {
+    "variable": "promotionTargetGroupsConfigured",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "customerIdPresent",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "Spree::Promotion Customer Group Eligibility::Decision_PromotionCustomerGroupEligibility_rule_4": {
+  "inputs": [
+   {
+    "variable": "customerIdPresent",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "promotionTargetGroupsConfigured",
+    "kind": "exists",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "customerGroupIds",
+    "kind": "schema_column",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   1
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0
+   ]
+  ]
+ },
+ "Spree::First-Order Promotion Eligibility::Decision_FirstOrderPromotionEligibility_rule_1": {
+  "inputs": [
+   {
+    "variable": "userOrEmailPresent",
+    "kind": "any_not_null",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "Spree::First-Order Promotion Eligibility::Decision_FirstOrderPromotionEligibility_rule_2": {
+  "inputs": [
+   {
+    "variable": "__prior_completed_order_count",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "userOrEmailPresent",
+    "kind": "any_not_null",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "Spree::First-Order Promotion Eligibility::Decision_FirstOrderPromotionEligibility_rule_3": {
+  "inputs": [
+   {
+    "variable": "userOrEmailPresent",
+    "kind": "any_not_null",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "__prior_completed_order_count",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(1)",
+     "const(0)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "Spree::One-Use-Per-User Promotion Eligibility::Decision_OneUsePerUserEligibility_rule_1": {
+  "inputs": [
+   {
+    "variable": "customerPresent",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "Spree::One-Use-Per-User Promotion Eligibility::Decision_OneUsePerUserEligibility_rule_2": {
+  "inputs": [
+   {
+    "variable": "priorPromotionUsageCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "customerPresent",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "Spree::One-Use-Per-User Promotion Eligibility::Decision_OneUsePerUserEligibility_rule_3": {
+  "inputs": [
+   {
+    "variable": "customerPresent",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "priorPromotionUsageCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(1)",
+     "const(0)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "Spree::Promotion Temporal Availability::Decision_PromotionTemporalAvailability_rule_1": {
+  "inputs": [
+   {
+    "variable": "evaluationTime",
+    "kind": "not_persisted",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "startsAt",
+    "kind": "schema_column",
+    "domain": [
+     "rel(startsAt > other+1)",
+     "rel(startsAt > other-1)",
+     "rel(startsAt > other+0)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ },
+ "Spree::Promotion Temporal Availability::Decision_PromotionTemporalAvailability_rule_2": {
+  "inputs": [
+   {
+    "variable": "evaluationTime",
+    "kind": "not_persisted",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "expiresAt",
+    "kind": "schema_column",
+    "domain": [
+     "rel(expiresAt < other-1)",
+     "rel(expiresAt < other+0)",
+     "rel(expiresAt < other+1)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "expiresAtSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "startsAt",
+    "kind": "schema_column",
+    "domain": [
+     "rel(startsAt <= other-1)",
+     "rel(startsAt <= other+0)",
+     "rel(startsAt <= other+1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   3,
+   2,
+   3
+  ],
+  "full_product": 18,
+  "vectors_enumerated": 18,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    2
+   ],
+   [
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    2,
+    1,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    2
+   ]
+  ]
+ },
+ "Spree::Promotion Temporal Availability::Decision_PromotionTemporalAvailability_rule_3": {
+  "inputs": [
+   {
+    "variable": "evaluationTime",
+    "kind": "not_persisted",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "startsAt",
+    "kind": "schema_column",
+    "domain": [
+     "rel(startsAt <= other-1)",
+     "rel(startsAt <= other+0)",
+     "rel(startsAt <= other+1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "expiresAt",
+    "kind": "schema_column",
+    "domain": [
+     "rel(expiresAt >= other+0)",
+     "rel(expiresAt >= other+1)",
+     "rel(expiresAt >= other-1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "expiresAtSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   3,
+   3,
+   2
+  ],
+  "full_product": 18,
+  "vectors_enumerated": 18,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    1
+   ],
+   [
+    0,
+    2,
+    2,
+    1
+   ]
+  ]
+ },
+ "Spree::Promotion Usage Limit Exceeded::Decision_PromotionUsageLimitExceeded_rule_1": {
+  "inputs": [
+   {
+    "variable": "usageLimitSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "Spree::Promotion Usage Limit Exceeded::Decision_PromotionUsageLimitExceeded_rule_2": {
+  "inputs": [
+   {
+    "variable": "usageLimit",
+    "kind": "schema_column",
+    "domain": [
+     "const(-1)",
+     "const(0)",
+     "const(1)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "usageLimitSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3,
+   2
+  ],
+  "full_product": 6,
+  "vectors_enumerated": 6,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "Spree::Promotion Usage Limit Exceeded::Decision_PromotionUsageLimitExceeded_rule_3": {
+  "inputs": [
+   {
+    "variable": "adjustedCreditsCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "usageLimit",
+    "kind": "schema_column",
+    "domain": [
+     "const(1)",
+     "rel(usageLimit <= other-1)",
+     "rel(usageLimit <= other+0)",
+     "const(-1)",
+     "const(0)",
+     "rel(usageLimit <= other+1)"
+    ],
+    "domain_scores": [
+     1001,
+     1000,
+     1000,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "usageLimitSet",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   6,
+   2
+  ],
+  "full_product": 12,
+  "vectors_enumerated": 12,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    3,
+    0
+   ],
+   [
+    0,
+    4,
+    0
+   ],
+   [
+    0,
+    5,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    3,
+    1
+   ],
+   [
+    0,
+    4,
+    1
+   ],
+   [
+    0,
+    5,
+    1
+   ]
+  ]
+ },
+ "Spree::Promotion Usage Limit Exceeded::Decision_PromotionUsageLimitExceeded_rule_4": {
+  "inputs": [
+   {
+    "variable": "usageLimitSet",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     2,
+     1
+    ]
+   },
+   {
+    "variable": "usageLimit",
+    "kind": "schema_column",
+    "domain": [
+     "const(-1)",
+     "const(0)",
+     "const(1)",
+     "rel(usageLimit > other+1)",
+     "rel(usageLimit > other-1)",
+     "rel(usageLimit > other+0)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "adjustedCreditsCount",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   6,
+   1
+  ],
+  "full_product": 12,
+  "vectors_enumerated": 12,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    3,
+    0
+   ],
+   [
+    0,
+    4,
+    0
+   ],
+   [
+    0,
+    5,
+    0
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    2,
+    0
+   ],
+   [
+    1,
+    3,
+    0
+   ],
+   [
+    1,
+    4,
+    0
+   ],
+   [
+    1,
+    5,
+    0
+   ]
+  ]
+ },
+ "Spree::Promotion Tiered Percent Discount Selection::Decision_PromotionTieredPercentSelection_rule_1": {
+  "inputs": [
+   {
+    "variable": "orderAmount",
+    "kind": "schema_column",
+    "domain": [
+     "const(500)",
+     "const(501)",
+     "const(499)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "Spree::Promotion Tiered Percent Discount Selection::Decision_PromotionTieredPercentSelection_rule_2": {
+  "inputs": [
+   {
+    "variable": "orderAmount",
+    "kind": "schema_column",
+    "domain": [
+     "const(200)",
+     "const(201)",
+     "const(499)",
+     "const(500)",
+     "const(501)",
+     "const(199)"
+    ],
+    "domain_scores": [
+     1001,
+     1001,
+     1001,
+     1000,
+     1000,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   6
+  ],
+  "full_product": 6,
+  "vectors_enumerated": 6,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "Spree::Promotion Tiered Percent Discount Selection::Decision_PromotionTieredPercentSelection_rule_3": {
+  "inputs": [
+   {
+    "variable": "orderAmount",
+    "kind": "schema_column",
+    "domain": [
+     "const(199)",
+     "const(499)",
+     "const(200)",
+     "const(201)",
+     "const(500)",
+     "const(501)"
+    ],
+    "domain_scores": [
+     2,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   6
+  ],
+  "full_product": 6,
+  "vectors_enumerated": 6,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "Spree::Price List Volume Adjustment Tier Selection::Decision_PriceListAdjustmentTierSelection_rule_1": {
+  "inputs": [
+   {
+    "variable": "purchaseQuantity",
+    "kind": "schema_column",
+    "domain": [
+     "const(100)",
+     "const(101)",
+     "const(99)"
+    ],
+    "domain_scores": [
+     1000,
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "Spree::Price List Volume Adjustment Tier Selection::Decision_PriceListAdjustmentTierSelection_rule_2": {
+  "inputs": [
+   {
+    "variable": "purchaseQuantity",
+    "kind": "schema_column",
+    "domain": [
+     "const(50)",
+     "const(51)",
+     "const(99)",
+     "const(100)",
+     "const(101)",
+     "const(49)"
+    ],
+    "domain_scores": [
+     1001,
+     1001,
+     1001,
+     1000,
+     1000,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   6
+  ],
+  "full_product": 6,
+  "vectors_enumerated": 6,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "Spree::Price List Volume Adjustment Tier Selection::Decision_PriceListAdjustmentTierSelection_rule_3": {
+  "inputs": [
+   {
+    "variable": "purchaseQuantity",
+    "kind": "schema_column",
+    "domain": [
+     "const(49)",
+     "const(99)",
+     "const(50)",
+     "const(51)",
+     "const(100)",
+     "const(101)"
+    ],
+    "domain_scores": [
+     2,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   6
+  ],
+  "full_product": 6,
+  "vectors_enumerated": 6,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ }
+}

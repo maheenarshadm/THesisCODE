@@ -14,19 +14,20 @@
     "already_at_value": 46753,
     "skipped_not_derivable": 0,
     "skipped_unresolved": 0,
-    "skipped_not_applicable": 9583
+    "skipped_not_applicable": 9583,
+    "skipped_column_nulled_by_vector": 0
   },
-  "seconds_plan": 0.36,
-  "seconds_generate": 315.05,
-  "seconds_score_instrumentation": 147.71,
+  "seconds_plan": 0.5,
+  "seconds_generate": 265.54,
+  "seconds_score_instrumentation": 115.5,
   "seconds_validate": 0.0,
-  "seconds_total": 466.11,
+  "seconds_total": 384.23,
   "validated": false,
   "claimed_records": 74,
   "validation_errors": [],
   "suite_size_firstfit": 0,
-  "git_commit": "156cf85c5460f2f984da34c76f31536344fcce0a",
+  "git_commit": "82ca9e6c250506ea4d6e19d3c042fd7ff1002163 (uncommitted changes present)",
   "compiled_constraints_sha256": "57ee26c6b8b41f0af57177c08165018b8654f18de2762993ac49f359d9ab78b8",
   "pythonhashseed": "1",
-  "finished_at": "2026-12-05T21:40:46"
+  "finished_at": "2026-12-08T20:14:29"
 }
