@@ -1,0 +1,17 @@
+{
+  "source": "D:\\thesis_revision\\case_study_4_spree\\bridge_pilot\\spree_merged.db",
+  "run_date_for_day_100": "2026-12-08T12:00:00",
+  "rows": 59,
+  "accepted_as_generated": 44,
+  "loaded_after_not_null_fills": 44,
+  "rows_with_fills": 15,
+  "rows_with_dropped_values": 0,
+  "sequences_after_load": [
+    "spree_promotions: 30000006",
+    "spree_promotion_actions: 30000003",
+    "spree_orders: 16000020",
+    "spree_line_items: 3",
+    "spree_order_promotions: 2",
+    "spree_discounts: 1"
+  ]
+}

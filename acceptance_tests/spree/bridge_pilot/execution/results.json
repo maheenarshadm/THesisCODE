@@ -1,0 +1,896 @@
+{
+  "results": [
+    {
+      "check": "F1",
+      "decision": "First-Order Promotion Eligibility",
+      "rule": "1",
+      "category": "upstream dependency (Prior Completed Order Count)",
+      "subject": 16000004,
+      "procedure": "apply ATpilot1615001 to order B16000004; inputs {'userOrEmailPresent': False, 'priorCompletedOrderCount': 0}",
+      "validator_predicts": "{\"firstOrderEligible\": false}",
+      "spree_observed": "201; ATpilot1615001: discount 0.00 (code kept pending, not applied); item_total 1.0; other discount rows on the order: X -1.0",
+      "spree_outcome": "{\"firstOrderEligible\": false}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "F1b",
+      "decision": "First-Order Promotion Eligibility",
+      "rule": "1",
+      "category": "upstream dependency",
+      "subject": 1,
+      "procedure": "apply ATpilot1615001 to order B1; inputs {'userOrEmailPresent': False, 'priorCompletedOrderCount': 0}",
+      "validator_predicts": "{\"firstOrderEligible\": false}",
+      "spree_observed": "500 None: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, ",
+      "spree_outcome": "{\"firstOrderEligible\": false}",
+      "agree": "blocked",
+      "note": "Generated spree_order_promotions row 1 links order 1 to promotion_id NULL; every update of order 1 raises in Spree (OrderPromotion#name delegated to a nil promotion), HTTP 500."
+    },
+    {
+      "check": "F2",
+      "decision": "First-Order Promotion Eligibility",
+      "rule": "2",
+      "category": "upstream dependency + aggregate over related orders",
+      "subject": 16000014,
+      "procedure": "apply ATpilot1615001 to order B16000014; inputs {'userOrEmailPresent': True, 'priorCompletedOrderCount': 0}",
+      "validator_predicts": "{\"firstOrderEligible\": true}",
+      "spree_observed": "201; ATpilot1615001: discount 0.10 applied; item_total 1.0",
+      "spree_outcome": "{\"firstOrderEligible\": true}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "F3",
+      "decision": "First-Order Promotion Eligibility",
+      "rule": "3",
+      "category": "default row; upstream dependency + aggregate over related orders",
+      "subject": 2,
+      "procedure": "apply ATpilot1615001 to order B2; inputs {'userOrEmailPresent': True, 'priorCompletedOrderCount': 12}",
+      "validator_predicts": "{\"firstOrderEligible\": false}",
+      "spree_observed": "201; ATpilot1615001: discount 0.00 (code kept pending, not applied); item_total 1.0; other discount rows on the order: BRIDGE2000001 -0.1",
+      "spree_outcome": "{\"firstOrderEligible\": false}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "F3b",
+      "decision": "First-Order Promotion Eligibility",
+      "rule": "3",
+      "category": "default row; upstream dependency + aggregate over related orders",
+      "subject": 16000006,
+      "procedure": "apply ATpilot1615001 to order B16000006; inputs {'userOrEmailPresent': True, 'priorCompletedOrderCount': 12}",
+      "validator_predicts": "{\"firstOrderEligible\": false}",
+      "spree_observed": "201; ATpilot1615001: discount 0.00 (code kept pending, not applied); item_total 1.0",
+      "spree_outcome": "{\"firstOrderEligible\": false}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "O1",
+      "decision": "One-Use-Per-User Promotion Eligibility",
+      "rule": "1",
+      "category": "first row",
+      "subject": 16000005,
+      "procedure": "apply ATpilot1615002 to order B16000005; inputs {'customerPresent': False, 'priorPromotionUsageCount': 0}",
+      "validator_predicts": "{\"oneUsePerUserEligible\": false}",
+      "spree_observed": "201; ATpilot1615002: discount 0.00 (code kept pending, not applied); item_total 1.0",
+      "spree_outcome": "{\"oneUsePerUserEligible\": false}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "O2",
+      "decision": "One-Use-Per-User Promotion Eligibility",
+      "rule": "2",
+      "category": "aggregate over related rows",
+      "subject": 16000014,
+      "procedure": "apply ATpilot1615002 to order B16000014; inputs {'customerPresent': True, 'priorPromotionUsageCount': 0}",
+      "validator_predicts": "{\"oneUsePerUserEligible\": true}",
+      "spree_observed": "201; ATpilot1615002: discount 0.10 applied; item_total 1.0",
+      "spree_outcome": "{\"oneUsePerUserEligible\": true}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "O3",
+      "decision": "One-Use-Per-User Promotion Eligibility",
+      "rule": "3",
+      "category": "default row; aggregate over related rows (discounts of the customer's completed orders)",
+      "subject": 16000016,
+      "procedure": "apply ATpilot1615002 to order B16000016; inputs {'customerPresent': True, 'priorPromotionUsageCount': 6}",
+      "validator_predicts": "{\"oneUsePerUserEligible\": false}",
+      "spree_observed": "201; ATpilot1615002: discount 0.10 applied; item_total 1.0",
+      "spree_outcome": "{\"oneUsePerUserEligible\": true}",
+      "agree": "NO",
+      "note": "Validator counts discount rows on any of the customer's other completed orders (6). Spree's used_by? counts only completed orders carrying a kind=\"promotion\" discount of THIS promotion; the generated discount rows have kind \"X\" and no promotion, so Spree counts 0."
+    },
+    {
+      "check": "O3b",
+      "decision": "One-Use-Per-User Promotion Eligibility",
+      "rule": "3",
+      "category": "default row; aggregate over related rows",
+      "subject": 16000017,
+      "procedure": "apply ATpilot1615002 to order B16000017; inputs {'customerPresent': True, 'priorPromotionUsageCount': 6}",
+      "validator_predicts": "{\"oneUsePerUserEligible\": false}",
+      "spree_observed": "201; ATpilot1615002: discount 0.10 applied; item_total 1.0",
+      "spree_outcome": "{\"oneUsePerUserEligible\": true}",
+      "agree": "NO",
+      "note": "Validator counts discount rows on any of the customer's other completed orders (6). Spree's used_by? counts only completed orders carrying a kind=\"promotion\" discount of THIS promotion; the generated discount rows have kind \"X\" and no promotion, so Spree counts 0."
+    },
+    {
+      "check": "P1",
+      "decision": "Promotion Tiered Percent Discount Selection",
+      "rule": "1",
+      "category": "first row",
+      "subject": 16000018,
+      "procedure": "apply ATpilot1615003 to order B16000018; inputs {'orderAmount': 512}",
+      "validator_predicts": "{\"discountPercent\": 20}",
+      "spree_observed": "201; ATpilot1615003: discount 102.40 applied; item_total 512.0 (expected 102.40 = 20%)",
+      "spree_outcome": "{\"discountPercent\": 20.0}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "P2",
+      "decision": "Promotion Tiered Percent Discount Selection",
+      "rule": "2",
+      "category": "middle row",
+      "subject": 16000019,
+      "procedure": "apply ATpilot1615003 to order B16000019; inputs {'orderAmount': 256}",
+      "validator_predicts": "{\"discountPercent\": 10}",
+      "spree_observed": "201; ATpilot1615003: discount 25.60 applied; item_total 256.0 (expected 25.60 = 10%)",
+      "spree_outcome": "{\"discountPercent\": 10.0}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "P3",
+      "decision": "Promotion Tiered Percent Discount Selection",
+      "rule": "3",
+      "category": "default row",
+      "subject": 16000020,
+      "procedure": "apply ATpilot1615003 to order B16000020; inputs {'orderAmount': 1}",
+      "validator_predicts": "{\"discountPercent\": \"basePercent\"}",
+      "spree_observed": "201; ATpilot1615003: discount 0.05 applied; item_total 1.0 (expected 0.05 = 5%)",
+      "spree_outcome": "{\"discountPercent\": 5.0}",
+      "agree": "yes",
+      "note": "basePercent is a free DMN variable; the test promotion sets it to 5."
+    },
+    {
+      "check": "V1",
+      "decision": "Price List Volume Adjustment Tier Selection",
+      "rule": "1",
+      "category": "first row",
+      "subject": 1,
+      "procedure": "revert generated line item 1 (quantity 128) to catalog price; inputs {'purchaseQuantity': 128}",
+      "validator_predicts": "{\"adjustmentPercentage\": -20}",
+      "spree_observed": "200; quantity 128, unit price 8.00 (expected 8.00 = -20%)",
+      "spree_outcome": "{\"adjustmentPercentage\": -20.0}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "V2",
+      "decision": "Price List Volume Adjustment Tier Selection",
+      "rule": "2",
+      "category": "middle row",
+      "subject": 2,
+      "procedure": "revert generated line item 2 (quantity 64) to catalog price; inputs {'purchaseQuantity': 64}",
+      "validator_predicts": "{\"adjustmentPercentage\": -10}",
+      "spree_observed": "200; quantity 64, unit price 9.00 (expected 9.00 = -10%)",
+      "spree_outcome": "{\"adjustmentPercentage\": -10.0}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "V3",
+      "decision": "Price List Volume Adjustment Tier Selection",
+      "rule": "3",
+      "category": "default row",
+      "subject": 3,
+      "procedure": "revert generated line item 3 (quantity 1) to catalog price; inputs {'purchaseQuantity': 1}",
+      "validator_predicts": "{\"adjustmentPercentage\": \"priceListBasePercentage\"}",
+      "spree_observed": "200; quantity 1, unit price 9.50 (expected 9.50 = -5%)",
+      "spree_outcome": "{\"adjustmentPercentage\": -5.0}",
+      "agree": "yes",
+      "note": "priceListBasePercentage is a free DMN variable; the test price list sets it to -5."
+    },
+    {
+      "check": "U1",
+      "decision": "Promotion Usage Limit Exceeded",
+      "rule": "1",
+      "category": "first row",
+      "subject": 30000005,
+      "procedure": "apply bridge30000005 to a test-side draft order (50.00); inputs {'usageLimitSet': False, 'usageLimit': None, 'adjustedCreditsCount': 0}",
+      "validator_predicts": "{\"usageLimitExceeded\": false}",
+      "spree_observed": "201; bridge30000005: discount 5.00 applied; item_total 50.0",
+      "spree_outcome": "{\"usageLimitExceeded\": false}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "U2",
+      "decision": "Promotion Usage Limit Exceeded",
+      "rule": "2",
+      "category": "guard row (limit 0)",
+      "subject": 30000006,
+      "procedure": "apply bridge30000006 to a test-side draft order (50.00); inputs {'usageLimitSet': True, 'usageLimit': 0, 'adjustedCreditsCount': 0}",
+      "validator_predicts": "{\"usageLimitExceeded\": false}",
+      "spree_observed": "201; bridge30000006: discount 5.00 applied; item_total 50.0",
+      "spree_outcome": "{\"usageLimitExceeded\": false}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "U3",
+      "decision": "Promotion Usage Limit Exceeded",
+      "rule": "3",
+      "category": "aggregate over related rows (discounts of the promotion's actions)",
+      "subject": 28000001,
+      "procedure": "apply bridge28000001 to a test-side draft order (50.00); inputs {'usageLimitSet': True, 'usageLimit': 1, 'adjustedCreditsCount': 3}",
+      "validator_predicts": "{\"usageLimitExceeded\": true}",
+      "spree_observed": "201; bridge28000001: discount 5.00 applied; item_total 50.0",
+      "spree_outcome": "{\"usageLimitExceeded\": false}",
+      "agree": "NO",
+      "note": "Validator counts 3 discount rows on the promotion's actions. Spree counts distinct checkouts of kind=\"promotion\" discounts joined to an order; the generated rows have kind \"X\" and no order, so Spree counts 0."
+    },
+    {
+      "check": "U4",
+      "decision": "Promotion Usage Limit Exceeded",
+      "rule": "4",
+      "category": "default row; aggregate over related rows",
+      "subject": 30000001,
+      "procedure": "apply bridge30000001 to a test-side draft order (50.00); inputs {'usageLimitSet': True, 'usageLimit': 9, 'adjustedCreditsCount': 3}",
+      "validator_predicts": "{\"usageLimitExceeded\": false}",
+      "spree_observed": "201; bridge30000001: discount 5.00 applied; item_total 50.0",
+      "spree_outcome": "{\"usageLimitExceeded\": false}",
+      "agree": "yes",
+      "note": "Validator counts 3 discount rows on the promotion's actions. Spree counts distinct checkouts of kind=\"promotion\" discounts joined to an order; the generated rows have kind \"X\" and no order, so Spree counts 0."
+    },
+    {
+      "check": "T1",
+      "decision": "Promotion Temporal Availability",
+      "rule": "1",
+      "category": "first row",
+      "subject": 30000002,
+      "procedure": "apply bridge30000002 to a test-side draft order (50.00); inputs {'evaluationTime': 100, 'startsAt': 16777216, 'expiresAt': None, 'expiresAtSet': False}",
+      "validator_predicts": "{\"availabilityStatus\": \"NOT_YET_STARTED\"}",
+      "spree_observed": "422 processing_error: The coupon code is expired",
+      "spree_outcome": "{\"availabilityStatus\": \"NOT_AVAILABLE (Spree: \\\"expired\\\")\"}",
+      "agree": "yes*",
+      "note": "* availability agrees; Spree reports \"expired\" for both NOT_YET_STARTED and EXPIRED, so the status value itself is not distinguishable"
+    },
+    {
+      "check": "T2",
+      "decision": "Promotion Temporal Availability",
+      "rule": "2",
+      "category": "middle row",
+      "subject": 30000003,
+      "procedure": "apply bridge30000003 to a test-side draft order (50.00); inputs {'evaluationTime': 100, 'startsAt': 1, 'expiresAt': 1, 'expiresAtSet': True}",
+      "validator_predicts": "{\"availabilityStatus\": \"EXPIRED\"}",
+      "spree_observed": "422 processing_error: The coupon code is expired",
+      "spree_outcome": "{\"availabilityStatus\": \"NOT_AVAILABLE (Spree: \\\"expired\\\")\"}",
+      "agree": "yes*",
+      "note": "* availability agrees; Spree reports \"expired\" for both NOT_YET_STARTED and EXPIRED, so the status value itself is not distinguishable"
+    },
+    {
+      "check": "T3",
+      "decision": "Promotion Temporal Availability",
+      "rule": "3",
+      "category": "default row",
+      "subject": 30000004,
+      "procedure": "apply bridge30000004 to a test-side draft order (50.00); inputs {'evaluationTime': 100, 'startsAt': 1, 'expiresAt': None, 'expiresAtSet': False}",
+      "validator_predicts": "{\"availabilityStatus\": \"ACTIVE\"}",
+      "spree_observed": "201; bridge30000004: discount 5.00 applied; item_total 50.0",
+      "spree_outcome": "{\"availabilityStatus\": \"ACTIVE\"}",
+      "agree": "yes",
+      "note": ""
+    },
+    {
+      "check": "T3b",
+      "decision": "Promotion Temporal Availability",
+      "rule": "3",
+      "category": "default row (no start date)",
+      "subject": 2000001,
+      "procedure": "apply bridge2000001 to a test-side draft order (50.00); inputs {'evaluationTime': 100, 'startsAt': None, 'expiresAt': None, 'expiresAtSet': False}",
+      "validator_predicts": "{\"availabilityStatus\": \"ACTIVE\"}",
+      "spree_observed": "201; bridge2000001: discount 5.00 applied; item_total 50.0",
+      "spree_outcome": "{\"availabilityStatus\": \"ACTIVE\"}",
+      "agree": "yes",
+      "note": ""
+    }
+  ],
+  "diagnostic_usage_count": [
+    {
+      "step": "D1",
+      "change": "discounts 16000009-11 kind X -> promotion (order_id still NULL)",
+      "spree": "201; bridge28000001: discount 5.00 applied; item_total 50.0"
+    },
+    {
+      "step": "D2",
+      "change": "... and each linked to a different completed generated order (14000001-3)",
+      "spree": "422 processing_error: Coupon code usage limit exceeded"
+    },
+    {
+      "step": "D3",
+      "change": "reverted to the loaded values",
+      "spree": "-"
+    }
+  ],
+  "input_preservation": [
+    {
+      "subject": 1,
+      "input": "customer (user_id -> customer_id)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 1,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 1,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 1,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": 2,
+      "input": "customer (user_id -> customer_id)",
+      "generated": 1,
+      "in_spree": "1",
+      "preserved": true
+    },
+    {
+      "subject": 2,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 2,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 2,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000004,
+      "input": "customer (user_id -> customer_id)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000004,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000004,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 16000004,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000005,
+      "input": "customer (user_id -> customer_id)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000005,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000005,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 16000005,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000006,
+      "input": "customer (user_id -> customer_id)",
+      "generated": 1,
+      "in_spree": "1",
+      "preserved": true
+    },
+    {
+      "subject": 16000006,
+      "input": "email",
+      "generated": 1,
+      "in_spree": "1",
+      "preserved": true
+    },
+    {
+      "subject": 16000006,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 16000006,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000014,
+      "input": "customer (user_id -> customer_id)",
+      "generated": 10000001,
+      "in_spree": "10000001",
+      "preserved": true
+    },
+    {
+      "subject": 16000014,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000014,
+      "input": "completed (completed_at not null)",
+      "generated": true,
+      "in_spree": true,
+      "preserved": true
+    },
+    {
+      "subject": 16000014,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000016,
+      "input": "customer (user_id -> customer_id)",
+      "generated": 1,
+      "in_spree": "1",
+      "preserved": true
+    },
+    {
+      "subject": 16000016,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000016,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 16000016,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000017,
+      "input": "customer (user_id -> customer_id)",
+      "generated": 1,
+      "in_spree": "1",
+      "preserved": true
+    },
+    {
+      "subject": 16000017,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000017,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 16000017,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000018,
+      "input": "customer (user_id -> customer_id)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000018,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000018,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 16000018,
+      "input": "item_total",
+      "generated": "512.00",
+      "in_spree": "512.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000019,
+      "input": "customer (user_id -> customer_id)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000019,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000019,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 16000019,
+      "input": "item_total",
+      "generated": "256.00",
+      "in_spree": "256.00",
+      "preserved": true
+    },
+    {
+      "subject": 16000020,
+      "input": "customer (user_id -> customer_id)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000020,
+      "input": "email",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 16000020,
+      "input": "completed (completed_at not null)",
+      "generated": false,
+      "in_spree": false,
+      "preserved": true
+    },
+    {
+      "subject": 16000020,
+      "input": "item_total",
+      "generated": "1.00",
+      "in_spree": "1.00",
+      "preserved": true
+    },
+    {
+      "subject": "customer 1",
+      "input": "completed orders",
+      "generated": 12,
+      "in_spree": 12,
+      "preserved": true
+    },
+    {
+      "subject": "customer 10000001",
+      "input": "completed orders",
+      "generated": 1,
+      "in_spree": 1,
+      "preserved": true
+    },
+    {
+      "subject": 2000001,
+      "input": "starts_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 2000001,
+      "input": "expires_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 2000001,
+      "input": "usage_limit",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 2000001,
+      "input": "discount rows on its actions",
+      "generated": 0,
+      "in_spree": 0,
+      "preserved": true
+    },
+    {
+      "subject": 28000001,
+      "input": "starts_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 28000001,
+      "input": "expires_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 28000001,
+      "input": "usage_limit",
+      "generated": 1,
+      "in_spree": 1,
+      "preserved": true
+    },
+    {
+      "subject": 28000001,
+      "input": "discount rows on its actions",
+      "generated": 3,
+      "in_spree": 3,
+      "preserved": true
+    },
+    {
+      "subject": 30000001,
+      "input": "starts_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000001,
+      "input": "expires_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000001,
+      "input": "usage_limit",
+      "generated": 9,
+      "in_spree": 9,
+      "preserved": true
+    },
+    {
+      "subject": 30000001,
+      "input": "discount rows on its actions",
+      "generated": 3,
+      "in_spree": 3,
+      "preserved": true
+    },
+    {
+      "subject": 30000002,
+      "input": "starts_at (day)",
+      "generated": 16777216,
+      "in_spree": 16777216,
+      "preserved": true
+    },
+    {
+      "subject": 30000002,
+      "input": "expires_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000002,
+      "input": "usage_limit",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000002,
+      "input": "discount rows on its actions",
+      "generated": 0,
+      "in_spree": 0,
+      "preserved": true
+    },
+    {
+      "subject": 30000003,
+      "input": "starts_at (day)",
+      "generated": 1,
+      "in_spree": 1,
+      "preserved": true
+    },
+    {
+      "subject": 30000003,
+      "input": "expires_at (day)",
+      "generated": 1,
+      "in_spree": 1,
+      "preserved": true
+    },
+    {
+      "subject": 30000003,
+      "input": "usage_limit",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000003,
+      "input": "discount rows on its actions",
+      "generated": 0,
+      "in_spree": 0,
+      "preserved": true
+    },
+    {
+      "subject": 30000004,
+      "input": "starts_at (day)",
+      "generated": 1,
+      "in_spree": 1,
+      "preserved": true
+    },
+    {
+      "subject": 30000004,
+      "input": "expires_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000004,
+      "input": "usage_limit",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000004,
+      "input": "discount rows on its actions",
+      "generated": 0,
+      "in_spree": 0,
+      "preserved": true
+    },
+    {
+      "subject": 30000005,
+      "input": "starts_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000005,
+      "input": "expires_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000005,
+      "input": "usage_limit",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000005,
+      "input": "discount rows on its actions",
+      "generated": 0,
+      "in_spree": 0,
+      "preserved": true
+    },
+    {
+      "subject": 30000006,
+      "input": "starts_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000006,
+      "input": "expires_at (day)",
+      "generated": null,
+      "in_spree": null,
+      "preserved": true
+    },
+    {
+      "subject": 30000006,
+      "input": "usage_limit",
+      "generated": 0,
+      "in_spree": 0,
+      "preserved": true
+    },
+    {
+      "subject": 30000006,
+      "input": "discount rows on its actions",
+      "generated": 0,
+      "in_spree": 0,
+      "preserved": true
+    },
+    {
+      "subject": "line item 1",
+      "input": "quantity",
+      "generated": 128,
+      "in_spree": 128,
+      "preserved": true
+    },
+    {
+      "subject": "line item 2",
+      "input": "quantity",
+      "generated": 64,
+      "in_spree": 64,
+      "preserved": true
+    },
+    {
+      "subject": "line item 3",
+      "input": "quantity",
+      "generated": 1,
+      "in_spree": 1,
+      "preserved": true
+    },
+    {
+      "subject": "customer 1",
+      "input": "discount rows on completed orders",
+      "generated": 6,
+      "in_spree": 6,
+      "preserved": true
+    }
+  ]
+}

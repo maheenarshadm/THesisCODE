@@ -1,0 +1,83 @@
+subject,input,generated,in_spree,preserved
+1,customer (user_id -> customer_id),,,True
+1,email,,,True
+1,completed (completed_at not null),False,False,True
+1,item_total,1.00,1.00,True
+2,customer (user_id -> customer_id),1,1,True
+2,email,,,True
+2,completed (completed_at not null),False,False,True
+2,item_total,1.00,1.00,True
+16000004,customer (user_id -> customer_id),,,True
+16000004,email,,,True
+16000004,completed (completed_at not null),False,False,True
+16000004,item_total,1.00,1.00,True
+16000005,customer (user_id -> customer_id),,,True
+16000005,email,,,True
+16000005,completed (completed_at not null),False,False,True
+16000005,item_total,1.00,1.00,True
+16000006,customer (user_id -> customer_id),1,1,True
+16000006,email,1,1,True
+16000006,completed (completed_at not null),False,False,True
+16000006,item_total,1.00,1.00,True
+16000014,customer (user_id -> customer_id),10000001,10000001,True
+16000014,email,,,True
+16000014,completed (completed_at not null),True,True,True
+16000014,item_total,1.00,1.00,True
+16000016,customer (user_id -> customer_id),1,1,True
+16000016,email,,,True
+16000016,completed (completed_at not null),False,False,True
+16000016,item_total,1.00,1.00,True
+16000017,customer (user_id -> customer_id),1,1,True
+16000017,email,,,True
+16000017,completed (completed_at not null),False,False,True
+16000017,item_total,1.00,1.00,True
+16000018,customer (user_id -> customer_id),,,True
+16000018,email,,,True
+16000018,completed (completed_at not null),False,False,True
+16000018,item_total,512.00,512.00,True
+16000019,customer (user_id -> customer_id),,,True
+16000019,email,,,True
+16000019,completed (completed_at not null),False,False,True
+16000019,item_total,256.00,256.00,True
+16000020,customer (user_id -> customer_id),,,True
+16000020,email,,,True
+16000020,completed (completed_at not null),False,False,True
+16000020,item_total,1.00,1.00,True
+customer 1,completed orders,12,12,True
+customer 10000001,completed orders,1,1,True
+2000001,starts_at (day),,,True
+2000001,expires_at (day),,,True
+2000001,usage_limit,,,True
+2000001,discount rows on its actions,0,0,True
+28000001,starts_at (day),,,True
+28000001,expires_at (day),,,True
+28000001,usage_limit,1,1,True
+28000001,discount rows on its actions,3,3,True
+30000001,starts_at (day),,,True
+30000001,expires_at (day),,,True
+30000001,usage_limit,9,9,True
+30000001,discount rows on its actions,3,3,True
+30000002,starts_at (day),16777216,16777216,True
+30000002,expires_at (day),,,True
+30000002,usage_limit,,,True
+30000002,discount rows on its actions,0,0,True
+30000003,starts_at (day),1,1,True
+30000003,expires_at (day),1,1,True
+30000003,usage_limit,,,True
+30000003,discount rows on its actions,0,0,True
+30000004,starts_at (day),1,1,True
+30000004,expires_at (day),,,True
+30000004,usage_limit,,,True
+30000004,discount rows on its actions,0,0,True
+30000005,starts_at (day),,,True
+30000005,expires_at (day),,,True
+30000005,usage_limit,,,True
+30000005,discount rows on its actions,0,0,True
+30000006,starts_at (day),,,True
+30000006,expires_at (day),,,True
+30000006,usage_limit,0,0,True
+30000006,discount rows on its actions,0,0,True
+line item 1,quantity,128,128,True
+line item 2,quantity,64,64,True
+line item 3,quantity,1,1,True
+customer 1,discount rows on completed orders,6,6,True

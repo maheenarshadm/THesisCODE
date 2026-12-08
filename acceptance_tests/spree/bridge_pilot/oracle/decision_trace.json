@@ -1,0 +1,3423 @@
+[
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      1
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": false,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 0,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 0
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_1",
+      "Decision_FirstOrderPromotionEligibility_rule_2",
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_1",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      2
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 12,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 12,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 12
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000001
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000002
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000003
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000001
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000002
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000003
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000004
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": false,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 0,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 0
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_1",
+      "Decision_FirstOrderPromotionEligibility_rule_2",
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_1",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000005
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": false,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 0,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 0
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_1",
+      "Decision_FirstOrderPromotionEligibility_rule_2",
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_1",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000006
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 12,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 12,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 12
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000007
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000008
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000009
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000010
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 12,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 12,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 12
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000011
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000012
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000013
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 11,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 11,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 11
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000014
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 0,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 0
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_2",
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_2",
+    "decision_output": {
+      "firstOrderEligible": true
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000015
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": false,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 0,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 0
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_1",
+      "Decision_FirstOrderPromotionEligibility_rule_2",
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_1",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000016
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 12,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 12,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 12
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000017
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": true,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 12,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 12,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 12
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_3",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000018
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": false,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 0,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 0
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_1",
+      "Decision_FirstOrderPromotionEligibility_rule_2",
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_1",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000019
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": false,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 0,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 0
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_1",
+      "Decision_FirstOrderPromotionEligibility_rule_2",
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_1",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "First-Order Promotion Eligibility",
+    "decision_name": "First-Order Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000020
+    ],
+    "resolved_inputs": {
+      "userOrEmailPresent": {
+        "value": false,
+        "resolution_type": "any_not_null",
+        "source_table": "spree_orders"
+      },
+      "__prior_completed_order_count": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_orders"
+      },
+      "priorCompletedOrderCount": {
+        "value": 0,
+        "resolution_type": "substituted_decision",
+        "source_table": null,
+        "free_variables": {
+          "__prior_completed_order_count": 0
+        }
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_FirstOrderPromotionEligibility_rule_1",
+      "Decision_FirstOrderPromotionEligibility_rule_2",
+      "Decision_FirstOrderPromotionEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_FirstOrderPromotionEligibility_rule_1",
+    "decision_output": {
+      "firstOrderEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      1
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_1",
+      "Decision_OneUsePerUserEligibility_rule_2",
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_1",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      2
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000001
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 5,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000002
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 5,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000003
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 5,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000001
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 5,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000002
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 5,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000003
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 5,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000004
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_1",
+      "Decision_OneUsePerUserEligibility_rule_2",
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_1",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000005
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_1",
+      "Decision_OneUsePerUserEligibility_rule_2",
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_1",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000006
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000007
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000008
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000009
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000010
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000011
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000012
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000013
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000014
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_2",
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_2",
+    "decision_output": {
+      "oneUsePerUserEligible": true
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000015
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_1",
+      "Decision_OneUsePerUserEligibility_rule_2",
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_1",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000016
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000017
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 6,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_3",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000018
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_1",
+      "Decision_OneUsePerUserEligibility_rule_2",
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_1",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000019
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_1",
+      "Decision_OneUsePerUserEligibility_rule_2",
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_1",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "One-Use-Per-User Promotion Eligibility",
+    "decision_name": "One-Use-Per-User Promotion Eligibility",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000020
+    ],
+    "resolved_inputs": {
+      "customerPresent": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_orders"
+      },
+      "priorPromotionUsageCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_OneUsePerUserEligibility_rule_1",
+      "Decision_OneUsePerUserEligibility_rule_2",
+      "Decision_OneUsePerUserEligibility_rule_3"
+    ],
+    "selected_rule_id": "Decision_OneUsePerUserEligibility_rule_1",
+    "decision_output": {
+      "oneUsePerUserEligible": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Temporal Availability",
+    "decision_name": "Promotion Temporal Availability",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      2000001
+    ],
+    "resolved_inputs": {
+      "evaluationTime": {
+        "value": 100,
+        "resolution_type": "not_persisted_declared",
+        "source_table": null
+      },
+      "startsAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAtSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTemporalAvailability_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTemporalAvailability_rule_3",
+    "decision_output": {
+      "availabilityStatus": "ACTIVE"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Temporal Availability",
+    "decision_name": "Promotion Temporal Availability",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      28000001
+    ],
+    "resolved_inputs": {
+      "evaluationTime": {
+        "value": 100,
+        "resolution_type": "not_persisted_declared",
+        "source_table": null
+      },
+      "startsAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAtSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTemporalAvailability_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTemporalAvailability_rule_3",
+    "decision_output": {
+      "availabilityStatus": "ACTIVE"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Temporal Availability",
+    "decision_name": "Promotion Temporal Availability",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000001
+    ],
+    "resolved_inputs": {
+      "evaluationTime": {
+        "value": 100,
+        "resolution_type": "not_persisted_declared",
+        "source_table": null
+      },
+      "startsAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAtSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTemporalAvailability_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTemporalAvailability_rule_3",
+    "decision_output": {
+      "availabilityStatus": "ACTIVE"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Temporal Availability",
+    "decision_name": "Promotion Temporal Availability",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000002
+    ],
+    "resolved_inputs": {
+      "evaluationTime": {
+        "value": 100,
+        "resolution_type": "not_persisted_declared",
+        "source_table": null
+      },
+      "startsAt": {
+        "value": 16777216,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAtSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTemporalAvailability_rule_1",
+      "Decision_PromotionTemporalAvailability_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTemporalAvailability_rule_1",
+    "decision_output": {
+      "availabilityStatus": "NOT_YET_STARTED"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Temporal Availability",
+    "decision_name": "Promotion Temporal Availability",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000003
+    ],
+    "resolved_inputs": {
+      "evaluationTime": {
+        "value": 100,
+        "resolution_type": "not_persisted_declared",
+        "source_table": null
+      },
+      "startsAt": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAt": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAtSet": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTemporalAvailability_rule_2",
+      "Decision_PromotionTemporalAvailability_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTemporalAvailability_rule_2",
+    "decision_output": {
+      "availabilityStatus": "EXPIRED"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Temporal Availability",
+    "decision_name": "Promotion Temporal Availability",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000004
+    ],
+    "resolved_inputs": {
+      "evaluationTime": {
+        "value": 100,
+        "resolution_type": "not_persisted_declared",
+        "source_table": null
+      },
+      "startsAt": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAtSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTemporalAvailability_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTemporalAvailability_rule_3",
+    "decision_output": {
+      "availabilityStatus": "ACTIVE"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Temporal Availability",
+    "decision_name": "Promotion Temporal Availability",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000005
+    ],
+    "resolved_inputs": {
+      "evaluationTime": {
+        "value": 100,
+        "resolution_type": "not_persisted_declared",
+        "source_table": null
+      },
+      "startsAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAtSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTemporalAvailability_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTemporalAvailability_rule_3",
+    "decision_output": {
+      "availabilityStatus": "ACTIVE"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Temporal Availability",
+    "decision_name": "Promotion Temporal Availability",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000006
+    ],
+    "resolved_inputs": {
+      "evaluationTime": {
+        "value": 100,
+        "resolution_type": "not_persisted_declared",
+        "source_table": null
+      },
+      "startsAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAt": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "expiresAtSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTemporalAvailability_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTemporalAvailability_rule_3",
+    "decision_output": {
+      "availabilityStatus": "ACTIVE"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Usage Limit Exceeded",
+    "decision_name": "Promotion Usage Limit Exceeded",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      2000001
+    ],
+    "resolved_inputs": {
+      "usageLimitSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      },
+      "usageLimit": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "adjustedCreditsCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionUsageLimitExceeded_rule_1",
+      "Decision_PromotionUsageLimitExceeded_rule_4"
+    ],
+    "selected_rule_id": "Decision_PromotionUsageLimitExceeded_rule_1",
+    "decision_output": {
+      "usageLimitExceeded": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Usage Limit Exceeded",
+    "decision_name": "Promotion Usage Limit Exceeded",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      28000001
+    ],
+    "resolved_inputs": {
+      "usageLimitSet": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      },
+      "usageLimit": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "adjustedCreditsCount": {
+        "value": 3,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionUsageLimitExceeded_rule_3",
+      "Decision_PromotionUsageLimitExceeded_rule_4"
+    ],
+    "selected_rule_id": "Decision_PromotionUsageLimitExceeded_rule_3",
+    "decision_output": {
+      "usageLimitExceeded": true
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Usage Limit Exceeded",
+    "decision_name": "Promotion Usage Limit Exceeded",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000001
+    ],
+    "resolved_inputs": {
+      "usageLimitSet": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      },
+      "usageLimit": {
+        "value": 9,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "adjustedCreditsCount": {
+        "value": 3,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionUsageLimitExceeded_rule_4"
+    ],
+    "selected_rule_id": "Decision_PromotionUsageLimitExceeded_rule_4",
+    "decision_output": {
+      "usageLimitExceeded": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Usage Limit Exceeded",
+    "decision_name": "Promotion Usage Limit Exceeded",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000002
+    ],
+    "resolved_inputs": {
+      "usageLimitSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      },
+      "usageLimit": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "adjustedCreditsCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionUsageLimitExceeded_rule_1",
+      "Decision_PromotionUsageLimitExceeded_rule_4"
+    ],
+    "selected_rule_id": "Decision_PromotionUsageLimitExceeded_rule_1",
+    "decision_output": {
+      "usageLimitExceeded": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Usage Limit Exceeded",
+    "decision_name": "Promotion Usage Limit Exceeded",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000003
+    ],
+    "resolved_inputs": {
+      "usageLimitSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      },
+      "usageLimit": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "adjustedCreditsCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionUsageLimitExceeded_rule_1",
+      "Decision_PromotionUsageLimitExceeded_rule_4"
+    ],
+    "selected_rule_id": "Decision_PromotionUsageLimitExceeded_rule_1",
+    "decision_output": {
+      "usageLimitExceeded": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Usage Limit Exceeded",
+    "decision_name": "Promotion Usage Limit Exceeded",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000004
+    ],
+    "resolved_inputs": {
+      "usageLimitSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      },
+      "usageLimit": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "adjustedCreditsCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionUsageLimitExceeded_rule_1",
+      "Decision_PromotionUsageLimitExceeded_rule_4"
+    ],
+    "selected_rule_id": "Decision_PromotionUsageLimitExceeded_rule_1",
+    "decision_output": {
+      "usageLimitExceeded": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Usage Limit Exceeded",
+    "decision_name": "Promotion Usage Limit Exceeded",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000005
+    ],
+    "resolved_inputs": {
+      "usageLimitSet": {
+        "value": false,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      },
+      "usageLimit": {
+        "value": null,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "adjustedCreditsCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionUsageLimitExceeded_rule_1",
+      "Decision_PromotionUsageLimitExceeded_rule_4"
+    ],
+    "selected_rule_id": "Decision_PromotionUsageLimitExceeded_rule_1",
+    "decision_output": {
+      "usageLimitExceeded": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Usage Limit Exceeded",
+    "decision_name": "Promotion Usage Limit Exceeded",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      30000006
+    ],
+    "resolved_inputs": {
+      "usageLimitSet": {
+        "value": true,
+        "resolution_type": "null_check",
+        "source_table": "spree_promotions"
+      },
+      "usageLimit": {
+        "value": 0,
+        "resolution_type": "schema_column",
+        "source_table": "spree_promotions"
+      },
+      "adjustedCreditsCount": {
+        "value": 0,
+        "resolution_type": "derived_aggregate",
+        "source_table": "spree_discounts"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionUsageLimitExceeded_rule_2",
+      "Decision_PromotionUsageLimitExceeded_rule_4"
+    ],
+    "selected_rule_id": "Decision_PromotionUsageLimitExceeded_rule_2",
+    "decision_output": {
+      "usageLimitExceeded": false
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      1
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      2
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000001
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000002
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      14000003
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000001
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000002
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000003
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000004
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000005
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000006
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000007
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000008
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000009
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000010
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000011
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000012
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000013
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000014
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000015
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000016
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000017
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000018
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 512,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_1",
+      "Decision_PromotionTieredPercentSelection_rule_2",
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_1",
+    "decision_output": {
+      "discountPercent": 20
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000019
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 256,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_2",
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_2",
+    "decision_output": {
+      "discountPercent": 10
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Promotion Tiered Percent Discount Selection",
+    "decision_name": "Promotion Tiered Percent Discount Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      16000020
+    ],
+    "resolved_inputs": {
+      "orderAmount": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_orders"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PromotionTieredPercentSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PromotionTieredPercentSelection_rule_3",
+    "decision_output": {
+      "discountPercent": "basePercent"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Price List Volume Adjustment Tier Selection",
+    "decision_name": "Price List Volume Adjustment Tier Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      1
+    ],
+    "resolved_inputs": {
+      "purchaseQuantity": {
+        "value": 128,
+        "resolution_type": "schema_column",
+        "source_table": "spree_line_items"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PriceListAdjustmentTierSelection_rule_1",
+      "Decision_PriceListAdjustmentTierSelection_rule_2",
+      "Decision_PriceListAdjustmentTierSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PriceListAdjustmentTierSelection_rule_1",
+    "decision_output": {
+      "adjustmentPercentage": -20
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Price List Volume Adjustment Tier Selection",
+    "decision_name": "Price List Volume Adjustment Tier Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      2
+    ],
+    "resolved_inputs": {
+      "purchaseQuantity": {
+        "value": 64,
+        "resolution_type": "schema_column",
+        "source_table": "spree_line_items"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PriceListAdjustmentTierSelection_rule_2",
+      "Decision_PriceListAdjustmentTierSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PriceListAdjustmentTierSelection_rule_2",
+    "decision_output": {
+      "adjustmentPercentage": -10
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  },
+  {
+    "case_id": "Spree",
+    "algorithm": "dynamosa_nsga2",
+    "run_id": "bridge_pilot",
+    "decision_id": "Price List Volume Adjustment Tier Selection",
+    "decision_name": "Price List Volume Adjustment Tier Selection",
+    "subject_pk_columns": [
+      "id"
+    ],
+    "subject_pk_values": [
+      3
+    ],
+    "resolved_inputs": {
+      "purchaseQuantity": {
+        "value": 1,
+        "resolution_type": "schema_column",
+        "source_table": "spree_line_items"
+      }
+    },
+    "matched_rule_ids": [
+      "Decision_PriceListAdjustmentTierSelection_rule_3"
+    ],
+    "selected_rule_id": "Decision_PriceListAdjustmentTierSelection_rule_3",
+    "decision_output": {
+      "adjustmentPercentage": "priceListBasePercentage"
+    },
+    "ungrounded": false,
+    "hit_policy": "FIRST"
+  }
+]
