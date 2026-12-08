@@ -1,0 +1,1356 @@
+{
+ "jBilling::Invoice Overdue Check::Decision_InvoiceOverdue_Rule_1": {
+  "inputs": [
+   {
+    "variable": "dueDatePlusGrace",
+    "kind": "schema_column",
+    "domain": [
+     "rel(dueDatePlusGrace < other-1)",
+     "rel(dueDatePlusGrace < other+0)",
+     "rel(dueDatePlusGrace < other+1)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "jBilling::Invoice Overdue Check::Decision_InvoiceOverdue_Rule_2": {
+  "inputs": [
+   {
+    "variable": "dueDatePlusGrace",
+    "kind": "schema_column",
+    "domain": [
+     "rel(dueDatePlusGrace >= other+0)",
+     "rel(dueDatePlusGrace >= other+1)",
+     "rel(dueDatePlusGrace >= other-1)"
+    ],
+    "domain_scores": [
+     1,
+     1,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   3
+  ],
+  "full_product": 3,
+  "vectors_enumerated": 3,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "jBilling::Ageing Step Advancement::Decision_AgeingStepAdvancement_Rule_1": {
+  "inputs": [
+   {
+    "variable": "currentStatusIsActive",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "jBilling::Ageing Step Advancement::Decision_AgeingStepAdvancement_Rule_2": {
+  "inputs": [
+   {
+    "variable": "ageingStepConfigFound",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "currentStatusIsActive",
+    "kind": "schema_column",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Ageing Status Change Order Action::Decision_AgeingStatusChangeOrderAction_Rule_4": {
+  "inputs": [
+   {
+    "variable": "newStatusIsDeleted",
+    "kind": "schema_column",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     2
+    ]
+   },
+   {
+    "variable": "oldStatusCanLogin",
+    "kind": "schema_column",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1,
+     1
+    ]
+   },
+   {
+    "variable": "newStatusCanLogin",
+    "kind": "schema_column",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Ageing Step Config Validation::Decision_AgeingStepConfigValidation_Rule_1": {
+  "inputs": [
+   {
+    "variable": "inUse",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "jBilling::Ageing Step Config Validation::Decision_AgeingStepConfigValidation_Rule_2": {
+  "inputs": [
+   {
+    "variable": "inUse",
+    "kind": "exists",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "statusIsDeleted",
+    "kind": "schema_column",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "welcomeMessagePresent",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2
+  ],
+  "full_product": 8,
+  "vectors_enumerated": 8,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Ageing Step Config Validation::Decision_AgeingStepConfigValidation_Rule_5": {
+  "inputs": [
+   {
+    "variable": "inUse",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     3,
+     1
+    ]
+   },
+   {
+    "variable": "statusIsDeleted",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     2,
+     0
+    ]
+   },
+   {
+    "variable": "welcomeMessagePresent",
+    "kind": "exists",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "statusIsActive",
+    "kind": "schema_column",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1,
+     0
+    ]
+   },
+   {
+    "variable": "days",
+    "kind": "derived_aggregate",
+    "domain": [
+     "const(0)",
+     "const(1)"
+    ],
+    "domain_scores": [
+     1,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "full_product": 32,
+  "vectors_enumerated": 32,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Currency Exchange Rate Source::Decision_CurrencyExchangeRateSource_Rule_2": {
+  "inputs": [
+   {
+    "variable": "hasEntitySpecificExchange",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "hasSystemDefaultExchange",
+    "kind": "exists",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Currency Exchange Rate Source::Decision_CurrencyExchangeRateSource_Rule_3": {
+  "inputs": [
+   {
+    "variable": "hasEntitySpecificExchange",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   },
+   {
+    "variable": "hasSystemDefaultExchange",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Order Period Already Invoiced::Decision_OrderPeriodAlreadyInvoiced_Rule_1": {
+  "inputs": [
+   {
+    "variable": "candidateDateProvided",
+    "kind": "not_persisted",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "jBilling::Order Period Already Invoiced::Decision_OrderPeriodAlreadyInvoiced_Rule_2": {
+  "inputs": [
+   {
+    "variable": "candidateDateProvided",
+    "kind": "not_persisted",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "nextBillableDayProvided",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Order Period Already Invoiced::Decision_OrderPeriodAlreadyInvoiced_Rule_4": {
+  "inputs": [
+   {
+    "variable": "candidateDate",
+    "kind": "not_persisted",
+    "domain": [
+     "keep(seed value)"
+    ],
+    "domain_scores": [
+     0
+    ]
+   },
+   {
+    "variable": "candidateDateProvided",
+    "kind": "not_persisted",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     2
+    ]
+   },
+   {
+    "variable": "nextBillableDay",
+    "kind": "schema_column",
+    "domain": [
+     "rel(nextBillableDay > other+1)",
+     "rel(nextBillableDay > other+1)",
+     "rel(nextBillableDay > other-1)",
+     "rel(nextBillableDay > other+0)",
+     "rel(nextBillableDay > other-1)",
+     "rel(nextBillableDay > other+0)"
+    ],
+    "domain_scores": [
+     1000,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "variable": "nextBillableDayProvided",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   1,
+   2,
+   6,
+   2
+  ],
+  "full_product": 24,
+  "vectors_enumerated": 24,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    3,
+    0
+   ],
+   [
+    0,
+    0,
+    4,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    3,
+    0
+   ],
+   [
+    0,
+    1,
+    4,
+    0
+   ],
+   [
+    0,
+    1,
+    5,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    0,
+    3,
+    1
+   ],
+   [
+    0,
+    0,
+    4,
+    1
+   ],
+   [
+    0,
+    0,
+    5,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    3,
+    1
+   ],
+   [
+    0,
+    1,
+    4,
+    1
+   ],
+   [
+    0,
+    1,
+    5,
+    1
+   ]
+  ]
+ },
+ "jBilling::Blacklist Filter Enabled::Decision_BlacklistFilterEnabled_Rule_1": {
+  "inputs": [
+   {
+    "variable": "blacklistPluginId",
+    "kind": "schema_column",
+    "domain": [
+     "const(0)",
+     "const(True)",
+     "const(-1)",
+     "const(1)"
+    ],
+    "domain_scores": [
+     1000,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   4
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "jBilling::Cycle Start Source::Decision_CycleStartSource_Rule_1": {
+  "inputs": [
+   {
+    "variable": "hasNextBillableDay",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "jBilling::Cycle Start Source::Decision_CycleStartSource_Rule_2": {
+  "inputs": [
+   {
+    "variable": "hasCycleStarts",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   },
+   {
+    "variable": "hasNextBillableDay",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Cycle Start Source::Decision_CycleStartSource_Rule_3": {
+  "inputs": [
+   {
+    "variable": "hasCycleStarts",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "hasNextBillableDay",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     1
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Tax Calculation Needed::Decision_TaxCalculationNeeded_Rule_2": {
+  "inputs": [
+   {
+    "variable": "customContactFieldConfigured",
+    "kind": "exists",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   },
+   {
+    "variable": "primaryContactFound",
+    "kind": "exists",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2,
+   2
+  ],
+  "full_product": 4,
+  "vectors_enumerated": 4,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "jBilling::Tax Calculation Mode::Decision_TaxCalculationMode_Rule_1": {
+  "inputs": [
+   {
+    "variable": "taxItemHasPercentage",
+    "kind": "null_check",
+    "domain": [
+     "const(True)",
+     "const(False)"
+    ],
+    "domain_scores": [
+     1000,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "jBilling::Tax Calculation Mode::Decision_TaxCalculationMode_Rule_2": {
+  "inputs": [
+   {
+    "variable": "taxItemHasPercentage",
+    "kind": "null_check",
+    "domain": [
+     "const(False)",
+     "const(True)"
+    ],
+    "domain_scores": [
+     1001,
+     0
+    ]
+   }
+  ],
+  "domain_sizes": [
+   2
+  ],
+  "full_product": 2,
+  "vectors_enumerated": 2,
+  "exhaustive": true,
+  "vectors": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ }
+}

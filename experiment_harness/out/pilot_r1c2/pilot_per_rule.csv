@@ -1,0 +1,147 @@
+case_study,rule_id,decision,bridge_archive_verified_reps,bridge_union_verified_reps,bridge_all_archive_verified_reps,bridge_all_union_verified_reps,dbv_archive_verified_reps,dbv_union_verified_reps
+jBilling,Decision_AgeingStatusChangeOrderAction_Rule_4,Ageing Status Change Order Action,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_AgeingStepAdvancement_Rule_1,Ageing Step Advancement,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_AgeingStepAdvancement_Rule_2,Ageing Step Advancement,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_AgeingStepConfigValidation_Rule_1,Ageing Step Config Validation,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_AgeingStepConfigValidation_Rule_2,Ageing Step Config Validation,0/3,0/3,0/3,0/3,0/1,0/1
+jBilling,Decision_AgeingStepConfigValidation_Rule_5,Ageing Step Config Validation,0/3,0/3,0/3,0/3,0/1,0/1
+jBilling,Decision_BlacklistFilterEnabled_Rule_1,Blacklist Filter Enabled,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_CurrencyExchangeRateSource_Rule_2,Currency Exchange Rate Source,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_CurrencyExchangeRateSource_Rule_3,Currency Exchange Rate Source,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_CycleStartSource_Rule_1,Cycle Start Source,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_CycleStartSource_Rule_2,Cycle Start Source,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_CycleStartSource_Rule_3,Cycle Start Source,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_InvoiceOverdue_Rule_1,Invoice Overdue Check,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_InvoiceOverdue_Rule_2,Invoice Overdue Check,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_OrderPeriodAlreadyInvoiced_Rule_1,Order Period Already Invoiced,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_OrderPeriodAlreadyInvoiced_Rule_2,Order Period Already Invoiced,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_OrderPeriodAlreadyInvoiced_Rule_4,Order Period Already Invoiced,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_TaxCalculationMode_Rule_1,Tax Calculation Mode,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_TaxCalculationMode_Rule_2,Tax Calculation Mode,3/3,3/3,3/3,3/3,1/1,1/1
+jBilling,Decision_TaxCalculationNeeded_Rule_2,Tax Calculation Needed,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_FirstOrderPromotionEligibility_rule_1,First-Order Promotion Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_FirstOrderPromotionEligibility_rule_2,First-Order Promotion Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_FirstOrderPromotionEligibility_rule_3,First-Order Promotion Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_OneUsePerUserEligibility_rule_1,One-Use-Per-User Promotion Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_OneUsePerUserEligibility_rule_2,One-Use-Per-User Promotion Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_OneUsePerUserEligibility_rule_3,One-Use-Per-User Promotion Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PriceListAdjustmentTierSelection_rule_1,Price List Volume Adjustment Tier Selection,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PriceListAdjustmentTierSelection_rule_2,Price List Volume Adjustment Tier Selection,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PriceListAdjustmentTierSelection_rule_3,Price List Volume Adjustment Tier Selection,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionCustomerGroupEligibility_rule_1,Promotion Customer Group Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionCustomerGroupEligibility_rule_2,Promotion Customer Group Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionTemporalAvailability_rule_1,Promotion Temporal Availability,2/3,3/3,2/3,3/3,1/1,1/1
+Spree,Decision_PromotionTemporalAvailability_rule_2,Promotion Temporal Availability,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionTemporalAvailability_rule_3,Promotion Temporal Availability,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionTieredPercentSelection_rule_1,Promotion Tiered Percent Discount Selection,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionTieredPercentSelection_rule_2,Promotion Tiered Percent Discount Selection,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionTieredPercentSelection_rule_3,Promotion Tiered Percent Discount Selection,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionUsageLimitExceeded_rule_1,Promotion Usage Limit Exceeded,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionUsageLimitExceeded_rule_2,Promotion Usage Limit Exceeded,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionUsageLimitExceeded_rule_3,Promotion Usage Limit Exceeded,3/3,3/3,3/3,3/3,1/1,1/1
+Spree,Decision_PromotionUsageLimitExceeded_rule_4,Promotion Usage Limit Exceeded,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_BirthdateValidity_Rule_1,Birthdate Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptFullySpecifiedNamePresenceRequirement_Rule_1,Concept Fully-Specified-Name Presence Requirement,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptFullySpecifiedNamePresenceRequirement_Rule_2,Concept Fully-Specified-Name Presence Requirement,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptFullySpecifiedNameUniquenessPerLocale_Rule_1,Concept Fully-Specified-Name Uniqueness Per Locale,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptFullySpecifiedNameUniquenessPerLocale_Rule_2,Concept Fully-Specified-Name Uniqueness Per Locale,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptLocalePreferredNameUniqueness_Rule_1,Concept Locale-Preferred-Name Uniqueness,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptLocalePreferredNameUniqueness_Rule_2,Concept Locale-Preferred-Name Uniqueness,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptPreferredNameValidity_Rule_1,Concept Preferred Name Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptPreferredNameValidity_Rule_2,Concept Preferred Name Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptPreferredNameValidity_Rule_3,Concept Preferred Name Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptPreferredNameValidity_Rule_4,Concept Preferred Name Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptPreferredNameValidity_Rule_5,Concept Preferred Name Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptShortNameUniquenessPerLocale_Rule_1,Concept Short-Name Uniqueness Per Locale,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ConceptShortNameUniquenessPerLocale_Rule_2,Concept Short-Name Uniqueness Per Locale,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_DeathRecordConsistency_Rule_1,Death Record Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_DeathRecordConsistency_Rule_2,Death Record Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_DeathRecordConsistency_Rule_3,Death Record Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_DeathRecordConsistency_Rule_4,Death Record Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_DeathRecordConsistency_Rule_5,Death Record Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_IdentifierFormatAndCheckDigitValidity_Rule_1,Identifier Format Validity,0/3,0/3,0/3,0/3,0/1,0/1
+OpenMRS,Decision_IdentifierFormatAndCheckDigitValidity_Rule_2,Identifier Format Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_IdentifierFormatAndCheckDigitValidity_Rule_3,Identifier Format Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_IdentifierFormatAndCheckDigitValidity_Rule_4,Identifier Format Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_IdentifierLocationRequirement_Rule_1,Identifier Location Requirement,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_IdentifierLocationRequirement_Rule_2,Identifier Location Requirement,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_IdentifierLocationRequirement_Rule_3,Identifier Location Requirement,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_IdentifierUniquenessCheck_Rule_1,Identifier Uniqueness Check,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_IdentifierUniquenessCheck_Rule_2,Identifier Uniqueness Check,0/3,0/3,0/3,0/3,0/1,0/1
+OpenMRS,Decision_IdentifierUniquenessCheck_Rule_3,Identifier Uniqueness Check,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericAbsoluteRangeValidity_Rule_1,Numeric Absolute Range Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericAbsoluteRangeValidity_Rule_2,Numeric Absolute Range Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericAbsoluteRangeValidity_Rule_3,Numeric Absolute Range Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericInterpretationClassification_Rule_1,Numeric Interpretation Classification,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericInterpretationClassification_Rule_2,Numeric Interpretation Classification,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericInterpretationClassification_Rule_3,Numeric Interpretation Classification,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericInterpretationClassification_Rule_4,Numeric Interpretation Classification,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericInterpretationClassification_Rule_5,Numeric Interpretation Classification,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_NumericPrecisionValidity_Rule_1,Numeric Precision Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ObsValueRequiredByDatatype_Rule_1,Obs Value Required By Datatype,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ObsValueRequiredByDatatype_Rule_2,Obs Value Required By Datatype,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ObsValueRequiredByDatatype_Rule_3,Obs Value Required By Datatype,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ObsValueRequiredByDatatype_Rule_4,Obs Value Required By Datatype,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ObsValueRequiredByDatatype_Rule_5,Obs Value Required By Datatype,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_ObsValueRequiredByDatatype_Rule_6,Obs Value Required By Datatype,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_OrderScheduledDateUrgencyConsistency_Rule_1,Order Scheduled Date Urgency Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_OrderScheduledDateUrgencyConsistency_Rule_2,Order Scheduled Date Urgency Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_OrderScheduledDateUrgencyConsistency_Rule_3,Order Scheduled Date Urgency Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_OrderScheduledDateUrgencyConsistency_Rule_4,Order Scheduled Date Urgency Consistency,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_PatientStateDateValidity_Rule_1,Patient State Date Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_PatientStateDateValidity_Rule_2,Patient State Date Validity,3/3,3/3,3/3,3/3,0/1,0/1
+OpenMRS,Decision_PatientStateDateValidity_Rule_3,Patient State Date Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_PatientStateDateValidity_Rule_4,Patient State Date Validity,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_PreferredIdentifierRequirement_Rule_1,Preferred Identifier Requirement,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_PreferredIdentifierRequirement_Rule_2,Preferred Identifier Requirement,3/3,3/3,3/3,3/3,1/1,1/1
+OpenMRS,Decision_PreferredIdentifierRequirement_Rule_3,Preferred Identifier Requirement,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_AcademicWarningStatus_Rule_1,Academic Warning Status,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_AcademicWarningStatus_Rule_2,Academic Warning Status,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_AcademicWarningStatus_Rule_3,Academic Warning Status,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_AcademicWarningStatus_Rule_4,Academic Warning Status,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_AcademicWarningStatus_Rule_5,Academic Warning Status,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_AcademicWarningStatus_Rule_6,Academic Warning Status,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_AttendanceEligibility_Rule_1,Attendance Eligibility For Final Exam,3/3,3/3,3/3,3/3,0/1,0/1
+FLEX2,Decision_AttendanceEligibility_Rule_2,Attendance Eligibility For Final Exam,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseLoadLimit_Rule_1,Course Load Limit,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseLoadLimit_Rule_2,Course Load Limit,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseLoadLimit_Rule_3,Course Load Limit,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseLoadLimit_Rule_4,Course Load Limit,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseRegistrationEligibility_Rule_1,Course Registration Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseRegistrationEligibility_Rule_2,Course Registration Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseRegistrationEligibility_Rule_3,Course Registration Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseRegistrationEligibility_Rule_4,Course Registration Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseReplacementEligibility_Rule_1,Course Replacement Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseReplacementEligibility_Rule_2,Course Replacement Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseReplacementEligibility_Rule_3,Course Replacement Eligibility,3/3,3/3,3/3,3/3,0/1,0/1
+FLEX2,Decision_CourseReplacementEligibility_Rule_4,Course Replacement Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseReplacementEligibility_Rule_5,Course Replacement Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CourseReplacementEligibility_Rule_6,Course Replacement Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CreditTransferExemption_Rule_1,Credit Transfer Exemption,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CreditTransferExemption_Rule_2,Credit Transfer Exemption,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_CreditTransferExemption_Rule_3,Credit Transfer Exemption,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_1,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_10,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_11,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_12,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_13,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_14,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_15,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_2,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_3,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_4,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_5,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_6,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_7,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_8,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GradePointsAndInterpretation_Rule_9,Grade Points and Interpretation,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GraduationEligibility_Rule_1,Graduation Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GraduationEligibility_Rule_2,Graduation Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GraduationEligibility_Rule_3,Graduation Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GraduationEligibility_Rule_4,Graduation Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_GraduationEligibility_Rule_5,Graduation Eligibility,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_SummerSemesterRegistration_Rule_1,Summer Semester Registration,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_SummerSemesterRegistration_Rule_2,Summer Semester Registration,0/3,0/3,0/3,0/3,0/1,0/1
+FLEX2,Decision_SummerSemesterRegistration_Rule_3,Summer Semester Registration,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_SummerSemesterRegistration_Rule_4,Summer Semester Registration,3/3,3/3,3/3,3/3,1/1,1/1
+FLEX2,Decision_SummerSemesterRegistration_Rule_5,Summer Semester Registration,3/3,3/3,3/3,3/3,1/1,1/1

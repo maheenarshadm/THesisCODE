@@ -1,0 +1,31 @@
+{
+  "case_study": "jBilling",
+  "setup": "bridge",
+  "budget_multiplier": 1,
+  "rep": 0,
+  "seed": 1000,
+  "budget_evaluations": 78970,
+  "evaluations_used": 78970,
+  "stopped_because": "budget",
+  "iterations": 40,
+  "population_size": 30,
+  "runtime_seconds": 11.3,
+  "claimed_records_archive": 19,
+  "finished_at": "2026-12-05T21:31:45",
+  "archive_individuals_validated": 20,
+  "final_individuals_validated": 30,
+  "validation_mode": "optimized",
+  "suite_size": {
+    "archive": {
+      "firstfit": 4
+    },
+    "union": {
+      "firstfit": 4
+    },
+    "final": {
+      "firstfit": 1
+    }
+  },
+  "validation_errors": [],
+  "validation_seconds": 5.8
+}

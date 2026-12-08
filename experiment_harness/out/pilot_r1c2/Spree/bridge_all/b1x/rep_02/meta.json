@@ -1,0 +1,31 @@
+{
+  "case_study": "Spree",
+  "setup": "bridge_all",
+  "budget_multiplier": 1,
+  "rep": 2,
+  "seed": 1002,
+  "budget_evaluations": 86297,
+  "evaluations_used": 86297,
+  "stopped_because": "budget",
+  "iterations": 39,
+  "population_size": 30,
+  "runtime_seconds": 17.05,
+  "claimed_records_archive": 21,
+  "finished_at": "2026-12-05T21:50:50",
+  "archive_individuals_validated": 22,
+  "final_individuals_validated": 30,
+  "validation_mode": "optimized",
+  "suite_size": {
+    "archive": {
+      "firstfit": 6
+    },
+    "union": {
+      "firstfit": 7
+    },
+    "final": {
+      "firstfit": 1
+    }
+  },
+  "validation_errors": [],
+  "validation_seconds": 3.7
+}

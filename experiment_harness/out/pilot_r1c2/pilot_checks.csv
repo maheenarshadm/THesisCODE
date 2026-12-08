@@ -1,0 +1,33 @@
+check,case_study,rep,claims_identical,trace_identical,evaluations_and_generations_identical,verified_union_identical,detail,gated_objectives,activation_identical,as_expected,database_hashes_identical,plan_identical
+BRIDGE pilot reproduces stored thesis30 run,jBilling,0,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),jBilling,0,True,True,,,,0,True,True,,
+BRIDGE pilot reproduces stored thesis30 run,jBilling,1,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),jBilling,1,True,True,,,,0,True,True,,
+BRIDGE pilot reproduces stored thesis30 run,jBilling,2,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),jBilling,2,True,True,,,,0,True,True,,
+DBV determinism (repeat_hashseed0 vs main run),jBilling,0,,True,,,,,,,True,True
+DBV determinism (repeat_hashseed1 vs main run),jBilling,0,,True,,,,,,,True,True
+BRIDGE pilot reproduces stored thesis30 run,Spree,0,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),Spree,0,True,True,,,,0,True,True,,
+BRIDGE pilot reproduces stored thesis30 run,Spree,1,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),Spree,1,True,True,,,,0,True,True,,
+BRIDGE pilot reproduces stored thesis30 run,Spree,2,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),Spree,2,True,True,,,,0,True,True,,
+DBV determinism (repeat_hashseed0 vs main run),Spree,0,,True,,,,,,,True,True
+DBV determinism (repeat_hashseed1 vs main run),Spree,0,,True,,,,,,,True,True
+BRIDGE pilot reproduces stored thesis30 run,OpenMRS,0,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),OpenMRS,0,True,True,,,,0,True,True,,
+BRIDGE pilot reproduces stored thesis30 run,OpenMRS,1,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),OpenMRS,1,True,True,,,,0,True,True,,
+BRIDGE pilot reproduces stored thesis30 run,OpenMRS,2,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),OpenMRS,2,True,True,,,,0,True,True,,
+DBV determinism (repeat_hashseed0 vs main run),OpenMRS,0,,True,,,,,,,True,True
+DBV determinism (repeat_hashseed1 vs main run),OpenMRS,0,,True,,,,,,,True,True
+BRIDGE pilot reproduces stored thesis30 run,FLEX2,0,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),FLEX2,0,False,False,,,,34,False,True,,
+BRIDGE pilot reproduces stored thesis30 run,FLEX2,1,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),FLEX2,1,False,False,,,,34,False,True,,
+BRIDGE pilot reproduces stored thesis30 run,FLEX2,2,True,True,True,True,,,,,,
+BA vs BRIDGE same seed (identical expected iff no gated objectives),FLEX2,2,False,False,,,,34,False,True,,
+DBV determinism (repeat_hashseed0 vs main run),FLEX2,0,,True,,,,,,,True,True
+DBV determinism (repeat_hashseed1 vs main run),FLEX2,0,,True,,,,,,,False,True
