@@ -1,0 +1,41 @@
+{
+  "case_study": "FLEX2",
+  "setup": "bridge_all",
+  "budget_multiplier": 1,
+  "rep": 4,
+  "seed": 1004,
+  "budget_evaluations": 301532,
+  "evaluations_used": 301532,
+  "stopped_because": "budget",
+  "iterations": 38,
+  "population_size": 30,
+  "runtime_seconds": 123.98,
+  "claimed_records_archive": 76,
+  "finished_at": "2026-12-08T21:23:54",
+  "distinct_individuals_validated": 95,
+  "archive_individuals_validated": 66,
+  "final_individuals_validated": 30,
+  "validation_mode": "full",
+  "suite_size": {
+    "archive": {
+      "pool": 66,
+      "greedy": 14,
+      "min": 11,
+      "optimal": true
+    },
+    "final": {
+      "pool": 30,
+      "greedy": 7,
+      "min": 6,
+      "optimal": true
+    },
+    "union": {
+      "pool": 95,
+      "greedy": 11,
+      "min": 10,
+      "optimal": true
+    }
+  },
+  "validation_errors": [],
+  "validation_seconds": 246.8
+}
