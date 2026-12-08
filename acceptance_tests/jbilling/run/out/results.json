@@ -1,0 +1,2579 @@
+{
+ "preflight": {
+  "companies_before": 0,
+  "users_before": 0,
+  "at": "2026-12-08T08:41:26",
+  "server_date": "2026-12-08"
+ },
+ "ageing_run": {
+  "restart_at": "2026-12-08T08:42:11",
+  "planned_run_at": "2026-12-08T08:49:00",
+  "log_lines": [
+   "2026-12-08 08:42:47,132 DEBUG [com.sapienter.jbilling.server.pluggableTask.admin.PluggableTaskManager] Applying task com.sapienter.jbilling.server.process.task.AgeingProcessTask",
+   "2026-12-08 08:42:47,134 DEBUG [com.sapienter.jbilling.server.pluggableTask.admin.PluggableTaskManager] Creating a new instance of com.sapienter.jbilling.server.process.task.AgeingProcessTask",
+   "2026-12-08 08:42:47,134 DEBUG [com.sapienter.jbilling.server.process.task.AgeingProcessTask] Scheduling ageing process using plug-in parameters ...",
+   "2026-12-08 08:42:47,149 DEBUG [com.sapienter.jbilling.server.pluggableTask.admin.PluggableTaskManager] Applying task com.sapienter.jbilling.server.process.task.AgeingProcessTask",
+   "2026-12-08 08:42:47,149 DEBUG [com.sapienter.jbilling.server.pluggableTask.admin.PluggableTaskManager] Creating a new instance of com.sapienter.jbilling.server.process.task.AgeingProcessTask",
+   "2026-12-08 08:42:47,149 DEBUG [com.sapienter.jbilling.server.process.task.AgeingProcessTask] Scheduling ageing process using plug-in parameters ...",
+   "2026-12-08 08:49:00,024 INFO  [com.sapienter.jbilling.server.process.task.AgeingProcessTask] Starting ageing for entity 10 at Tue Dec 08 08:49:00 PKT 2026",
+   "2026-12-08 08:49:00,024 INFO  [com.sapienter.jbilling.server.process.task.AgeingProcessTask] Starting ageing for entity 11 at Tue Dec 08 08:49:00 PKT 2026",
+   "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10804",
+   "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10801",
+   "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User status has expired (last change 2026-12-06 08:41:56.0 + 1 days is before today Tue Dec 08 08:49:00 PKT 2026)",
+   "2026-12-08 08:49:00,120 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10802",
+   "2026-12-08 08:49:00,122 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User 10804 needs to be aged to 'Suspended'",
+   "2026-12-08 08:49:00,122 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Setting user 10804 status to 'Suspended'",
+   "2026-12-08 08:49:00,123 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User 10804 cannot log-in to the system. Suspending active orders.",
+   "2026-12-08 08:49:00,126 WARN  [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User 10802 is in an invalid ageing step. Moving to 'Suspended'",
+   "2026-12-08 08:49:00,126 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Setting user 10802 status to 'Suspended'",
+   "2026-12-08 08:49:00,127 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User 10802 cannot log-in to the system. Suspending active orders.",
+   "2026-12-08 08:49:00,237 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10805",
+   "2026-12-08 08:49:00,271 INFO  [com.sapienter.jbilling.server.process.task.AgeingProcessTask] Ended ageing at Tue Dec 08 08:49:00 PKT 2026",
+   "2026-12-08 08:49:00,288 INFO  [com.sapienter.jbilling.server.process.task.AgeingProcessTask] Ended ageing at Tue Dec 08 08:49:00 PKT 2026"
+  ]
+ },
+ "tests": [
+  {
+   "test_id": "CFG-01",
+   "suite": "CFG",
+   "title": "No step in use except Active",
+   "covers": "ACV.R1 RC; ACV.R5 RC",
+   "expected": "Done: \"Ageing configuration steps updated successfully\"; read-back: only Active in use, grace 5.",
+   "status": "PASS",
+   "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0'}, grace 5.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "Done message",
+     "ok": true,
+     "detail": "['Done Ageing configuration steps updated successfully']"
+    },
+    {
+     "check": "read-back: only Active in use, grace 5",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Done Ageing configuration steps updated successfully"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:42:57",
+   "company": 20,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "CFG-02",
+   "suite": "CFG",
+   "title": "Step taken out of use is skipped",
+   "covers": "ACV.R1 RC; ACV.R5 RC",
+   "expected": "Done; read-back: Overdue not in use, Suspended in use with 0.",
+   "status": "PASS",
+   "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0', 'Suspended': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "arrange saved (Overdue 3, Suspended 0 in use)",
+     "ok": true,
+     "detail": "{'Active': '0', 'Overdue': '3', 'Suspended': '0'}"
+    },
+    {
+     "check": "Done message",
+     "ok": true,
+     "detail": "['Done Ageing configuration steps updated successfully']"
+    },
+    {
+     "check": "read-back: Overdue not in use, Suspended in use with 0",
+     "ok": true,
+     "detail": "{'Active': '0', 'Suspended': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "arrange: save Overdue 3 + Suspended 0",
+     "value": [
+      "Done Ageing configuration steps updated successfully"
+     ]
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Done Ageing configuration steps updated successfully"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        true,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:13",
+   "company": 21,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "CFG-03",
+   "suite": "CFG",
+   "title": "In-use step without welcome message",
+   "covers": "ACV.R2 RC",
+   "expected": "DMN: ERROR_NULL_WELCOME_MESSAGE.",
+   "status": "UNTESTABLE",
+   "reason": "Not reachable from the front end: the form always posts a hidden welcome message (\"placeholder_text\"), and a request without it is rejected earlier by the API @NotNull check. Recorded as untestable at UI level (decision 6)."
+  },
+  {
+   "test_id": "CFG-04",
+   "suite": "CFG",
+   "title": "Non-last in-use step with 0 days",
+   "covers": "ACV.R3 RC",
+   "expected": "Error containing \"Days cannot be zero for\"; read-back: nothing saved.",
+   "status": "PASS",
+   "observed": "Sent {'Overdue': 0, 'Suspended': 0}; messages ['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']; in use after save: {'Active': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "error containing \"Days cannot be zero for\"",
+     "ok": true,
+     "detail": "['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']"
+    },
+    {
+     "check": "nothing saved (still only Active in use)",
+     "ok": true,
+     "detail": "{'Active': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:15",
+   "company": 22,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "CFG-05",
+   "suite": "CFG",
+   "title": "Non-last step with 1 day (just valid)",
+   "covers": "ACV.R3 BV; ACV.R5 RC",
+   "expected": "Done; read-back: Overdue 1, Suspended 0.",
+   "status": "PASS",
+   "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0', 'Overdue': '1', 'Suspended': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "Done message",
+     "ok": true,
+     "detail": "['Done Ageing configuration steps updated successfully']"
+    },
+    {
+     "check": "read-back: Overdue 1, Suspended 0",
+     "ok": true,
+     "detail": "{'Active': '0', 'Overdue': '1', 'Suspended': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Done Ageing configuration steps updated successfully"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        true,
+        "1"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        true,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:17",
+   "company": 23,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "CFG-06",
+   "suite": "CFG",
+   "title": "Non-last step with -1 days",
+   "covers": "ACV.R3 RC",
+   "expected": "Error containing \"Days cannot be zero for\"; nothing saved.",
+   "status": "PASS",
+   "observed": "Sent {'Overdue': -1, 'Suspended': 0}; messages ['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']; in use after save: {'Active': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "error containing \"Days cannot be zero for\"",
+     "ok": true,
+     "detail": "['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']"
+    },
+    {
+     "check": "nothing saved (still only Active in use)",
+     "ok": true,
+     "detail": "{'Active': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:19",
+   "company": 24,
+   "deviations_from_plan": [
+    "Days -1 sent in the form request (the field's key filter blocks the minus key), per decision 2."
+   ]
+  },
+  {
+   "test_id": "CFG-07",
+   "suite": "CFG",
+   "title": "Last in-use step with days > 0",
+   "covers": "ACV.R4 RC",
+   "expected": "Error: \"The days for the last selected step has to be 0\"; nothing saved.",
+   "status": "PASS",
+   "observed": "Sent {'Overdue': 3, 'Suspended': 5}; messages ['Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0']; in use after save: {'Active': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "error containing \"The days for the last selected step has to be 0\"",
+     "ok": true,
+     "detail": "['Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0']"
+    },
+    {
+     "check": "nothing saved (still only Active in use)",
+     "ok": true,
+     "detail": "{'Active': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:21",
+   "company": 25,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "CFG-08",
+   "suite": "CFG",
+   "title": "Deleted step as last step with days > 0",
+   "covers": "ACV.R4 RC",
+   "expected": "Error: \"The days for the last selected step has to be 0\"; nothing saved.",
+   "status": "PASS",
+   "observed": "Sent {'Overdue': 3, 'Deleted': 1}; messages ['Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0']; in use after save: {'Active': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "error containing \"The days for the last selected step has to be 0\"",
+     "ok": true,
+     "detail": "['Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0']"
+    },
+    {
+     "check": "nothing saved (still only Active in use)",
+     "ok": true,
+     "detail": "{'Active': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:22",
+   "company": 26,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "CFG-09",
+   "suite": "CFG",
+   "title": "Valid multi-step configuration",
+   "covers": "ACV.R5 RC; ACV.R1 RC",
+   "expected": "Done; read-back exactly these values and grace 2.",
+   "status": "PASS",
+   "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0', 'Overdue': '3', 'Overdue 2': '7', 'Suspended': '0'}, grace 2.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "Done message",
+     "ok": true,
+     "detail": "['Done Ageing configuration steps updated successfully']"
+    },
+    {
+     "check": "read-back exactly Overdue 3, Overdue 2 7, Suspended 0, grace 2",
+     "ok": true,
+     "detail": "{'grace': '2', 'steps': {'Active': (True, '0'), 'Overdue': (True, '3'), 'Overdue 2': (True, '7'), 'Overdue 3': (False, '0'), 'Suspended': (True, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Done Ageing configuration steps updated successfully"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "2",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        true,
+        "3"
+       ],
+       "Overdue 2": [
+        true,
+        "7"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        true,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:24",
+   "company": 27,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "CFG-10",
+   "suite": "CFG",
+   "title": "Last step with -1 days is normalised to 0",
+   "covers": "ACV.R5 RC",
+   "expected": "Done; read-back: Suspended days 0.",
+   "status": "PASS",
+   "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0', 'Overdue': '3', 'Suspended': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "Done message",
+     "ok": true,
+     "detail": "['Done Ageing configuration steps updated successfully']"
+    },
+    {
+     "check": "read-back: Suspended days 0 (normalised), Overdue 3",
+     "ok": true,
+     "detail": "{'Active': '0', 'Overdue': '3', 'Suspended': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Done Ageing configuration steps updated successfully"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        true,
+        "3"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        true,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:25",
+   "company": 28,
+   "deviations_from_plan": [
+    "Days -1 sent in the form request (the field's key filter blocks the minus key), per decision 2."
+   ]
+  },
+  {
+   "test_id": "CFG-11",
+   "suite": "CFG",
+   "title": "Rows are checked in screen order",
+   "covers": "ACV.R3 RC",
+   "expected": "Only the zero-days error (\"Days cannot be zero for\") is shown; nothing saved.",
+   "status": "PASS",
+   "observed": "Sent {'Overdue': 0, 'Deleted': 5}; messages ['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']; in use after save: {'Active': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "error containing \"Days cannot be zero for\" and not \"The days for the last selected step has to be 0\"",
+     "ok": true,
+     "detail": "['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']"
+    },
+    {
+     "check": "nothing saved (still only Active in use)",
+     "ok": true,
+     "detail": "{'Active': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "message box",
+     "value": [
+      "Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps"
+     ]
+    },
+    {
+     "kind": "read-back after save",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:26",
+   "company": 29,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "CFG-12",
+   "suite": "CFG",
+   "title": "Which step is \"last\" decides R3 vs R5",
+   "covers": "ACV.R5 RC; ACV.R3 RC",
+   "expected": "(a) Done (Overdue 2 is last, 0 allowed). (b) Error containing \"Days cannot be zero for\" (Overdue 2 is no longer last); (a) values still read back.",
+   "status": "PASS",
+   "observed": "(a) messages ['Done Ageing configuration steps updated successfully'], in use {'Active': '0', 'Overdue': '3', 'Overdue 2': '0'}; (b) messages ['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps'], in use after (b) {'Active': '0', 'Overdue': '3', 'Overdue 2': '0'}.",
+   "checks": [
+    {
+     "check": "starts from sign-up default (only Active in use, grace 5)",
+     "ok": true,
+     "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+    },
+    {
+     "check": "(a) Done (Overdue 2 is last, 0 allowed)",
+     "ok": true,
+     "detail": "['Done Ageing configuration steps updated successfully']"
+    },
+    {
+     "check": "(b) error containing \"Days cannot be zero for\" (Overdue 2 no longer last)",
+     "ok": true,
+     "detail": "['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']"
+    },
+    {
+     "check": "(a) values still read back after (b)",
+     "ok": true,
+     "detail": "{'Active': '0', 'Overdue': '3', 'Overdue 2': '0'}"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "read-back before test",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        false,
+        "0"
+       ],
+       "Overdue 2": [
+        false,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "(a) message box",
+     "value": [
+      "Done Ageing configuration steps updated successfully"
+     ]
+    },
+    {
+     "kind": "(a) read-back",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        true,
+        "3"
+       ],
+       "Overdue 2": [
+        true,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    },
+    {
+     "kind": "(b) message box",
+     "value": [
+      "Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps"
+     ]
+    },
+    {
+     "kind": "(b) read-back",
+     "value": {
+      "grace": "5",
+      "steps": {
+       "Active": [
+        true,
+        "0"
+       ],
+       "Overdue": [
+        true,
+        "3"
+       ],
+       "Overdue 2": [
+        true,
+        "0"
+       ],
+       "Overdue 3": [
+        false,
+        "0"
+       ],
+       "Suspended": [
+        false,
+        "0"
+       ],
+       "Suspended 2": [
+        false,
+        "0"
+       ],
+       "Suspended 3": [
+        false,
+        "0"
+       ],
+       "Deleted": [
+        false,
+        "0"
+       ]
+      }
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:28",
+   "company": 30,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "AST-01",
+   "suite": "AST",
+   "title": "Can-login to cannot-login suspends active orders (R2 before R4)",
+   "covers": "AOA.R2 RC; AOA.R2 HP",
+   "expected": "Both Active orders show \"Suspended (auto)\"; the hand-suspended order still \"Suspended\"; Logs: two order-status-change events.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AST-02",
+   "suite": "AST",
+   "title": "Cannot-login to can-login reactivates auto-suspended orders (R3 before R4)",
+   "covers": "AOA.R3 RC; AOA.R3 HP",
+   "expected": "The two \"Suspended (auto)\" orders are \"Active\" again; the hand-suspended order stays \"Suspended\".",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AST-03",
+   "suite": "AST",
+   "title": "Can-login to can-login: no order action",
+   "covers": "AOA.R4 RC",
+   "expected": "Orders still \"Active\"; Logs: user status change only, no order-status event.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AST-04",
+   "suite": "AST",
+   "title": "Cannot-login to cannot-login: no order action",
+   "covers": "AOA.R4 RC; AOA.R2 RC",
+   "expected": "After step 1 orders \"Suspended (auto)\"; after step 2 unchanged, no new order-status events.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AST-05",
+   "suite": "AST",
+   "title": "Deleted status deletes the customer, orders not suspended",
+   "covers": "AOA.R1 RC",
+   "expected": "A4 no longer in the Customers list; its orders no longer in the Orders list; Logs show no \"Suspended (auto)\" order events for A4.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AGE-01",
+   "suite": "AGE",
+   "title": "Active customer with overdue invoice moves to first step",
+   "covers": "IOC.R1 RC; ASA.R1 RC; AOA.R4 DRD",
+   "expected": "G1 status \"Overdue\"; G1's order still \"Active\"; Logs: user status changed. Also the control proving the run happened.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AGE-02",
+   "suite": "AGE",
+   "title": "Due + grace = yesterday",
+   "covers": "IOC.R1 BV",
+   "expected": "G2 status \"Overdue\".",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AGE-03",
+   "suite": "AGE",
+   "title": "Due + grace = today",
+   "covers": "IOC.R2 BV",
+   "expected": "DMN: not overdue, G3 stays \"Active\".",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AGE-04",
+   "suite": "AGE",
+   "title": "Due + grace = tomorrow",
+   "covers": "IOC.R2 RC",
+   "expected": "G4 stays \"Active\".",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AGE-05",
+   "suite": "AGE",
+   "title": "Grace period keeps a past-due invoice from being overdue",
+   "covers": "IOC.R2 RC",
+   "expected": "G5 stays \"Active\".",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AGE-06",
+   "suite": "AGE",
+   "title": "Customer in a status with no step configured",
+   "covers": "ASA.R2 RC; AOA.R2 DRD",
+   "expected": "G6 status \"Suspended\" (advanced without waiting); its orders \"Suspended (auto)\".",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AGE-07",
+   "suite": "AGE",
+   "title": "Step found, days not yet elapsed",
+   "covers": "ASA.R4 RC; IAR.R2 RC",
+   "expected": "G7 stays \"Overdue\".",
+   "status": "PASS",
+   "observed": "Step \"Overdue\" in use with 30 days; status set to Overdue on the run day, so not expired. Status after the scheduled run: Overdue; last status change now 2026-12-08 08:41:50.509; log: ['2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10801', '2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-08 08:41:50.509 + 30 days is after today Tue Dec 08 08:49:00 PKT 2026)'].",
+   "checks": [
+    {
+     "check": "control: the scheduled run happened in AGE-A (GA-ctl moved from Overdue 2 to Suspended)",
+     "ok": true,
+     "detail": "Suspended"
+    },
+    {
+     "check": "status after the run = \"Overdue\"",
+     "ok": true,
+     "detail": "Overdue"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange",
+     "value": {
+      "company config": {
+       "id": 10,
+       "ageing config message": [
+        "Done Ageing configuration steps updated successfully"
+       ],
+       "ageing config read back": {
+        "in_use": {
+         "Active": "0",
+         "Overdue": "30",
+         "Suspended": "0"
+        },
+        "grace": "0"
+       },
+       "billing plug-in": [
+        [
+         "Done The plug-in 6,085 has been updated."
+        ],
+        200
+       ],
+       "ageing plug-in": [
+        [
+         "Done The plug-in 6,086 has been updated."
+        ],
+        200
+       ],
+       "schedule params": [
+        "82|start_time|20991231-0000",
+        "88|interval|1",
+        "88|start_time|20261208-0849"
+       ]
+      },
+      "customer": {
+       "id": 10801,
+       "company": "AGE-A",
+       "created": [
+        "Done Saved new customer 10,801 successfully."
+       ],
+       "status set": [
+        "Done Updated customer 10,801 successfully."
+       ],
+       "status now": "Overdue",
+       "last_status_change": "2026-12-08 08:41:50.509"
+      }
+     }
+    },
+    {
+     "kind": "ageing run",
+     "value": {
+      "planned start_time": "20261208-0849",
+      "restart_at": "2026-12-08T08:42:11",
+      "control GA-ctl (AGE-A, Overdue 2 not in use) status after run": "Suspended",
+      "log lines for this customer": [
+       "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10801",
+       "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-08 08:41:50.509 + 30 days is after today Tue Dec 08 08:49:00 PKT 2026)"
+      ]
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:51:33",
+   "company": 10,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "AGE-08",
+   "suite": "AGE",
+   "title": "Chain: overdue -> first step -> suspend orders",
+   "covers": "IOC.R1 DRD; ASA.R1 DRD; AOA.R2 DRD",
+   "expected": "G8 status \"Suspended\"; both orders \"Suspended (auto)\".",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "AGE-09",
+   "suite": "AGE",
+   "title": "Step expired after its days",
+   "covers": "IAR.R1 RC; ASA.R3 RC",
+   "expected": "G9 status \"Suspended\".",
+   "status": "PASS",
+   "observed": "Step \"Overdue\" with 1 day; last status change back-dated with SQL to two days before (expiry yesterday). Status after the scheduled run: Suspended; last status change now 2026-12-08 08:49:00.024; log: ['2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10804', '2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User status has expired (last change 2026-12-06 08:41:56.0 + 1 days is before today Tue Dec 08 08:49:00 PKT 2026)'].",
+   "checks": [
+    {
+     "check": "the scheduled run happened in AGE-D (log lines mention this customer)",
+     "ok": true,
+     "detail": "['2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10804', '2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User status has expired (last change 2026-12-06 08:41:56.0 + 1 days is before today Tue Dec 08 08:49:00 PKT 2026)']"
+    },
+    {
+     "check": "status after the run = \"Suspended\"",
+     "ok": true,
+     "detail": "Suspended"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange",
+     "value": {
+      "company config": {
+       "id": 11,
+       "ageing config message": [
+        "Done Ageing configuration steps updated successfully"
+       ],
+       "ageing config read back": {
+        "in_use": {
+         "Active": "0",
+         "Overdue": "1",
+         "Suspended": "0"
+        },
+        "grace": "0"
+       },
+       "billing plug-in": [
+        [
+         "Done The plug-in 6,103 has been updated."
+        ],
+        200
+       ],
+       "ageing plug-in": [
+        [
+         "Done The plug-in 6,104 has been updated."
+        ],
+        200
+       ],
+       "schedule params": [
+        "82|start_time|20991231-0000",
+        "88|interval|1",
+        "88|start_time|20261208-0849"
+       ]
+      },
+      "customer": {
+       "id": 10804,
+       "company": "AGE-D",
+       "created": [
+        "Done Saved new customer 10,804 successfully."
+       ],
+       "status set": [
+        "Done Updated customer 10,804 successfully."
+       ],
+       "status now": "Overdue",
+       "last_status_change": "2026-12-08 08:41:58.919",
+       "back-dated last_status_change (SQL)": "2026-12-06 08:41:56"
+      }
+     }
+    },
+    {
+     "kind": "ageing run",
+     "value": {
+      "planned start_time": "20261208-0849",
+      "restart_at": "2026-12-08T08:42:11",
+      "control GA-ctl (AGE-A, Overdue 2 not in use) status after run": "Suspended",
+      "log lines for this customer": [
+       "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10804",
+       "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User status has expired (last change 2026-12-06 08:41:56.0 + 1 days is before today Tue Dec 08 08:49:00 PKT 2026)",
+       "2026-12-08 08:49:00,122 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User 10804 needs to be aged to 'Suspended'",
+       "2026-12-08 08:49:00,122 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Setting user 10804 status to 'Suspended'",
+       "2026-12-08 08:49:00,123 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User 10804 cannot log-in to the system. Suspending active orders."
+      ]
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:51:33",
+   "company": 11,
+   "deviations_from_plan": [
+    "Elapsed time produced by back-dating the last status change with SQL (decision 4)."
+   ]
+  },
+  {
+   "test_id": "AGE-10",
+   "suite": "AGE",
+   "title": "Expiry date = today (date level)",
+   "covers": "IAR.R1 BV",
+   "expected": "DMN (expiry date <= today): G9 \"Suspended\".",
+   "status": "FAIL",
+   "observed": "Step \"Overdue\" with 1 day; last status change back-dated with SQL to yesterday, later in the day than the run (expiry = today, date level). Status after the scheduled run: Overdue; last status change now 2026-12-07 10:49:00; log: ['2026-12-08 08:49:00,237 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10805', '2026-12-08 08:49:00,256 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-07 10:49:00.0 + 1 days is after today Tue Dec 08 08:49:00 PKT 2026)'].",
+   "checks": [
+    {
+     "check": "the scheduled run happened in AGE-D (log lines mention this customer)",
+     "ok": true,
+     "detail": "['2026-12-08 08:49:00,237 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10805', '2026-12-08 08:49:00,256 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-07 10:49:00.0 + 1 days is after today Tue Dec 08 08:49:00 PKT 2026)']"
+    },
+    {
+     "check": "status after the run = \"Suspended\"",
+     "ok": false,
+     "detail": "Overdue"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange",
+     "value": {
+      "company config": {
+       "id": 11,
+       "ageing config message": [
+        "Done Ageing configuration steps updated successfully"
+       ],
+       "ageing config read back": {
+        "in_use": {
+         "Active": "0",
+         "Overdue": "1",
+         "Suspended": "0"
+        },
+        "grace": "0"
+       },
+       "billing plug-in": [
+        [
+         "Done The plug-in 6,103 has been updated."
+        ],
+        200
+       ],
+       "ageing plug-in": [
+        [
+         "Done The plug-in 6,104 has been updated."
+        ],
+        200
+       ],
+       "schedule params": [
+        "82|start_time|20991231-0000",
+        "88|interval|1",
+        "88|start_time|20261208-0849"
+       ]
+      },
+      "customer": {
+       "id": 10805,
+       "company": "AGE-D",
+       "created": [
+        "Done Saved new customer 10,805 successfully."
+       ],
+       "status set": [
+        "Done Updated customer 10,805 successfully."
+       ],
+       "status now": "Overdue",
+       "last_status_change": "2026-12-08 08:42:01.83",
+       "back-dated last_status_change (SQL)": "2026-12-07 10:49:00"
+      }
+     }
+    },
+    {
+     "kind": "ageing run",
+     "value": {
+      "planned start_time": "20261208-0849",
+      "restart_at": "2026-12-08T08:42:11",
+      "control GA-ctl (AGE-A, Overdue 2 not in use) status after run": "Suspended",
+      "log lines for this customer": [
+       "2026-12-08 08:49:00,237 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10805",
+       "2026-12-08 08:49:00,256 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-07 10:49:00.0 + 1 days is after today Tue Dec 08 08:49:00 PKT 2026)"
+      ]
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:51:33",
+   "company": 11,
+   "deviations_from_plan": [
+    "Run on a separate customer G10 (the plan reuses G9 before its own run); the moment of expiry was produced by back-dating with SQL (decision 4) instead of waiting a day."
+   ]
+  },
+  {
+   "test_id": "ORD-01",
+   "suite": "ORD",
+   "title": "No Active Until",
+   "covers": "ODR.R3 RC",
+   "expected": "Order saved (\"Created new order ...\").",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "ORD-02",
+   "suite": "ORD",
+   "title": "Until one day after Since",
+   "covers": "ODR.R4 RC; ODR.R4 BV",
+   "expected": "Order saved.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "ORD-03",
+   "suite": "ORD",
+   "title": "Until equal to Since",
+   "covers": "ODR.R5 BV",
+   "expected": "Error \"active until date is before the active since date\"; order not saved.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "ORD-04",
+   "suite": "ORD",
+   "title": "Until before Since",
+   "covers": "ODR.R5 RC",
+   "expected": "Same error; order not saved.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "ORD-05",
+   "suite": "ORD",
+   "title": "No Active Since",
+   "covers": "ODR.R2 RC",
+   "expected": "No date-range error; the separate \"must have an active since date\" error is shown instead (the DMN outcome valid = true is seen as the absence of the date-range message).",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "ORD-06",
+   "suite": "ORD",
+   "title": "Dates that cannot be parsed",
+   "covers": "ODR.R1 RC; ODR.R4 RC",
+   "expected": "(a) Date-range error shown although Until > Since (dates reloaded from the database are not in the format the validator parses, so R1). (b) No error (R4).",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "INV-01",
+   "suite": "INV",
+   "title": "New Until one day before next billable day",
+   "covers": "OPI.R4 BV",
+   "expected": "A credit order appears for the customer (negated lines, Active Since = M1-1, Active Until = M1, credit notes text).",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "INV-02",
+   "suite": "INV",
+   "title": "New Until well before next billable day",
+   "covers": "OPI.R4 RC",
+   "expected": "Credit order appears.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "INV-03",
+   "suite": "INV",
+   "title": "New Until equal to next billable day",
+   "covers": "OPI.R3 BV",
+   "expected": "No credit order.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "INV-04",
+   "suite": "INV",
+   "title": "New Until after next billable day",
+   "covers": "OPI.R3 RC",
+   "expected": "No credit order.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "INV-05",
+   "suite": "INV",
+   "title": "Active Until removed",
+   "covers": "OPI.R1 RC",
+   "expected": "No credit order.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "INV-06",
+   "suite": "INV",
+   "title": "Order never invoiced",
+   "covers": "OPI.R2 RC",
+   "expected": "No credit order.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "FEE-01",
+   "suite": "FEE",
+   "title": "Active Until removed",
+   "covers": "CFE.R1 RC",
+   "expected": "No fee order.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "FEE-02",
+   "suite": "FEE",
+   "title": "Active Until extended",
+   "covers": "CFE.R2 RC",
+   "expected": "No fee order.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "FEE-03",
+   "suite": "FEE",
+   "title": "Active Until shortened",
+   "covers": "CFE.R3 RC",
+   "expected": "Fee order for product F with quantity 6 (2 x 3 periods of 30 days).",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "FEE-04",
+   "suite": "FEE",
+   "title": "Active Until set where none existed",
+   "covers": "CFE.R4 RC",
+   "expected": "Fee order F x 2 (1 period).",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "FEE-05",
+   "suite": "FEE",
+   "title": "Quantity increased",
+   "covers": "CFE.R5 RC",
+   "expected": "No fee order.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "FEE-06",
+   "suite": "FEE",
+   "title": "Quantity decreased",
+   "covers": "CFE.R6 RC",
+   "expected": "Fee order F x 2.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "FEE-07",
+   "suite": "FEE",
+   "title": "Active Until shortened by less than 30 days",
+   "covers": "CFE.R3 RC",
+   "expected": "DMN: process fee = true.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "PAY-01",
+   "suite": "PAY",
+   "title": "Processor unavailable",
+   "covers": "POR.R1 RC; PBA.R2 DRD",
+   "expected": "Flash \"Failed to process new payment ...\"; Payment Result \"Processor unavailable\"; Remaining Balance 0.00; Total Owed 0.00.",
+   "status": "PASS",
+   "observed": "Flash ['There has been an error: Failed to process new payment 1,900: Transaction failed']; Payment Result Processor unavailable; Remaining Balance US$0.00; Total Owed US$0.00.",
+   "checks": [
+    {
+     "check": "flash contains \"Failed to process new payment\"",
+     "ok": true,
+     "detail": "['There has been an error: Failed to process new payment 1,900: Transaction failed']"
+    },
+    {
+     "check": "Payment Result \"Processor unavailable\"",
+     "ok": true,
+     "detail": "Processor unavailable"
+    },
+    {
+     "check": "Remaining Balance 0.00",
+     "ok": true,
+     "detail": "US$0.00"
+    },
+    {
+     "check": "Total Owed 0.00",
+     "ok": true,
+     "detail": "US$0.00"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange: customer created",
+     "value": {
+      "user_id": 10822,
+      "messages": [
+       "Done Saved new customer 10,822 successfully."
+      ]
+     }
+    },
+    {
+     "kind": "payment pages",
+     "value": {
+      "confirm_messages": [],
+      "flash": [
+       "There has been an error: Failed to process new payment 1,900: Transaction failed"
+      ],
+      "payment_id": "1900",
+      "payment_result": "Processor unavailable",
+      "remaining_balance": "US$0.00",
+      "db (result_id|amount|balance)": "3|100.0000000000|0.0000000000",
+      "total_owed": "US$0.00"
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:31",
+   "company": 31,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "PAY-02",
+   "suite": "PAY",
+   "title": "Processor approves",
+   "covers": "POR.R2 RC; PBA.R1 DRD",
+   "expected": "Flash \"Successfully processed new credit card payment ...\"; Result \"Successful\"; Remaining Balance 100.00; Total Owed -100.00.",
+   "status": "PASS",
+   "observed": "Flash ['Done Successfully processed new credit card payment 1,901.']; Payment Result Successful; Remaining Balance US$100.00; Total Owed -US$100.00.",
+   "checks": [
+    {
+     "check": "flash contains \"Successfully processed new credit card payment\"",
+     "ok": true,
+     "detail": "['Done Successfully processed new credit card payment 1,901.']"
+    },
+    {
+     "check": "Payment Result \"Successful\"",
+     "ok": true,
+     "detail": "Successful"
+    },
+    {
+     "check": "Remaining Balance 100.00",
+     "ok": true,
+     "detail": "US$100.00"
+    },
+    {
+     "check": "Total Owed -100.00",
+     "ok": true,
+     "detail": "-US$100.00"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange: customer created",
+     "value": {
+      "user_id": 10823,
+      "messages": [
+       "Done Saved new customer 10,823 successfully."
+      ]
+     }
+    },
+    {
+     "kind": "payment pages",
+     "value": {
+      "confirm_messages": [],
+      "flash": [
+       "Done Successfully processed new credit card payment 1,901."
+      ],
+      "payment_id": "1901",
+      "payment_result": "Successful",
+      "remaining_balance": "US$100.00",
+      "db (result_id|amount|balance)": "1|100.0000000000|100.0000000000",
+      "total_owed": "-US$100.00"
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:49",
+   "company": 31,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "PAY-03",
+   "suite": "PAY",
+   "title": "Processor declines",
+   "covers": "POR.R2 RC; PBA.R2 DRD",
+   "expected": "Result \"Failed\"; Remaining Balance 0.00; Total Owed 0.00.",
+   "status": "PASS",
+   "observed": "Flash ['There has been an error: Failed to process new payment 1,902: Transaction failed']; Payment Result Failed; Remaining Balance US$0.00; Total Owed US$0.00.",
+   "checks": [
+    {
+     "check": "Payment Result \"Failed\"",
+     "ok": true,
+     "detail": "Failed"
+    },
+    {
+     "check": "Remaining Balance 0.00",
+     "ok": true,
+     "detail": "US$0.00"
+    },
+    {
+     "check": "Total Owed 0.00",
+     "ok": true,
+     "detail": "US$0.00"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange: customer created",
+     "value": {
+      "user_id": 10824,
+      "messages": [
+       "Done Saved new customer 10,824 successfully."
+      ]
+     }
+    },
+    {
+     "kind": "payment pages",
+     "value": {
+      "confirm_messages": [],
+      "flash": [
+       "There has been an error: Failed to process new payment 1,902: Transaction failed"
+      ],
+      "payment_id": "1902",
+      "payment_result": "Failed",
+      "remaining_balance": "US$0.00",
+      "db (result_id|amount|balance)": "2|100.0000000000|0.0000000000",
+      "total_owed": "US$0.00"
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:52",
+   "company": 31,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "PAY-04",
+   "suite": "PAY",
+   "title": "Unavailable after all tasks in a chain",
+   "covers": "POR.R1 RC",
+   "expected": "Result \"Processor unavailable\"; balance 0.00.",
+   "status": "PASS",
+   "observed": "Flash ['There has been an error: Failed to process new payment 1,904: Transaction failed']; Payment Result Processor unavailable; Remaining Balance US$0.00; Total Owed US$0.00.",
+   "checks": [
+    {
+     "check": "chain: PaymentFilterTask order 1, PaymentFakeTask order 2",
+     "ok": true,
+     "detail": "1|com.sapienter.jbilling.server.payment.tasks.PaymentFilterTask\n2|com.sapienter.jbilling.server.pluggableTask.PaymentFakeTask"
+    },
+    {
+     "check": "Payment Result \"Processor unavailable\"",
+     "ok": true,
+     "detail": "Processor unavailable"
+    },
+    {
+     "check": "Remaining Balance 0.00",
+     "ok": true,
+     "detail": "US$0.00"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange: payment plug-in chain",
+     "value": {
+      "filter_added": [
+       [
+        "Done The new plug-in with id 6,326 has been saved."
+       ],
+       200
+      ],
+      "fake_moved": [
+       [
+        "Done The plug-in 6,308 has been updated."
+       ],
+       200
+      ],
+      "chain (order|class)": "1|com.sapienter.jbilling.server.payment.tasks.PaymentFilterTask\n2|com.sapienter.jbilling.server.pluggableTask.PaymentFakeTask"
+     }
+    },
+    {
+     "kind": "arrange: customer created",
+     "value": {
+      "user_id": 10826,
+      "messages": [
+       "Done Saved new customer 10,826 successfully."
+      ]
+     }
+    },
+    {
+     "kind": "payment pages",
+     "value": {
+      "confirm_messages": [],
+      "flash": [
+       "There has been an error: Failed to process new payment 1,904: Transaction failed"
+      ],
+      "payment_id": "1904",
+      "payment_result": "Processor unavailable",
+      "remaining_balance": "US$0.00",
+      "db (result_id|amount|balance)": "3|100.0000000000|0.0000000000",
+      "total_owed": "US$0.00"
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:58",
+   "company": 31,
+   "deviations_from_plan": [
+    "PaymentFakeTask re-saved with its existing parameter all=yes (the edit form does not show existing values, plan section 8.4)."
+   ]
+  },
+  {
+   "test_id": "PAY-05",
+   "suite": "PAY",
+   "title": "An earlier task's \"unavailable\" does not stick when a later task answers",
+   "covers": "POR.R2 RC",
+   "expected": "Result \"Successful\"; balance 100.00.",
+   "status": "PASS",
+   "observed": "Flash ['Done Successfully processed new credit card payment 1,905.']; Payment Result Successful; Remaining Balance US$100.00; Total Owed -US$100.00.",
+   "checks": [
+    {
+     "check": "chain: PaymentFilterTask order 1, PaymentFakeTask order 2",
+     "ok": true,
+     "detail": "1|com.sapienter.jbilling.server.payment.tasks.PaymentFilterTask\n2|com.sapienter.jbilling.server.pluggableTask.PaymentFakeTask"
+    },
+    {
+     "check": "Payment Result \"Successful\"",
+     "ok": true,
+     "detail": "Successful"
+    },
+    {
+     "check": "Remaining Balance 100.00",
+     "ok": true,
+     "detail": "US$100.00"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange: payment plug-in chain",
+     "value": {
+      "filter_added": [
+       [
+        "Done The new plug-in with id 6,326 has been saved."
+       ],
+       200
+      ],
+      "fake_moved": [
+       [
+        "Done The plug-in 6,308 has been updated."
+       ],
+       200
+      ],
+      "chain (order|class)": "1|com.sapienter.jbilling.server.payment.tasks.PaymentFilterTask\n2|com.sapienter.jbilling.server.pluggableTask.PaymentFakeTask"
+     }
+    },
+    {
+     "kind": "arrange: customer created",
+     "value": {
+      "user_id": 10827,
+      "messages": [
+       "Done Saved new customer 10,827 successfully."
+      ]
+     }
+    },
+    {
+     "kind": "payment pages",
+     "value": {
+      "confirm_messages": [],
+      "flash": [
+       "Done Successfully processed new credit card payment 1,905."
+      ],
+      "payment_id": "1905",
+      "payment_result": "Successful",
+      "remaining_balance": "US$100.00",
+      "db (result_id|amount|balance)": "1|100.0000000000|100.0000000000",
+      "total_owed": "-US$100.00"
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:44:00",
+   "company": 31,
+   "deviations_from_plan": [
+    "PaymentFakeTask re-saved with its existing parameter all=yes (the edit form does not show existing values, plan section 8.4)."
+   ]
+  },
+  {
+   "test_id": "PAY-06",
+   "suite": "PAY",
+   "title": "Entered payment keeps its amount as balance",
+   "covers": "PBA.R1 RC",
+   "expected": "Result \"Entered\"; Remaining Balance 100.00.",
+   "status": "PASS",
+   "observed": "Flash ['Info: Entered new cheque payment 1,903.']; Payment Result Entered; Remaining Balance US$100.00; Total Owed -US$100.00.",
+   "checks": [
+    {
+     "check": "Payment Result \"Entered\"",
+     "ok": true,
+     "detail": "Entered"
+    },
+    {
+     "check": "Remaining Balance 100.00",
+     "ok": true,
+     "detail": "US$100.00"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange: customer created",
+     "value": {
+      "user_id": 10825,
+      "messages": [
+       "Done Saved new customer 10,825 successfully."
+      ]
+     }
+    },
+    {
+     "kind": "payment pages",
+     "value": {
+      "confirm_messages": [],
+      "flash": [
+       "Info: Entered new cheque payment 1,903."
+      ],
+      "payment_id": "1903",
+      "payment_result": "Entered",
+      "remaining_balance": "US$100.00",
+      "db (result_id|amount|balance)": "4|100.0000000000|100.0000000000",
+      "total_owed": "-US$100.00"
+     }
+    }
+   ],
+   "executed_at": "2026-12-08T08:43:54",
+   "company": 31,
+   "deviations_from_plan": [
+    "Paid by cheque (the plan allows cheque or card without real time)."
+   ]
+  },
+  {
+   "test_id": "PAY-07",
+   "suite": "PAY",
+   "title": "Pass-through of result 4 (Entered) from a processor",
+   "covers": "POR.R2 RC",
+   "expected": "DMN: resultCode = 4 passed through.",
+   "status": "UNTESTABLE",
+   "reason": "Not reachable from the front end: no payment plug-in returns \"Entered\"; it would need a tampered request plus a router plug-in the form cannot configure. Recorded as untestable at UI level (decision 6)."
+  },
+  {
+   "test_id": "BLK-01",
+   "suite": "BLK",
+   "title": "Blacklist preference 0: filtering off",
+   "covers": "BFE.R1 RC",
+   "expected": "Blacklist screen lists B1, but the Inspector shows no \"Blacklist Matches\" box.",
+   "status": "PASS",
+   "observed": "Preference 43 = 0; B1 on Blacklist screen: True; \"Blacklist Matches\" box shown: False.",
+   "checks": [
+    {
+     "check": "preference 43 = 0 (default)",
+     "ok": true,
+     "detail": "0"
+    },
+    {
+     "check": "Blacklist screen lists B1",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "Inspector shows no \"Blacklist Matches\" box",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "arrange",
+     "value": {
+      "filter plug-in": [
+       [
+        "Done The new plug-in with id 6,345 has been saved."
+       ],
+       200
+      ],
+      "filter plug-in id": 6345,
+      "filter parameter": "enable_filter_user_id|true",
+      "customer": 10829,
+      "add to blacklist": [
+       "Done User 10829 has been blacklisted."
+      ],
+      "blacklist screen lists B1": true
+     }
+    },
+    {
+     "kind": "preference 43 as shown on Configuration > All",
+     "value": "0"
+    },
+    {
+     "kind": "Customer Inspector text (blacklist part)",
+     "value": "tner ID Next Invoice Date No Active Orders Lifetime revenue US$0.00 Total Owed US$0.00 Notes Add to Blacklist Parent ID Is Parent Account No Invoice If Child No Balance Type None Credit Limit 0.00 Auto-Recharge Threshold 0.00 Dynamic Balance 0.00 Invoice Delivery Method E-mail Due Date View Audit Log View Invoices View Payments View Orders Edit Customer Make Payment Create Order Address Name Cust "
+    }
+   ],
+   "executed_at": "2026-12-08T08:44:07",
+   "company": 32,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "BLK-02",
+   "suite": "BLK",
+   "title": "Blacklist preference = filter plug-in id: filtering on",
+   "covers": "BFE.R2 RC",
+   "expected": "\"Blacklist Matches\" box with \"User id is blacklisted.\"",
+   "status": "PASS",
+   "observed": "Preference 43 = 6345; box: Blacklist Matches User id is blacklisted. Address Name Cust blk_b1_12080844 Organization Name Telephone Fax Email Address blk_b1_12080844@example.test Address C.",
+   "checks": [
+    {
+     "check": "preference 43 read back = filter plug-in id",
+     "ok": true,
+     "detail": "6345"
+    },
+    {
+     "check": "\"Blacklist Matches\" box shown",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "box says \"User id is blacklisted.\"",
+     "ok": true,
+     "detail": "Blacklist Matches User id is blacklisted. Address Name Cust blk_b1_12080844 Organization Name Telephone Fax Email Address blk_b1_12080844@example.test Address City State/Province Postal/Zip Code Country Include in Notifications No"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "Configuration > All: set preference 43",
+     "value": {
+      "value": 6345,
+      "messages": [
+       "Done Preference 43 updated successfully."
+      ]
+     }
+    },
+    {
+     "kind": "Customer Inspector text (blacklist box)",
+     "value": "Blacklist Matches User id is blacklisted. Address Name Cust blk_b1_12080844 Organization Name Telephone Fax Email Address blk_b1_12080844@example.test Address City State/Province Postal/Zip Code Country Include in Notifications No"
+    }
+   ],
+   "executed_at": "2026-12-08T08:44:08",
+   "company": 32,
+   "deviations_from_plan": []
+  },
+  {
+   "test_id": "PRO-01",
+   "suite": "PRO",
+   "title": "No next billable day, no cycle start: full period",
+   "covers": "CSS.R3 RC; DPR.R2 RC",
+   "expected": "Line \"Period from <P> to <last day of P's month>\"; amount = D (full price).",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "PRO-02",
+   "suite": "PRO",
+   "title": "Cycle start used, partial first period",
+   "covers": "CSS.R2 RC; DPR.R3 RC",
+   "expected": "Line from P+10 to end of P's month; amount D-10.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "PRO-03",
+   "suite": "PRO",
+   "title": "One day short of a full period",
+   "covers": "DPR.R3 BV",
+   "expected": "Amount D-1.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "PRO-04",
+   "suite": "PRO",
+   "title": "Next billable day used although a cycle start is also set",
+   "covers": "CSS.R1 RC",
+   "expected": "Invoice #2 line from P to end of P's month at full price (with cycle start it would end on the 14th and be prorated).",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "PRO-05",
+   "suite": "PRO",
+   "title": "One-time order is not prorated",
+   "covers": "DPR.R1 RC",
+   "expected": "Amount 100.00, no \"Period from\" text; order becomes Finished.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-01",
+   "suite": "TAX",
+   "title": "Percentage tax, no exemption field configured",
+   "covers": "TCM.R1 RC; TCN.R1 RC",
+   "expected": "Line \"Tax line for percentage tax item <id>\" 10.00; total 110.00.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-02",
+   "suite": "TAX",
+   "title": "Exempt value has no effect when no field is configured",
+   "covers": "TCN.R1 RC; TCM.R1 RC",
+   "expected": "Tax line 10.00 still present.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-03",
+   "suite": "TAX",
+   "title": "Exempt customer",
+   "covers": "TCN.R3 RC",
+   "expected": "No tax line; total 100.00.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-04",
+   "suite": "TAX",
+   "title": "Exempt value in other case",
+   "covers": "TCN.R3 RC",
+   "expected": "No tax line.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-05",
+   "suite": "TAX",
+   "title": "Non-exempt value",
+   "covers": "TCN.R4 RC; TCM.R1 RC",
+   "expected": "Tax line 10.00.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-06",
+   "suite": "TAX",
+   "title": "Field left blank",
+   "covers": "TCN.R4 RC; TCM.R1 RC",
+   "expected": "Tax line 10.00.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-07",
+   "suite": "TAX",
+   "title": "Customer without a primary contact",
+   "covers": "TCN.R2 RC; TCM.R1 RC",
+   "expected": "Tax line 10.00.",
+   "status": "BLOCKED",
+   "reason": "SQL precondition refused: the precondition needs one row the UI cannot create (a customer without a primary contact); the user chose not to use SQL for it (decision 1, 2026-12-08). It also needs a product: needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-08",
+   "suite": "TAX",
+   "title": "Flat tax",
+   "covers": "TCM.R2 RC; TCN.R4 RC",
+   "expected": "Line \"Tax line with flat price for tax item <id>\" 5.00; total 105.00.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "TAX-09",
+   "suite": "TAX",
+   "title": "Exempt customer gets no flat tax either",
+   "covers": "TCN.R3 DRD; TCM.R2 DRD",
+   "expected": "No tax line; total 100.00.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "CUR-01",
+   "suite": "CUR",
+   "title": "System default rate",
+   "covers": "CER.R2 RC",
+   "expected": "Line price CHF 123.00.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "CUR-02",
+   "suite": "CUR",
+   "title": "Company rate used while a system rate also exists",
+   "covers": "CER.R1 RC",
+   "expected": "Line price CHF 200.00.",
+   "status": "BLOCKED",
+   "reason": "Blocked by a jBilling defect: the test needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  },
+  {
+   "test_id": "CUR-03",
+   "suite": "CUR",
+   "title": "No rate at all",
+   "covers": "CER.R3 RC",
+   "expected": "Error \"There has been an internal server error ...\"; line not priced.",
+   "status": "BLOCKED",
+   "reason": "SQL precondition refused: the precondition needs one row the UI cannot create (a currency with no exchange rate at all); the user chose not to use SQL for it (decision 1, 2026-12-08). It also needs a product: needs a product (product, order or invoice). jBilling cannot create a product category through its UI on this database: the shipped 3.0.1 schema has item_type.internal NOT NULL without a default and the 3.0.1 code never sets it. The user chose to report these tests as blocked rather than insert a category with SQL (2026-12-08)."
+  }
+ ]
+}

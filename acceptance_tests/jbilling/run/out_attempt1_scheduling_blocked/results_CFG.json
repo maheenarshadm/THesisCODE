@@ -1,0 +1,1355 @@
+[
+ {
+  "test_id": "CFG-01",
+  "suite": "CFG",
+  "title": "No step in use except Active",
+  "covers": "ACV.R1 RC; ACV.R5 RC",
+  "expected": "Done: \"Ageing configuration steps updated successfully\"; read-back: only Active in use, grace 5.",
+  "status": "PASS",
+  "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0'}, grace 5.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "Done message",
+    "ok": true,
+    "detail": "['Done Ageing configuration steps updated successfully']"
+   },
+   {
+    "check": "read-back: only Active in use, grace 5",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Done Ageing configuration steps updated successfully"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:10",
+  "company": 22,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "CFG-02",
+  "suite": "CFG",
+  "title": "Step taken out of use is skipped",
+  "covers": "ACV.R1 RC; ACV.R5 RC",
+  "expected": "Done; read-back: Overdue not in use, Suspended in use with 0.",
+  "status": "PASS",
+  "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0', 'Suspended': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "arrange saved (Overdue 3, Suspended 0 in use)",
+    "ok": true,
+    "detail": "{'Active': '0', 'Overdue': '3', 'Suspended': '0'}"
+   },
+   {
+    "check": "Done message",
+    "ok": true,
+    "detail": "['Done Ageing configuration steps updated successfully']"
+   },
+   {
+    "check": "read-back: Overdue not in use, Suspended in use with 0",
+    "ok": true,
+    "detail": "{'Active': '0', 'Suspended': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "arrange: save Overdue 3 + Suspended 0",
+    "value": [
+     "Done Ageing configuration steps updated successfully"
+    ]
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Done Ageing configuration steps updated successfully"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       true,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:11",
+  "company": 23,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "CFG-04",
+  "suite": "CFG",
+  "title": "Non-last in-use step with 0 days",
+  "covers": "ACV.R3 RC",
+  "expected": "Error containing \"Days cannot be zero for\"; read-back: nothing saved.",
+  "status": "PASS",
+  "observed": "Sent {'Overdue': 0, 'Suspended': 0}; messages ['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']; in use after save: {'Active': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "error containing \"Days cannot be zero for\"",
+    "ok": true,
+    "detail": "['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']"
+   },
+   {
+    "check": "nothing saved (still only Active in use)",
+    "ok": true,
+    "detail": "{'Active': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:14",
+  "company": 24,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "CFG-05",
+  "suite": "CFG",
+  "title": "Non-last step with 1 day (just valid)",
+  "covers": "ACV.R3 BV; ACV.R5 RC",
+  "expected": "Done; read-back: Overdue 1, Suspended 0.",
+  "status": "PASS",
+  "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0', 'Overdue': '1', 'Suspended': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "Done message",
+    "ok": true,
+    "detail": "['Done Ageing configuration steps updated successfully']"
+   },
+   {
+    "check": "read-back: Overdue 1, Suspended 0",
+    "ok": true,
+    "detail": "{'Active': '0', 'Overdue': '1', 'Suspended': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Done Ageing configuration steps updated successfully"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       true,
+       "1"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       true,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:15",
+  "company": 25,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "CFG-06",
+  "suite": "CFG",
+  "title": "Non-last step with -1 days",
+  "covers": "ACV.R3 RC",
+  "expected": "Error containing \"Days cannot be zero for\"; nothing saved.",
+  "status": "PASS",
+  "observed": "Sent {'Overdue': -1, 'Suspended': 0}; messages ['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']; in use after save: {'Active': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "error containing \"Days cannot be zero for\"",
+    "ok": true,
+    "detail": "['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']"
+   },
+   {
+    "check": "nothing saved (still only Active in use)",
+    "ok": true,
+    "detail": "{'Active': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:16",
+  "company": 26,
+  "deviations_from_plan": [
+   "Days -1 sent in the form request (the field's key filter blocks the minus key), per decision 2."
+  ]
+ },
+ {
+  "test_id": "CFG-07",
+  "suite": "CFG",
+  "title": "Last in-use step with days > 0",
+  "covers": "ACV.R4 RC",
+  "expected": "Error: \"The days for the last selected step has to be 0\"; nothing saved.",
+  "status": "PASS",
+  "observed": "Sent {'Overdue': 3, 'Suspended': 5}; messages ['Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0']; in use after save: {'Active': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "error containing \"The days for the last selected step has to be 0\"",
+    "ok": true,
+    "detail": "['Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0']"
+   },
+   {
+    "check": "nothing saved (still only Active in use)",
+    "ok": true,
+    "detail": "{'Active': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:18",
+  "company": 27,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "CFG-08",
+  "suite": "CFG",
+  "title": "Deleted step as last step with days > 0",
+  "covers": "ACV.R4 RC",
+  "expected": "Error: \"The days for the last selected step has to be 0\"; nothing saved.",
+  "status": "PASS",
+  "observed": "Sent {'Overdue': 3, 'Deleted': 1}; messages ['Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0']; in use after save: {'Active': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "error containing \"The days for the last selected step has to be 0\"",
+    "ok": true,
+    "detail": "['Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0']"
+   },
+   {
+    "check": "nothing saved (still only Active in use)",
+    "ok": true,
+    "detail": "{'Active': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Error The Ageing Configuration has an error in the days field: The days for the last selected step has to be 0"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:19",
+  "company": 28,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "CFG-09",
+  "suite": "CFG",
+  "title": "Valid multi-step configuration",
+  "covers": "ACV.R5 RC; ACV.R1 RC",
+  "expected": "Done; read-back exactly these values and grace 2.",
+  "status": "PASS",
+  "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0', 'Overdue': '3', 'Overdue 2': '7', 'Suspended': '0'}, grace 2.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "Done message",
+    "ok": true,
+    "detail": "['Done Ageing configuration steps updated successfully']"
+   },
+   {
+    "check": "read-back exactly Overdue 3, Overdue 2 7, Suspended 0, grace 2",
+    "ok": true,
+    "detail": "{'grace': '2', 'steps': {'Active': (True, '0'), 'Overdue': (True, '3'), 'Overdue 2': (True, '7'), 'Overdue 3': (False, '0'), 'Suspended': (True, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Done Ageing configuration steps updated successfully"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "2",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       true,
+       "3"
+      ],
+      "Overdue 2": [
+       true,
+       "7"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       true,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:20",
+  "company": 29,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "CFG-10",
+  "suite": "CFG",
+  "title": "Last step with -1 days is normalised to 0",
+  "covers": "ACV.R5 RC",
+  "expected": "Done; read-back: Suspended days 0.",
+  "status": "PASS",
+  "observed": "Messages ['Done Ageing configuration steps updated successfully']; in use after save: {'Active': '0', 'Overdue': '3', 'Suspended': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "Done message",
+    "ok": true,
+    "detail": "['Done Ageing configuration steps updated successfully']"
+   },
+   {
+    "check": "read-back: Suspended days 0 (normalised), Overdue 3",
+    "ok": true,
+    "detail": "{'Active': '0', 'Overdue': '3', 'Suspended': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Done Ageing configuration steps updated successfully"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       true,
+       "3"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       true,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:21",
+  "company": 30,
+  "deviations_from_plan": [
+   "Days -1 sent in the form request (the field's key filter blocks the minus key), per decision 2."
+  ]
+ },
+ {
+  "test_id": "CFG-11",
+  "suite": "CFG",
+  "title": "Rows are checked in screen order",
+  "covers": "ACV.R3 RC",
+  "expected": "Only the zero-days error (\"Days cannot be zero for\") is shown; nothing saved.",
+  "status": "PASS",
+  "observed": "Sent {'Overdue': 0, 'Deleted': 5}; messages ['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']; in use after save: {'Active': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "error containing \"Days cannot be zero for\" and not \"The days for the last selected step has to be 0\"",
+    "ok": true,
+    "detail": "['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']"
+   },
+   {
+    "check": "nothing saved (still only Active in use)",
+    "ok": true,
+    "detail": "{'Active': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "message box",
+    "value": [
+     "Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps"
+    ]
+   },
+   {
+    "kind": "read-back after save",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:23",
+  "company": 31,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "CFG-12",
+  "suite": "CFG",
+  "title": "Which step is \"last\" decides R3 vs R5",
+  "covers": "ACV.R5 RC; ACV.R3 RC",
+  "expected": "(a) Done (Overdue 2 is last, 0 allowed). (b) Error containing \"Days cannot be zero for\" (Overdue 2 is no longer last); (a) values still read back.",
+  "status": "PASS",
+  "observed": "(a) messages ['Done Ageing configuration steps updated successfully'], in use {'Active': '0', 'Overdue': '3', 'Overdue 2': '0'}; (b) messages ['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps'], in use after (b) {'Active': '0', 'Overdue': '3', 'Overdue 2': '0'}.",
+  "checks": [
+   {
+    "check": "starts from sign-up default (only Active in use, grace 5)",
+    "ok": true,
+    "detail": "{'grace': '5', 'steps': {'Active': (True, '0'), 'Overdue': (False, '0'), 'Overdue 2': (False, '0'), 'Overdue 3': (False, '0'), 'Suspended': (False, '0'), 'Suspended 2': (False, '0'), 'Suspended 3': (False, '0'), 'Deleted': (False, '0')}}"
+   },
+   {
+    "check": "(a) Done (Overdue 2 is last, 0 allowed)",
+    "ok": true,
+    "detail": "['Done Ageing configuration steps updated successfully']"
+   },
+   {
+    "check": "(b) error containing \"Days cannot be zero for\" (Overdue 2 no longer last)",
+    "ok": true,
+    "detail": "['Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps']"
+   },
+   {
+    "check": "(a) values still read back after (b)",
+    "ok": true,
+    "detail": "{'Active': '0', 'Overdue': '3', 'Overdue 2': '0'}"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "read-back before test",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       false,
+       "0"
+      ],
+      "Overdue 2": [
+       false,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "(a) message box",
+    "value": [
+     "Done Ageing configuration steps updated successfully"
+    ]
+   },
+   {
+    "kind": "(a) read-back",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       true,
+       "3"
+      ],
+      "Overdue 2": [
+       true,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   },
+   {
+    "kind": "(b) message box",
+    "value": [
+     "Error The Ageing Configuration has an error in the days field: Days cannot be zero for in use steps"
+    ]
+   },
+   {
+    "kind": "(b) read-back",
+    "value": {
+     "grace": "5",
+     "steps": {
+      "Active": [
+       true,
+       "0"
+      ],
+      "Overdue": [
+       true,
+       "3"
+      ],
+      "Overdue 2": [
+       true,
+       "0"
+      ],
+      "Overdue 3": [
+       false,
+       "0"
+      ],
+      "Suspended": [
+       false,
+       "0"
+      ],
+      "Suspended 2": [
+       false,
+       "0"
+      ],
+      "Suspended 3": [
+       false,
+       "0"
+      ],
+      "Deleted": [
+       false,
+       "0"
+      ]
+     }
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:32:24",
+  "company": 32,
+  "deviations_from_plan": []
+ }
+]

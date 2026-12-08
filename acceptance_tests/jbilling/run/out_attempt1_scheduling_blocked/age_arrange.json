@@ -1,0 +1,122 @@
+{
+ "planned_run_at": "2026-12-08T08:50:00",
+ "start_time": "20261208-0850",
+ "companies": {
+  "AGE-A": {
+   "id": 37,
+   "ageing config message": [
+    "Done Ageing configuration steps updated successfully"
+   ],
+   "ageing config read back": {
+    "in_use": {
+     "Active": "0",
+     "Overdue": "30",
+     "Suspended": "0"
+    },
+    "grace": "0"
+   },
+   "billing plug-in": [
+    [
+     "Done The plug-in 6,573 has been updated."
+    ],
+    200
+   ],
+   "ageing plug-in": [
+    [
+     "Done The plug-in 6,574 has been updated."
+    ],
+    200
+   ],
+   "schedule params": [
+    "82|start_time|20991231-0000",
+    "88|interval|1",
+    "88|start_time|20261208-0850"
+   ]
+  },
+  "AGE-D": {
+   "id": 38,
+   "ageing config message": [
+    "Done Ageing configuration steps updated successfully"
+   ],
+   "ageing config read back": {
+    "in_use": {
+     "Active": "0",
+     "Overdue": "1",
+     "Suspended": "0"
+    },
+    "grace": "0"
+   },
+   "billing plug-in": [
+    [
+     "Done The plug-in 6,591 has been updated."
+    ],
+    200
+   ],
+   "ageing plug-in": [
+    [
+     "Done The plug-in 6,592 has been updated."
+    ],
+    200
+   ],
+   "schedule params": [
+    "82|start_time|20991231-0000",
+    "88|interval|1",
+    "88|start_time|20261208-0850"
+   ]
+  }
+ },
+ "customers": {
+  "G7": {
+   "id": 10842,
+   "company": "AGE-A",
+   "created": [
+    "Done Saved new customer 10,842 successfully."
+   ],
+   "status set": [
+    "Done Updated customer 10,842 successfully."
+   ],
+   "status now": "Overdue",
+   "last_status_change": "2026-12-08 08:38:10.089"
+  },
+  "GA-ctl": {
+   "id": 10843,
+   "company": "AGE-A",
+   "created": [
+    "Done Saved new customer 10,843 successfully."
+   ],
+   "status set": [
+    "Done Updated customer 10,843 successfully."
+   ],
+   "status now": "Overdue 2",
+   "last_status_change": "2026-12-08 08:38:11.725"
+  },
+  "G9": {
+   "id": 10845,
+   "company": "AGE-D",
+   "created": [
+    "Done Saved new customer 10,845 successfully."
+   ],
+   "status set": [
+    "Done Updated customer 10,845 successfully."
+   ],
+   "status now": "Overdue",
+   "last_status_change": "2026-12-08 08:38:14.537",
+   "back-dated last_status_change (SQL)": "2026-12-06 08:38:13"
+  },
+  "G10": {
+   "id": 10846,
+   "company": "AGE-D",
+   "created": [
+    "Done Saved new customer 10,846 successfully."
+   ],
+   "status set": [
+    "Done Updated customer 10,846 successfully."
+   ],
+   "status now": "Overdue",
+   "last_status_change": "2026-12-08 08:38:16.227",
+   "back-dated last_status_change (SQL)": "2026-12-07 10:50:00"
+  }
+ },
+ "log_offset_before_restart": 517839,
+ "restart_at": "2026-12-08T08:38:26"
+}

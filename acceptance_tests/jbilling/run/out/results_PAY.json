@@ -1,0 +1,373 @@
+[
+ {
+  "test_id": "PAY-01",
+  "suite": "PAY",
+  "title": "Processor unavailable",
+  "covers": "POR.R1 RC; PBA.R2 DRD",
+  "expected": "Flash \"Failed to process new payment ...\"; Payment Result \"Processor unavailable\"; Remaining Balance 0.00; Total Owed 0.00.",
+  "status": "PASS",
+  "observed": "Flash ['There has been an error: Failed to process new payment 1,900: Transaction failed']; Payment Result Processor unavailable; Remaining Balance US$0.00; Total Owed US$0.00.",
+  "checks": [
+   {
+    "check": "flash contains \"Failed to process new payment\"",
+    "ok": true,
+    "detail": "['There has been an error: Failed to process new payment 1,900: Transaction failed']"
+   },
+   {
+    "check": "Payment Result \"Processor unavailable\"",
+    "ok": true,
+    "detail": "Processor unavailable"
+   },
+   {
+    "check": "Remaining Balance 0.00",
+    "ok": true,
+    "detail": "US$0.00"
+   },
+   {
+    "check": "Total Owed 0.00",
+    "ok": true,
+    "detail": "US$0.00"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange: customer created",
+    "value": {
+     "user_id": 10822,
+     "messages": [
+      "Done Saved new customer 10,822 successfully."
+     ]
+    }
+   },
+   {
+    "kind": "payment pages",
+    "value": {
+     "confirm_messages": [],
+     "flash": [
+      "There has been an error: Failed to process new payment 1,900: Transaction failed"
+     ],
+     "payment_id": "1900",
+     "payment_result": "Processor unavailable",
+     "remaining_balance": "US$0.00",
+     "db (result_id|amount|balance)": "3|100.0000000000|0.0000000000",
+     "total_owed": "US$0.00"
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:43:31",
+  "company": 31,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "PAY-02",
+  "suite": "PAY",
+  "title": "Processor approves",
+  "covers": "POR.R2 RC; PBA.R1 DRD",
+  "expected": "Flash \"Successfully processed new credit card payment ...\"; Result \"Successful\"; Remaining Balance 100.00; Total Owed -100.00.",
+  "status": "PASS",
+  "observed": "Flash ['Done Successfully processed new credit card payment 1,901.']; Payment Result Successful; Remaining Balance US$100.00; Total Owed -US$100.00.",
+  "checks": [
+   {
+    "check": "flash contains \"Successfully processed new credit card payment\"",
+    "ok": true,
+    "detail": "['Done Successfully processed new credit card payment 1,901.']"
+   },
+   {
+    "check": "Payment Result \"Successful\"",
+    "ok": true,
+    "detail": "Successful"
+   },
+   {
+    "check": "Remaining Balance 100.00",
+    "ok": true,
+    "detail": "US$100.00"
+   },
+   {
+    "check": "Total Owed -100.00",
+    "ok": true,
+    "detail": "-US$100.00"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange: customer created",
+    "value": {
+     "user_id": 10823,
+     "messages": [
+      "Done Saved new customer 10,823 successfully."
+     ]
+    }
+   },
+   {
+    "kind": "payment pages",
+    "value": {
+     "confirm_messages": [],
+     "flash": [
+      "Done Successfully processed new credit card payment 1,901."
+     ],
+     "payment_id": "1901",
+     "payment_result": "Successful",
+     "remaining_balance": "US$100.00",
+     "db (result_id|amount|balance)": "1|100.0000000000|100.0000000000",
+     "total_owed": "-US$100.00"
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:43:49",
+  "company": 31,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "PAY-03",
+  "suite": "PAY",
+  "title": "Processor declines",
+  "covers": "POR.R2 RC; PBA.R2 DRD",
+  "expected": "Result \"Failed\"; Remaining Balance 0.00; Total Owed 0.00.",
+  "status": "PASS",
+  "observed": "Flash ['There has been an error: Failed to process new payment 1,902: Transaction failed']; Payment Result Failed; Remaining Balance US$0.00; Total Owed US$0.00.",
+  "checks": [
+   {
+    "check": "Payment Result \"Failed\"",
+    "ok": true,
+    "detail": "Failed"
+   },
+   {
+    "check": "Remaining Balance 0.00",
+    "ok": true,
+    "detail": "US$0.00"
+   },
+   {
+    "check": "Total Owed 0.00",
+    "ok": true,
+    "detail": "US$0.00"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange: customer created",
+    "value": {
+     "user_id": 10824,
+     "messages": [
+      "Done Saved new customer 10,824 successfully."
+     ]
+    }
+   },
+   {
+    "kind": "payment pages",
+    "value": {
+     "confirm_messages": [],
+     "flash": [
+      "There has been an error: Failed to process new payment 1,902: Transaction failed"
+     ],
+     "payment_id": "1902",
+     "payment_result": "Failed",
+     "remaining_balance": "US$0.00",
+     "db (result_id|amount|balance)": "2|100.0000000000|0.0000000000",
+     "total_owed": "US$0.00"
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:43:52",
+  "company": 31,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "PAY-06",
+  "suite": "PAY",
+  "title": "Entered payment keeps its amount as balance",
+  "covers": "PBA.R1 RC",
+  "expected": "Result \"Entered\"; Remaining Balance 100.00.",
+  "status": "PASS",
+  "observed": "Flash ['Info: Entered new cheque payment 1,903.']; Payment Result Entered; Remaining Balance US$100.00; Total Owed -US$100.00.",
+  "checks": [
+   {
+    "check": "Payment Result \"Entered\"",
+    "ok": true,
+    "detail": "Entered"
+   },
+   {
+    "check": "Remaining Balance 100.00",
+    "ok": true,
+    "detail": "US$100.00"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange: customer created",
+    "value": {
+     "user_id": 10825,
+     "messages": [
+      "Done Saved new customer 10,825 successfully."
+     ]
+    }
+   },
+   {
+    "kind": "payment pages",
+    "value": {
+     "confirm_messages": [],
+     "flash": [
+      "Info: Entered new cheque payment 1,903."
+     ],
+     "payment_id": "1903",
+     "payment_result": "Entered",
+     "remaining_balance": "US$100.00",
+     "db (result_id|amount|balance)": "4|100.0000000000|100.0000000000",
+     "total_owed": "-US$100.00"
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:43:54",
+  "company": 31,
+  "deviations_from_plan": [
+   "Paid by cheque (the plan allows cheque or card without real time)."
+  ]
+ },
+ {
+  "test_id": "PAY-04",
+  "suite": "PAY",
+  "title": "Unavailable after all tasks in a chain",
+  "covers": "POR.R1 RC",
+  "expected": "Result \"Processor unavailable\"; balance 0.00.",
+  "status": "PASS",
+  "observed": "Flash ['There has been an error: Failed to process new payment 1,904: Transaction failed']; Payment Result Processor unavailable; Remaining Balance US$0.00; Total Owed US$0.00.",
+  "checks": [
+   {
+    "check": "chain: PaymentFilterTask order 1, PaymentFakeTask order 2",
+    "ok": true,
+    "detail": "1|com.sapienter.jbilling.server.payment.tasks.PaymentFilterTask\n2|com.sapienter.jbilling.server.pluggableTask.PaymentFakeTask"
+   },
+   {
+    "check": "Payment Result \"Processor unavailable\"",
+    "ok": true,
+    "detail": "Processor unavailable"
+   },
+   {
+    "check": "Remaining Balance 0.00",
+    "ok": true,
+    "detail": "US$0.00"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange: payment plug-in chain",
+    "value": {
+     "filter_added": [
+      [
+       "Done The new plug-in with id 6,326 has been saved."
+      ],
+      200
+     ],
+     "fake_moved": [
+      [
+       "Done The plug-in 6,308 has been updated."
+      ],
+      200
+     ],
+     "chain (order|class)": "1|com.sapienter.jbilling.server.payment.tasks.PaymentFilterTask\n2|com.sapienter.jbilling.server.pluggableTask.PaymentFakeTask"
+    }
+   },
+   {
+    "kind": "arrange: customer created",
+    "value": {
+     "user_id": 10826,
+     "messages": [
+      "Done Saved new customer 10,826 successfully."
+     ]
+    }
+   },
+   {
+    "kind": "payment pages",
+    "value": {
+     "confirm_messages": [],
+     "flash": [
+      "There has been an error: Failed to process new payment 1,904: Transaction failed"
+     ],
+     "payment_id": "1904",
+     "payment_result": "Processor unavailable",
+     "remaining_balance": "US$0.00",
+     "db (result_id|amount|balance)": "3|100.0000000000|0.0000000000",
+     "total_owed": "US$0.00"
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:43:58",
+  "company": 31,
+  "deviations_from_plan": [
+   "PaymentFakeTask re-saved with its existing parameter all=yes (the edit form does not show existing values, plan section 8.4)."
+  ]
+ },
+ {
+  "test_id": "PAY-05",
+  "suite": "PAY",
+  "title": "An earlier task's \"unavailable\" does not stick when a later task answers",
+  "covers": "POR.R2 RC",
+  "expected": "Result \"Successful\"; balance 100.00.",
+  "status": "PASS",
+  "observed": "Flash ['Done Successfully processed new credit card payment 1,905.']; Payment Result Successful; Remaining Balance US$100.00; Total Owed -US$100.00.",
+  "checks": [
+   {
+    "check": "chain: PaymentFilterTask order 1, PaymentFakeTask order 2",
+    "ok": true,
+    "detail": "1|com.sapienter.jbilling.server.payment.tasks.PaymentFilterTask\n2|com.sapienter.jbilling.server.pluggableTask.PaymentFakeTask"
+   },
+   {
+    "check": "Payment Result \"Successful\"",
+    "ok": true,
+    "detail": "Successful"
+   },
+   {
+    "check": "Remaining Balance 100.00",
+    "ok": true,
+    "detail": "US$100.00"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange: payment plug-in chain",
+    "value": {
+     "filter_added": [
+      [
+       "Done The new plug-in with id 6,326 has been saved."
+      ],
+      200
+     ],
+     "fake_moved": [
+      [
+       "Done The plug-in 6,308 has been updated."
+      ],
+      200
+     ],
+     "chain (order|class)": "1|com.sapienter.jbilling.server.payment.tasks.PaymentFilterTask\n2|com.sapienter.jbilling.server.pluggableTask.PaymentFakeTask"
+    }
+   },
+   {
+    "kind": "arrange: customer created",
+    "value": {
+     "user_id": 10827,
+     "messages": [
+      "Done Saved new customer 10,827 successfully."
+     ]
+    }
+   },
+   {
+    "kind": "payment pages",
+    "value": {
+     "confirm_messages": [],
+     "flash": [
+      "Done Successfully processed new credit card payment 1,905."
+     ],
+     "payment_id": "1905",
+     "payment_result": "Successful",
+     "remaining_balance": "US$100.00",
+     "db (result_id|amount|balance)": "1|100.0000000000|100.0000000000",
+     "total_owed": "-US$100.00"
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:44:00",
+  "company": 31,
+  "deviations_from_plan": [
+   "PaymentFakeTask re-saved with its existing parameter all=yes (the edit form does not show existing values, plan section 8.4)."
+  ]
+ }
+]

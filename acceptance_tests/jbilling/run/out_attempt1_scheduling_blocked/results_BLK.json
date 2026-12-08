@@ -1,0 +1,103 @@
+[
+ {
+  "test_id": "BLK-01",
+  "suite": "BLK",
+  "title": "Blacklist preference 0: filtering off",
+  "covers": "BFE.R1 RC",
+  "expected": "Blacklist screen lists B1, but the Inspector shows no \"Blacklist Matches\" box.",
+  "status": "PASS",
+  "observed": "Preference 43 = 0; B1 on Blacklist screen: True; \"Blacklist Matches\" box shown: False.",
+  "checks": [
+   {
+    "check": "preference 43 = 0 (default)",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "check": "Blacklist screen lists B1",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Inspector shows no \"Blacklist Matches\" box",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange",
+    "value": {
+     "filter plug-in": [
+      [
+       "Done The new plug-in with id 6,557 has been saved."
+      ],
+      200
+     ],
+     "filter plug-in id": 6557,
+     "filter parameter": "enable_filter_user_id|true",
+     "customer": 10840,
+     "add to blacklist": [
+      "Done User 10840 has been blacklisted."
+     ],
+     "blacklist screen lists B1": true
+    }
+   },
+   {
+    "kind": "preference 43 as shown on Configuration > All",
+    "value": "0"
+   },
+   {
+    "kind": "Customer Inspector text (blacklist part)",
+    "value": "tner ID Next Invoice Date No Active Orders Lifetime revenue US$0.00 Total Owed US$0.00 Notes Add to Blacklist Parent ID Is Parent Account No Invoice If Child No Balance Type None Credit Limit 0.00 Auto-Recharge Threshold 0.00 Dynamic Balance 0.00 Invoice Delivery Method E-mail Due Date View Audit Log View Invoices View Payments View Orders Edit Customer Make Payment Create Order Address Name Cust "
+   }
+  ],
+  "executed_at": "2026-12-08T08:37:04",
+  "company": 36,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "BLK-02",
+  "suite": "BLK",
+  "title": "Blacklist preference = filter plug-in id: filtering on",
+  "covers": "BFE.R2 RC",
+  "expected": "\"Blacklist Matches\" box with \"User id is blacklisted.\"",
+  "status": "PASS",
+  "observed": "Preference 43 = 6557; box: Blacklist Matches User id is blacklisted. Address Name Cust blk_b1_12080836 Organization Name Telephone Fax Email Address blk_b1_12080836@example.test Address C.",
+  "checks": [
+   {
+    "check": "preference 43 read back = filter plug-in id",
+    "ok": true,
+    "detail": "6557"
+   },
+   {
+    "check": "\"Blacklist Matches\" box shown",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "box says \"User id is blacklisted.\"",
+    "ok": true,
+    "detail": "Blacklist Matches User id is blacklisted. Address Name Cust blk_b1_12080836 Organization Name Telephone Fax Email Address blk_b1_12080836@example.test Address City State/Province Postal/Zip Code Country Include in Notifications No"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "Configuration > All: set preference 43",
+    "value": {
+     "value": 6557,
+     "messages": [
+      "Done Preference 43 updated successfully."
+     ]
+    }
+   },
+   {
+    "kind": "Customer Inspector text (blacklist box)",
+    "value": "Blacklist Matches User id is blacklisted. Address Name Cust blk_b1_12080836 Organization Name Telephone Fax Email Address blk_b1_12080836@example.test Address City State/Province Postal/Zip Code Country Include in Notifications No"
+   }
+  ],
+  "executed_at": "2026-12-08T08:37:05",
+  "company": 36,
+  "deviations_from_plan": []
+ }
+]

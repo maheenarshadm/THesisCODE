@@ -1,0 +1,269 @@
+[
+ {
+  "test_id": "AGE-07",
+  "suite": "AGE",
+  "title": "Step found, days not yet elapsed",
+  "covers": "ASA.R4 RC; IAR.R2 RC",
+  "expected": "G7 stays \"Overdue\".",
+  "status": "PASS",
+  "observed": "Step \"Overdue\" in use with 30 days; status set to Overdue on the run day, so not expired. Status after the scheduled run: Overdue; last status change now 2026-12-08 08:41:50.509; log: ['2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10801', '2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-08 08:41:50.509 + 30 days is after today Tue Dec 08 08:49:00 PKT 2026)'].",
+  "checks": [
+   {
+    "check": "control: the scheduled run happened in AGE-A (GA-ctl moved from Overdue 2 to Suspended)",
+    "ok": true,
+    "detail": "Suspended"
+   },
+   {
+    "check": "status after the run = \"Overdue\"",
+    "ok": true,
+    "detail": "Overdue"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange",
+    "value": {
+     "company config": {
+      "id": 10,
+      "ageing config message": [
+       "Done Ageing configuration steps updated successfully"
+      ],
+      "ageing config read back": {
+       "in_use": {
+        "Active": "0",
+        "Overdue": "30",
+        "Suspended": "0"
+       },
+       "grace": "0"
+      },
+      "billing plug-in": [
+       [
+        "Done The plug-in 6,085 has been updated."
+       ],
+       200
+      ],
+      "ageing plug-in": [
+       [
+        "Done The plug-in 6,086 has been updated."
+       ],
+       200
+      ],
+      "schedule params": [
+       "82|start_time|20991231-0000",
+       "88|interval|1",
+       "88|start_time|20261208-0849"
+      ]
+     },
+     "customer": {
+      "id": 10801,
+      "company": "AGE-A",
+      "created": [
+       "Done Saved new customer 10,801 successfully."
+      ],
+      "status set": [
+       "Done Updated customer 10,801 successfully."
+      ],
+      "status now": "Overdue",
+      "last_status_change": "2026-12-08 08:41:50.509"
+     }
+    }
+   },
+   {
+    "kind": "ageing run",
+    "value": {
+     "planned start_time": "20261208-0849",
+     "restart_at": "2026-12-08T08:42:11",
+     "control GA-ctl (AGE-A, Overdue 2 not in use) status after run": "Suspended",
+     "log lines for this customer": [
+      "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10801",
+      "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-08 08:41:50.509 + 30 days is after today Tue Dec 08 08:49:00 PKT 2026)"
+     ]
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:51:33",
+  "company": 10,
+  "deviations_from_plan": []
+ },
+ {
+  "test_id": "AGE-09",
+  "suite": "AGE",
+  "title": "Step expired after its days",
+  "covers": "IAR.R1 RC; ASA.R3 RC",
+  "expected": "G9 status \"Suspended\".",
+  "status": "PASS",
+  "observed": "Step \"Overdue\" with 1 day; last status change back-dated with SQL to two days before (expiry yesterday). Status after the scheduled run: Suspended; last status change now 2026-12-08 08:49:00.024; log: ['2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10804', '2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User status has expired (last change 2026-12-06 08:41:56.0 + 1 days is before today Tue Dec 08 08:49:00 PKT 2026)'].",
+  "checks": [
+   {
+    "check": "the scheduled run happened in AGE-D (log lines mention this customer)",
+    "ok": true,
+    "detail": "['2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10804', '2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User status has expired (last change 2026-12-06 08:41:56.0 + 1 days is before today Tue Dec 08 08:49:00 PKT 2026)']"
+   },
+   {
+    "check": "status after the run = \"Suspended\"",
+    "ok": true,
+    "detail": "Suspended"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange",
+    "value": {
+     "company config": {
+      "id": 11,
+      "ageing config message": [
+       "Done Ageing configuration steps updated successfully"
+      ],
+      "ageing config read back": {
+       "in_use": {
+        "Active": "0",
+        "Overdue": "1",
+        "Suspended": "0"
+       },
+       "grace": "0"
+      },
+      "billing plug-in": [
+       [
+        "Done The plug-in 6,103 has been updated."
+       ],
+       200
+      ],
+      "ageing plug-in": [
+       [
+        "Done The plug-in 6,104 has been updated."
+       ],
+       200
+      ],
+      "schedule params": [
+       "82|start_time|20991231-0000",
+       "88|interval|1",
+       "88|start_time|20261208-0849"
+      ]
+     },
+     "customer": {
+      "id": 10804,
+      "company": "AGE-D",
+      "created": [
+       "Done Saved new customer 10,804 successfully."
+      ],
+      "status set": [
+       "Done Updated customer 10,804 successfully."
+      ],
+      "status now": "Overdue",
+      "last_status_change": "2026-12-08 08:41:58.919",
+      "back-dated last_status_change (SQL)": "2026-12-06 08:41:56"
+     }
+    }
+   },
+   {
+    "kind": "ageing run",
+    "value": {
+     "planned start_time": "20261208-0849",
+     "restart_at": "2026-12-08T08:42:11",
+     "control GA-ctl (AGE-A, Overdue 2 not in use) status after run": "Suspended",
+     "log lines for this customer": [
+      "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10804",
+      "2026-12-08 08:49:00,104 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User status has expired (last change 2026-12-06 08:41:56.0 + 1 days is before today Tue Dec 08 08:49:00 PKT 2026)",
+      "2026-12-08 08:49:00,122 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User 10804 needs to be aged to 'Suspended'",
+      "2026-12-08 08:49:00,122 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Setting user 10804 status to 'Suspended'",
+      "2026-12-08 08:49:00,123 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User 10804 cannot log-in to the system. Suspending active orders."
+     ]
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:51:33",
+  "company": 11,
+  "deviations_from_plan": [
+   "Elapsed time produced by back-dating the last status change with SQL (decision 4)."
+  ]
+ },
+ {
+  "test_id": "AGE-10",
+  "suite": "AGE",
+  "title": "Expiry date = today (date level)",
+  "covers": "IAR.R1 BV",
+  "expected": "DMN (expiry date <= today): G9 \"Suspended\".",
+  "status": "FAIL",
+  "observed": "Step \"Overdue\" with 1 day; last status change back-dated with SQL to yesterday, later in the day than the run (expiry = today, date level). Status after the scheduled run: Overdue; last status change now 2026-12-07 10:49:00; log: ['2026-12-08 08:49:00,237 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10805', '2026-12-08 08:49:00,256 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-07 10:49:00.0 + 1 days is after today Tue Dec 08 08:49:00 PKT 2026)'].",
+  "checks": [
+   {
+    "check": "the scheduled run happened in AGE-D (log lines mention this customer)",
+    "ok": true,
+    "detail": "['2026-12-08 08:49:00,237 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10805', '2026-12-08 08:49:00,256 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-07 10:49:00.0 + 1 days is after today Tue Dec 08 08:49:00 PKT 2026)']"
+   },
+   {
+    "check": "status after the run = \"Suspended\"",
+    "ok": false,
+    "detail": "Overdue"
+   }
+  ],
+  "evidence": [
+   {
+    "kind": "arrange",
+    "value": {
+     "company config": {
+      "id": 11,
+      "ageing config message": [
+       "Done Ageing configuration steps updated successfully"
+      ],
+      "ageing config read back": {
+       "in_use": {
+        "Active": "0",
+        "Overdue": "1",
+        "Suspended": "0"
+       },
+       "grace": "0"
+      },
+      "billing plug-in": [
+       [
+        "Done The plug-in 6,103 has been updated."
+       ],
+       200
+      ],
+      "ageing plug-in": [
+       [
+        "Done The plug-in 6,104 has been updated."
+       ],
+       200
+      ],
+      "schedule params": [
+       "82|start_time|20991231-0000",
+       "88|interval|1",
+       "88|start_time|20261208-0849"
+      ]
+     },
+     "customer": {
+      "id": 10805,
+      "company": "AGE-D",
+      "created": [
+       "Done Saved new customer 10,805 successfully."
+      ],
+      "status set": [
+       "Done Updated customer 10,805 successfully."
+      ],
+      "status now": "Overdue",
+      "last_status_change": "2026-12-08 08:42:01.83",
+      "back-dated last_status_change (SQL)": "2026-12-07 10:49:00"
+     }
+    }
+   },
+   {
+    "kind": "ageing run",
+    "value": {
+     "planned start_time": "20261208-0849",
+     "restart_at": "2026-12-08T08:42:11",
+     "control GA-ctl (AGE-A, Overdue 2 not in use) status after run": "Suspended",
+     "log lines for this customer": [
+      "2026-12-08 08:49:00,237 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] Ageing user 10805",
+      "2026-12-08 08:49:00,256 DEBUG [com.sapienter.jbilling.server.process.task.BasicAgeingTask] User does not need to be aged (last change 2026-12-07 10:49:00.0 + 1 days is after today Tue Dec 08 08:49:00 PKT 2026)"
+     ]
+    }
+   }
+  ],
+  "executed_at": "2026-12-08T08:51:33",
+  "company": 11,
+  "deviations_from_plan": [
+   "Run on a separate customer G10 (the plan reuses G9 before its own run); the moment of expiry was produced by back-dating with SQL (decision 4) instead of waiting a day."
+  ]
+ }
+]
