@@ -1,0 +1,179 @@
+
+=== 2026-12-08T18:23:05 PYTHONHASHSEED=0 _search /Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/experiment_harness/out/mac_repro_check/FLEX2/bridge/b1x/rep_00 FLEX2 bridge 1 0 1000 301532
+Traceback (most recent call last):
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/experiment_harness/pilot_r1c2.py", line 583, in <module>
+    job_search(d, cs, setup, int(k), int(rep), int(seed), int(budget))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/experiment_harness/pilot_r1c2.py", line 99, in job_search
+    harness.job_search(d, cs, setup, k, rep, seed, budget)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/experiment_harness/harness.py", line 243, in job_search
+    archive, history, population = _run_algorithm(setup, records, case_study, budget, seed, trace)
+                                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/experiment_harness/pilot_r1c2.py", line 84, in run_algorithm
+    return dynamosa.run_dynamosa(records, case_study, population_size=harness.POPULATION_SIZE,
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 generations=None, rng=rng, max_evaluations=budget, trace=trace)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/dynamosa.py", line 1345, in run_dynamosa
+    return _run_dynamosa_loop(records, case_study, population_size, generations, rng,
+                              mutations_per_child, kick_probability, dynamic_gating,
+                              use_local_burst, trace, max_evaluations is not None)
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/dynamosa.py", line 1360, in _run_dynamosa_loop
+    _dynamosa_generations(records, case_study, population_size, generations, rng,
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          mutations_per_child, kick_probability, dynamic_gating,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          use_local_burst, trace, state)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/dynamosa.py", line 1450, in _dynamosa_generations
+    child_c, child_fm, child_sm, _improved = _mutate_objective(
+                                             ~~~~~~~~~~~~~~~~~^
+        r, child_c, child_fm, child_sm, table_cache, rng,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        kick_probability=kick_probability)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/dynamosa.py", line 430, in _mutate_objective
+    value, _best_fitness, improved = best_value_for(record, genome, var_name, node, record['case_study'])
+                                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/mutation.py", line 526, in best_value_for
+    f = _hypothetical_fitness(record, genome, var_name, value, node, case_study)
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/mutation.py", line 417, in _hypothetical_fitness
+    return branch_fitness(record, trial)
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 444, in branch_fitness
+    own = distance_to_true(record['condition'], resolution_map, genome)
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 362, in distance_to_true
+    return sum(distance_to_true(c, resolution_map, genome) for c in node['clauses'])
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 362, in <genexpr>
+    return sum(distance_to_true(c, resolution_map, genome) for c in node['clauses'])
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 362, in distance_to_true
+    return sum(distance_to_true(c, resolution_map, genome) for c in node['clauses'])
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 362, in <genexpr>
+    return sum(distance_to_true(c, resolution_map, genome) for c in node['clauses'])
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 362, in distance_to_true
+    return sum(distance_to_true(c, resolution_map, genome) for c in node['clauses'])
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 362, in <genexpr>
+    return sum(distance_to_true(c, resolution_map, genome) for c in node['clauses'])
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 366, in distance_to_true
+    return distance_to_false(node['clause'], resolution_map, genome)
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 401, in distance_to_false
+    return _min_distance(lambda c=c: distance_to_false(c, resolution_map, genome) for c in node['clauses'])
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 330, in _min_distance
+    d = term()
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 401, in <lambda>
+    return _min_distance(lambda c=c: distance_to_false(c, resolution_map, genome) for c in node['clauses'])
+                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 398, in distance_to_false
+    b = _leaf_value(node['right'], resolution_map, genome)
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 230, in _leaf_value
+    return evaluate_expression(node, resolution_map, genome)
+  File "/Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/generator/fitness.py", line 154, in evaluate_expression
+    def evaluate_expression(node, resolution_map, genome):
+    
+KeyboardInterrupt
+
+=== 2026-12-08T18:23:41 PYTHONHASHSEED=0 _search /Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/experiment_harness/out/mac_repro_check/FLEX2/bridge/b1x/rep_00 FLEX2 bridge 1 0 1000 301532
+search done: 301532/301532 evaluations, 39 iterations, 75/77 records claimed, 91.4s
+
+=== 2026-12-08T18:25:13 PYTHONHASHSEED=0 _validate /Users/nigarbutt/Documents/GitHub/Maheen/THesisCODE/experiment_harness/out/mac_repro_check/FLEX2/bridge/b1x/rep_00 FLEX2 full
+full validation: 96 distinct individuals (67 in archive, 30 in final)
+  individual 1/96: 15 rule(s)
+  individual 2/96: 11 rule(s)
+  individual 3/96: 12 rule(s)
+  individual 4/96: 14 rule(s)
+  individual 5/96: 10 rule(s)
+  individual 6/96: 11 rule(s)
+  individual 7/96: 16 rule(s)
+  individual 8/96: 14 rule(s)
+  individual 9/96: 17 rule(s)
+  individual 10/96: 16 rule(s)
+  individual 11/96: 20 rule(s)
+  individual 12/96: 17 rule(s)
+  individual 13/96: 15 rule(s)
+  individual 14/96: 16 rule(s)
+  individual 15/96: 14 rule(s)
+  individual 16/96: 13 rule(s)
+  individual 17/96: 13 rule(s)
+  individual 18/96: 19 rule(s)
+  individual 19/96: 21 rule(s)
+  individual 20/96: 16 rule(s)
+  individual 21/96: 12 rule(s)
+  individual 22/96: 20 rule(s)
+  individual 23/96: 25 rule(s)
+  individual 24/96: 22 rule(s)
+  individual 25/96: 16 rule(s)
+  individual 26/96: 19 rule(s)
+  individual 27/96: 20 rule(s)
+  individual 28/96: 23 rule(s)
+  individual 29/96: 17 rule(s)
+  individual 30/96: 17 rule(s)
+  individual 31/96: 16 rule(s)
+  individual 32/96: 22 rule(s)
+  individual 33/96: 18 rule(s)
+  individual 34/96: 18 rule(s)
+  individual 35/96: 12 rule(s)
+  individual 36/96: 23 rule(s)
+  individual 37/96: 22 rule(s)
+  individual 38/96: 11 rule(s)
+  individual 39/96: 16 rule(s)
+  individual 40/96: 12 rule(s)
+  individual 41/96: 15 rule(s)
+  individual 42/96: 15 rule(s)
+  individual 43/96: 11 rule(s)
+  individual 44/96: 12 rule(s)
+  individual 45/96: 18 rule(s)
+  individual 46/96: 13 rule(s)
+  individual 47/96: 12 rule(s)
+  individual 48/96: 11 rule(s)
+  individual 49/96: 18 rule(s)
+  individual 50/96: 13 rule(s)
+  individual 51/96: 13 rule(s)
+  individual 52/96: 11 rule(s)
+  individual 53/96: 13 rule(s)
+  individual 54/96: 11 rule(s)
+  individual 55/96: 14 rule(s)
+  individual 56/96: 12 rule(s)
+  individual 57/96: 17 rule(s)
+  individual 58/96: 11 rule(s)
+  individual 59/96: 13 rule(s)
+  individual 60/96: 22 rule(s)
+  individual 61/96: 10 rule(s)
+  individual 62/96: 18 rule(s)
+  individual 63/96: 16 rule(s)
+  individual 64/96: 11 rule(s)
+  individual 65/96: 10 rule(s)
+  individual 66/96: 10 rule(s)
+  individual 67/96: 11 rule(s)
+  individual 68/96: 26 rule(s)
+  individual 69/96: 21 rule(s)
+  individual 70/96: 23 rule(s)
+  individual 71/96: 22 rule(s)
+  individual 72/96: 21 rule(s)
+  individual 73/96: 21 rule(s)
+  individual 74/96: 26 rule(s)
+  individual 75/96: 23 rule(s)
+  individual 76/96: 23 rule(s)
+  individual 77/96: 24 rule(s)
+  individual 78/96: 25 rule(s)
+  individual 79/96: 22 rule(s)
+  individual 80/96: 25 rule(s)
+  individual 81/96: 24 rule(s)
+  individual 82/96: 22 rule(s)
+  individual 83/96: 21 rule(s)
+  individual 84/96: 22 rule(s)
+  individual 85/96: 26 rule(s)
+  individual 86/96: 31 rule(s)
+  individual 87/96: 24 rule(s)
+  individual 88/96: 27 rule(s)
+  individual 89/96: 31 rule(s)
+  individual 90/96: 24 rule(s)
+  individual 91/96: 23 rule(s)
+  individual 92/96: 24 rule(s)
+  individual 93/96: 26 rule(s)
+  individual 94/96: 27 rule(s)
+  individual 95/96: 24 rule(s)
+  individual 96/96: 24 rule(s)
+validated: archive 49, final 48, union 49 of 50 in-scope rules; suite size {'archive': {'pool': 67, 'greedy': 12, 'min': 10, 'optimal': True}, 'final': {'pool': 30, 'greedy': 7, 'min': 7, 'optimal': True}, 'union': {'pool': 96, 'greedy': 8, 'min': 7, 'optimal': True}} (0 errors, 193.2s)
