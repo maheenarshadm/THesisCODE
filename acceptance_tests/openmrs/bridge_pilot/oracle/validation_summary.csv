@@ -1,0 +1,2 @@
+case_id,algorithm,run_id,construction_strategy,total_dmn_rules,statically_infeasible_rules,searchable_objectives,search_covered_objectives,verified_covered_rules,search_coverage_percent,verified_rule_coverage_percent,coverage_retention_percent,schema_valid,dmn_validation_valid,total_rows,unresolved_decisions
+OpenMRS,dynamosa_nsga2,pilot,merged_archive,55,0,55,,29,,52.72727272727272,,True,True,280,0

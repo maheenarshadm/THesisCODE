@@ -1,0 +1,4057 @@
+{
+ "run_tag": "1208100037",
+ "started": "2026-12-08T10:00:37+05:00",
+ "finished": "2026-12-08T10:09:25+05:00",
+ "base_url": "http://localhost:8081/openmrs/ws/rest/v1",
+ "sut": {
+  "systemInfo": {
+   "SystemInfo.title.openmrsInformation": {
+    "SystemInfo.OpenMRSInstallation.systemDate": "2026-12-08",
+    "SystemInfo.OpenMRSInstallation.systemTime": "10:00:39",
+    "SystemInfo.OpenMRSInstallation.openmrsVersion": "3.0.0 SNAPSHOT Build 24946d",
+    "SystemInfo.hostname": "DocBook"
+   },
+   "SystemInfo.title.javaRuntimeEnvironmentInformation": {
+    "SystemInfo.JavaRuntimeEnv.operatingSystem": "Windows 11",
+    "SystemInfo.JavaRuntimeEnv.operatingSystemArch": "amd64",
+    "SystemInfo.JavaRuntimeEnv.operatingSystemVersion": "10.0",
+    "SystemInfo.JavaRuntimeEnv.javaVersion": "21.0.3",
+    "SystemInfo.JavaRuntimeEnv.javaVendor": "Oracle Corporation",
+    "SystemInfo.JavaRuntimeEnv.jvmVersion": "21.0.3+7-LTS-152",
+    "SystemInfo.JavaRuntimeEnv.jvmVendor": "Oracle Corporation",
+    "SystemInfo.JavaRuntimeEnv.javaRuntimeName": "Java(TM) SE Runtime Environment",
+    "SystemInfo.JavaRuntimeEnv.javaRuntimeVersion": "21.0.3+7-LTS-152",
+    "SystemInfo.JavaRuntimeEnv.userName": "DELL PR",
+    "SystemInfo.JavaRuntimeEnv.systemLanguage": "en",
+    "SystemInfo.JavaRuntimeEnv.systemTimezone": "Asia/Karachi",
+    "SystemInfo.JavaRuntimeEnv.fileSystemEncoding": "Cp1252",
+    "SystemInfo.JavaRuntimeEnv.userDirectory": "D:\\thesis_revision\\case_study_3_openmrs\\openmrs_env\\tomcat",
+    "SystemInfo.JavaRuntimeEnv.tempDirectory": "D:\\thesis_revision\\case_study_3_openmrs\\openmrs_env\\tmp"
+   },
+   "SystemInfo.title.memoryInformation": {
+    "SystemInfo.Memory.totalMemory": "397 MB",
+    "SystemInfo.Memory.freeMemory": "144 MB",
+    "SystemInfo.Memory.maximumHeapSize": "2048 MB"
+   },
+   "SystemInfo.title.dataBaseInformation": {
+    "SystemInfo.Database.name": "openmrs",
+    "SystemInfo.Database.connectionURL": "jdbc:mariadb://localhost:3307/openmrs?autoReconnect=true&sessionVariables=default_storage_engine=InnoDB&useUnicode=true&characterEncoding=UTF-8",
+    "SystemInfo.Database.userName": "openmrs",
+    "SystemInfo.Database.driver": null,
+    "SystemInfo.Database.dialect": null
+   },
+   "SystemInfo.title.moduleInformation": {
+    "SystemInfo.Module.repositoryPath": "D:\\thesis_revision\\case_study_3_openmrs\\openmrs_env\\appdata\\modules",
+    "Rest Web Services OMOD": "5.0.0-SNAPSHOT.4d6d9c "
+   }
+  }
+ },
+ "configuration_changes": [
+  "system setting concept.true = 1 (already set by an earlier run)",
+  "system setting concept.false = 2 (already set by an earlier run)"
+ ],
+ "summary": {
+  "PASS": 106,
+  "FAIL": 5
+ },
+ "diagnostics": {
+  "ORD: valid order through POST /order": {
+   "http": 500,
+   "error_text": "[JDBC exception executing SQL [(conn=1086) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1",
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=1086) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired"
+  }
+ },
+ "results": [
+  {
+   "id": "PER-01",
+   "suite": "PER",
+   "title": "Birthdate tomorrow",
+   "covers": [
+    "BDV.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.date.future@birthdate"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.date.future",
+    "error.date.future@birthdate"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nCannot be a date in the future",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"birthdate\":[{\"code\":\"error.date.future\",\"message\":\"Cannot be a date in the future\"}]}}}",
+   "seconds": 2.06,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PER-02",
+   "suite": "PER",
+   "title": "Birthdate today",
+   "covers": [
+    "BDV.R3 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"6a5d5256-2fbf-4f87-977e-a01bdbb0e79b\",\"display\":\"Test AT1208100037-002\",\"gender\":\"F\",\"age\":0,\"birthdate\":\"2026-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"7b9b959d-e421-41e4-8090-97237b1a3db9\",\"display\":\"Test AT1208100037-002\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/6a5d5256-2fbf-4f87-977e-a01bdbb0e79b/name/7b9b959d-e421-41e4-8090-97237b1a3db9\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/6a5d5256-2fbf-4f87-977e-a01bdbb0e79b\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/6a5d5256-2fbf-4f87-977e-a01bdbb0e79b?v=full\"}],\"resourceVersion\":\"1.11\"}",
+   "seconds": 2.26,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PER-03",
+   "suite": "PER",
+   "title": "Birthdate 141 years ago",
+   "covers": [
+    "BDV.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.date.nonsensical@birthdate"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.date.nonsensical",
+    "error.date.nonsensical@birthdate"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nNonsensical date, please check.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"birthdate\":[{\"code\":\"error.date.nonsensical\",\"message\":\"Nonsensical date, please check.\"}]}}}",
+   "seconds": 2.1,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PER-04",
+   "suite": "PER",
+   "title": "Birthdate 140 years and 6 months ago",
+   "covers": [
+    "BDV.R3 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "FAIL",
+   "detail": [
+    "expected accepted, got HTTP 400"
+   ],
+   "http": 400,
+   "codes": [
+    "error.date.nonsensical",
+    "error.date.nonsensical@birthdate"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nNonsensical date, please check.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"birthdate\":[{\"code\":\"error.date.nonsensical\",\"message\":\"Nonsensical date, please check.\"}]}}}",
+   "seconds": 2.06,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PER-05",
+   "suite": "PER",
+   "title": "Birthdate one day short of 140 years",
+   "covers": [
+    "BDV.R3 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"a29090f4-7b1b-468a-b0c5-31bb8bfa85f6\",\"display\":\"Test AT1208100037-005\",\"gender\":\"F\",\"age\":139,\"birthdate\":\"1886-12-09T00:31:48.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"3a2af1c6-6e61-4b91-9eed-ad9c8cf45beb\",\"display\":\"Test AT1208100037-005\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/a29090f4-7b1b-468a-b0c5-31bb8bfa85f6/name/3a2af1c6-6e61-4b91-9eed-ad9c8cf45beb\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/a29090f4-7b1b-468a-b0c5-31bb8bfa85f6\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/a29090f4-7b1b-468a-b0c5-31bb8bfa85f6?v=full\"}],\"resourceVersion\":\"1.11\"}",
+   "seconds": 2.23,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PER-06",
+   "suite": "PER",
+   "title": "Living person, birthdate 30 years ago",
+   "covers": [
+    "BDV.R3 RC",
+    "DRC.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"6acb7294-204a-4938-9fb3-579beea07437\",\"display\":\"Test AT1208100037-006\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"6c85e55a-3eb5-49c2-bc7f-24251df5ff48\",\"display\":\"Test AT1208100037-006\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/6acb7294-204a-4938-9fb3-579beea07437/name/6c85e55a-3eb5-49c2-bc7f-24251df5ff48\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/6acb7294-204a-4938-9fb3-579beea07437\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/6acb7294-204a-4938-9fb3-579beea07437?v=full\"}],\"resourceVersion\":\"1.11\"}",
+   "seconds": 2.3,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PER-07",
+   "suite": "PER",
+   "title": "Dead with coded and non-coded cause",
+   "covers": [
+    "DRC.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Person.dead.shouldHaveOnlyOneCauseOfDeathOrCauseOfDeathNonCodedSet@causeOfDeath"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Person.dead.shouldHaveOnlyOneCauseOfDeathOrCauseOfDeathNonCodedSet",
+    "Person.dead.shouldHaveOnlyOneCauseOfDeathOrCauseOfDeathNonCodedSet@causeOfDeath"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEither cause of death or cause of death non coded should be set. Not both.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"causeOfDeath\":[{\"code\":\"Person.dead.shouldHaveOnlyOneCauseOfDeathOrCauseOfDeathNonCodedSet\",\"message\":\"Either cause of death or cause of death non coded should be set. Not both.\"}]}}}",
+   "seconds": 2.14,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PER-08",
+   "suite": "PER",
+   "title": "Dead with no cause",
+   "covers": [
+    "DRC.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Person.dead.causeOfDeathAndCauseOfDeathNonCodedNull@causeOfDeath"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Person.dead.causeOfDeathAndCauseOfDeathNonCodedNull",
+    "Person.dead.causeOfDeathAndCauseOfDeathNonCodedNull@causeOfDeath"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nCause of Death or Cause of Death (non coded) is required for people marked as deceased.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"causeOfDeath\":[{\"code\":\"Person.dead.causeOfDeathAndCauseOfDeathNonCodedNull\",\"message\":\"Cause of Death or Cause of Death (non coded) is required for people marked as deceased.\"}]}}}",
+   "seconds": 2.07,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PER-09",
+   "suite": "PER",
+   "title": "Dead yesterday, coded cause only",
+   "covers": [
+    "DRC.R4 RC",
+    "BDV.R3 RC",
+    "DDC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"5425d89b-e8bb-44f5-90ce-cb56316c5dd4\",\"display\":\"Test AT1208100037-009\",\"gender\":\"F\",\"age\":29,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":true,\"deathDate\":\"2026-12-07T00:00:00.000+0500\",\"causeOfDeath\":{\"uuid\":\"c94ab45c-a2b9-4751-b7b8-ebdf2772d880\",\"display\":\"AT CAUSE 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c94ab45c-a2b9-4751-b7b8-ebdf2772d880\"}]},\"preferredName\":{\"uuid\":\"6e55a337-8104-4e21-8eb7-adb86d7df397\",\"display\":\"Test AT1208100037-009\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/5425d89b-e8bb-44f5-90ce-cb56316c5dd4/name/6e55a337-8104-4e21-8eb7-adb86d7df397\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/5425d89b-e8bb-44f5-90ce-cb56316c5dd4\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/5425d89b-e8bb-44f5-90ce-cb56316c5dd4?v=full\"}],\"resourceVersion\":\"1.11\"}",
+   "seconds": 2.31,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PER-10",
+   "suite": "PER",
+   "title": "Dead, non-coded cause only",
+   "covers": [
+    "DRC.R5 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"f299e4ae-5c28-4939-8f61-ffdecd6ef96a\",\"display\":\"Test AT1208100037-010\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":true,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"e6fb8aa3-1e2e-4298-afd1-f8f010c81113\",\"display\":\"Test AT1208100037-010\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f299e4ae-5c28-4939-8f61-ffdecd6ef96a/name/e6fb8aa3-1e2e-4298-afd1-f8f010c81113\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f299e4ae-5c28-4939-8f61-ffdecd6ef96a\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f299e4ae-5c28-4939-8f61-ffdecd6ef96a?v=full\"}],\"resourceVersion\":\"1.11\"}",
+   "seconds": 2.25,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PER-11",
+   "suite": "PER",
+   "title": "Death date tomorrow",
+   "covers": [
+    "DDV.R1 RC",
+    "DDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.date.future@deathDate"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.date.future",
+    "error.date.future@deathDate"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nCannot be a date in the future",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"deathDate\":[{\"code\":\"error.date.future\",\"message\":\"Cannot be a date in the future\"}]}}}",
+   "seconds": 2.11,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PER-12",
+   "suite": "PER",
+   "title": "Death date one day before birthdate",
+   "covers": [
+    "DDV.R2 RC",
+    "DDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.deathdate.before.birthdate@deathDate"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.deathdate.before.birthdate",
+    "error.deathdate.before.birthdate@deathDate"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nDeath date must be after birth date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"deathDate\":[{\"code\":\"error.deathdate.before.birthdate\",\"message\":\"Death date must be after birth date\"}]}}}",
+   "seconds": 2.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PER-13",
+   "suite": "PER",
+   "title": "Death date equal to birthdate",
+   "covers": [
+    "DDC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"49cc2ad2-e121-4a8f-8d72-9f84f3d0268b\",\"display\":\"Test AT1208100037-013\",\"gender\":\"F\",\"age\":0,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":true,\"deathDate\":\"1996-12-08T00:00:00.000+0500\",\"causeOfDeath\":{\"uuid\":\"c94ab45c-a2b9-4751-b7b8-ebdf2772d880\",\"display\":\"AT CAUSE 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c94ab45c-a2b9-4751-b7b8-ebdf2772d880\"}]},\"preferredName\":{\"uuid\":\"c9074d7a-7f41-44c2-90d4-3ee142a7e9e5\",\"display\":\"Test AT1208100037-013\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/49cc2ad2-e121-4a8f-8d72-9f84f3d0268b/name/c9074d7a-7f41-44c2-90d4-3ee142a7e9e5\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/49cc2ad2-e121-4a8f-8d72-9f84f3d0268b\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/49cc2ad2-e121-4a8f-8d72-9f84f3d0268b?v=full\"}],\"resourceVersion\":\"1.11\"}",
+   "seconds": 2.26,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PER-14",
+   "suite": "PER",
+   "title": "Future death date that is also before a future birthdate",
+   "covers": [
+    "DDV.R1 CO",
+    "DDV.R2 CO",
+    "BDV.R1 RC",
+    "DDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.date.future@deathDate",
+     "error.deathdate.before.birthdate@deathDate",
+     "error.date.future@birthdate"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.date.future",
+    "error.date.future@birthdate",
+    "error.date.future@deathDate",
+    "error.deathdate.before.birthdate",
+    "error.deathdate.before.birthdate@deathDate"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nCannot be a date in the future\nCannot be a date in the future\nDeath date must be after birth date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"birthdate\":[{\"code\":\"error.date.future\",\"message\":\"Cannot be a date in the future\"}],\"deathDate\":[{\"code\":\"error.date.future\",\"message\":\"Cannot be a date in the future\"},{\"code\":\"error.deathdate.before.birthdate\",\"message\":\"Death date must be after birth date\"}]}}}",
+   "seconds": 2.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/person",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PID-01",
+   "suite": "PID",
+   "title": "Two identifiers, one preferred",
+   "covers": [
+    "PIR.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"f05af3a9-0746-4307-8699-3368d3be0d8b\",\"display\":\"P1208100037-015 - Test AT1208100037-016\",\"identifiers\":[{\"uuid\":\"5f5e2527-17e7-4430-a3c8-9d701243d2a4\",\"display\":\"AT PLAIN 1208100037 = P1208100037-015\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/f05af3a9-0746-4307-8699-3368d3be0d8b/identifier/5f5e2527-17e7-4430-a3c8-9d701243d2a4\"}]},{\"uuid\":\"2e6088f7-24bd-4453-86fc-5aaf78f83204\",\"display\":\"AT FMT 1208100037 = 0001\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/f05af3a9-0746-4307-8699-3368d3be0d8b/identifier/2e6088f7-24bd-4453-86fc-5aaf78f83204\"}]}],\"person\":{\"uuid\":\"f05af3a9-0746-4307-8699-3368d3be0d8b\",\"display\":\"Test AT1208100037-016\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"cf8eac62-03df-4cc2-9d0d-de145005a6de\",\"display\":\"Test AT1208100037-016\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f05af3a9-0746-4307-8699-3368d3be0d8b/name/cf8eac62-03df-4cc2-9d0d-de145005a6de\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f05af3a9-0746-4307-8699-3368d3be0d8b\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f05af3a9-0746-4307-8699-3368d3be0d8b?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"link",
+   "seconds": 2.45,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PID-02",
+   "suite": "PID",
+   "title": "One identifier, not preferred",
+   "covers": [
+    "PIR.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "preferred_ids": 1
+   },
+   "response": "{\"uuid\":\"38ac692c-853d-406e-ab7f-62d2d4c0dcdb\",\"display\":\"P1208100037-017 - Test AT1208100037-018\",\"identifiers\":[{\"uuid\":\"a0e770e2-0d4c-4053-964c-771e5190f0d1\",\"display\":\"AT PLAIN 1208100037 = P1208100037-017\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/38ac692c-853d-406e-ab7f-62d2d4c0dcdb/identifier/a0e770e2-0d4c-4053-964c-771e5190f0d1\"}]}],\"person\":{\"uuid\":\"38ac692c-853d-406e-ab7f-62d2d4c0dcdb\",\"display\":\"Test AT1208100037-018\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"edc2e499-4319-46f7-8951-1c32397ad2da\",\"display\":\"Test AT1208100037-018\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/38ac692c-853d-406e-ab7f-62d2d4c0dcdb/name/edc2e499-4319-46f7-8951-1c32397ad2da\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/38ac692c-853d-406e-ab7f-62d2d4c0dcdb\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/38ac692c-853d-406e-ab7f-62d2d4c0dcdb?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/38ac692c-853d-406e-ab7f-62d2d4c0dcdb\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/38ac692c-853d-406e-ab7f-62d2d4c0dcdb?v=full\"}],\"resourceVersion\":\"1.8",
+   "seconds": 4.76,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/patient/38ac692c-853d-406e-ab7f-62d2d4c0dcdb/identifier?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "PID-03",
+   "suite": "PID",
+   "title": "Two identifiers, none preferred",
+   "covers": [
+    "PIR.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.preferredIdentifier"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "expected rejected, got HTTP 201 (accepted)"
+   ],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "preferred_ids": 1
+   },
+   "response": "{\"uuid\":\"bc4c7518-0379-487b-8d5e-0b5f4bb97d9e\",\"display\":\"P1208100037-019 - Test AT1208100037-020\",\"identifiers\":[{\"uuid\":\"6ac6c327-042e-4832-aea3-01430476699b\",\"display\":\"AT PLAIN 1208100037 = P1208100037-019\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/bc4c7518-0379-487b-8d5e-0b5f4bb97d9e/identifier/6ac6c327-042e-4832-aea3-01430476699b\"}]},{\"uuid\":\"0875e4a7-413c-47cb-9d52-62bd6205722e\",\"display\":\"AT FMT 1208100037 = 0003\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/bc4c7518-0379-487b-8d5e-0b5f4bb97d9e/identifier/0875e4a7-413c-47cb-9d52-62bd6205722e\"}]}],\"person\":{\"uuid\":\"bc4c7518-0379-487b-8d5e-0b5f4bb97d9e\",\"display\":\"Test AT1208100037-020\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"c87c6139-699c-42fd-ad55-1406e14158f5\",\"display\":\"Test AT1208100037-020\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/bc4c7518-0379-487b-8d5e-0b5f4bb97d9e/name/c87c6139-699c-42fd-ad55-1406e14158f5\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/bc4c7518-0379-487b-8d5e-0b5f4bb97d9e\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/bc4c7518-0379-487b-8d5e-0b5f4bb97d9e?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"link",
+   "seconds": 4.53,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/patient/bc4c7518-0379-487b-8d5e-0b5f4bb97d9e/identifier?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "PID-04",
+   "suite": "PID",
+   "title": "No identifier at all",
+   "covers": [
+    "PIR.R3 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.preferredIdentifier"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.preferredIdentifier"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nSelect a preferred identifier",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.preferredIdentifier\",\"message\":\"Select a preferred identifier\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PID-05",
+   "suite": "PID",
+   "title": "Location given where required",
+   "covers": [
+    "ILR.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"1658aff9-2a8d-4a49-88bb-2e0135e8860e\",\"display\":\"P1208100037-022 - Test AT1208100037-023\",\"identifiers\":[{\"uuid\":\"ecbad36c-ec15-46ea-a79b-6b6e87b67ff4\",\"display\":\"AT LOCREQ 1208100037 = P1208100037-022\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/1658aff9-2a8d-4a49-88bb-2e0135e8860e/identifier/ecbad36c-ec15-46ea-a79b-6b6e87b67ff4\"}]}],\"person\":{\"uuid\":\"1658aff9-2a8d-4a49-88bb-2e0135e8860e\",\"display\":\"Test AT1208100037-023\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"93d2b727-82f1-4780-882c-cab22fad306f\",\"display\":\"Test AT1208100037-023\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/1658aff9-2a8d-4a49-88bb-2e0135e8860e/name/93d2b727-82f1-4780-882c-cab22fad306f\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/1658aff9-2a8d-4a49-88bb-2e0135e8860e\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/1658aff9-2a8d-4a49-88bb-2e0135e8860e?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/1658aff9-2a8d-4a49-88bb-2e0135e8860e\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/1658aff9-2a8d-4a49-88bb-2e0135e8860e?v=full\"}],\"resourceVersion\":\"1.",
+   "seconds": 2.24,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PID-06",
+   "suite": "PID",
+   "title": "Location missing where required",
+   "covers": [
+    "ILR.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "PatientIdentifier.location.null"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Identifier Location cannot be null for P1208100037-024"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nIdentifier Location cannot be null for P1208100037-024",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Identifier Location cannot be null for P1208100037-024\",\"message\":\"Identifier Location cannot be null for P1208100037-024\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.1,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PID-07",
+   "suite": "PID",
+   "title": "Location missing where not used",
+   "covers": [
+    "ILR.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"e522a3bc-c043-407b-a8e3-eb28881c5ce4\",\"display\":\"P1208100037-026 - Test AT1208100037-027\",\"identifiers\":[{\"uuid\":\"a3de1b05-7fba-4c7e-96a8-2ebe1a245db7\",\"display\":\"AT PLAIN 1208100037 = P1208100037-026\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/e522a3bc-c043-407b-a8e3-eb28881c5ce4/identifier/a3de1b05-7fba-4c7e-96a8-2ebe1a245db7\"}]}],\"person\":{\"uuid\":\"e522a3bc-c043-407b-a8e3-eb28881c5ce4\",\"display\":\"Test AT1208100037-027\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"b1ac2e34-90e0-455a-95cd-9511788f9cff\",\"display\":\"Test AT1208100037-027\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/e522a3bc-c043-407b-a8e3-eb28881c5ce4/name/b1ac2e34-90e0-455a-95cd-9511788f9cff\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/e522a3bc-c043-407b-a8e3-eb28881c5ce4\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/e522a3bc-c043-407b-a8e3-eb28881c5ce4?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/e522a3bc-c043-407b-a8e3-eb28881c5ce4\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/e522a3bc-c043-407b-a8e3-eb28881c5ce4?v=full\"}],\"resourceVersion\":\"1.8",
+   "seconds": 2.85,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PID-08",
+   "suite": "PID",
+   "title": "Non-unique type, value used by another patient",
+   "covers": [
+    "IUC.R1 RC",
+    "IUC.R1 HP"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"ff3862c8-dde4-4a67-8001-f192edba3acc\",\"display\":\"N1208100037-028 - Test AT1208100037-030\",\"identifiers\":[{\"uuid\":\"b7854e11-8f56-406c-8d61-c34933081ffe\",\"display\":\"AT NONUNIQ 1208100037 = N1208100037-028\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/ff3862c8-dde4-4a67-8001-f192edba3acc/identifier/b7854e11-8f56-406c-8d61-c34933081ffe\"}]}],\"person\":{\"uuid\":\"ff3862c8-dde4-4a67-8001-f192edba3acc\",\"display\":\"Test AT1208100037-030\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"72259be2-d174-4d09-85a1-69c58070f529\",\"display\":\"Test AT1208100037-030\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/ff3862c8-dde4-4a67-8001-f192edba3acc/name/72259be2-d174-4d09-85a1-69c58070f529\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/ff3862c8-dde4-4a67-8001-f192edba3acc\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/ff3862c8-dde4-4a67-8001-f192edba3acc?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/ff3862c8-dde4-4a67-8001-f192edba3acc\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/ff3862c8-dde4-4a67-8001-f192edba3acc?v=full\"}],\"resourceVersion\":\"1",
+   "seconds": 4.67,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PID-09",
+   "suite": "PID",
+   "title": "Unique type, value used by another patient",
+   "covers": [
+    "IUC.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "IdentifierNotUniqueException"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Identifier U1208100037-031 already in use by another patient"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nIdentifier U1208100037-031 already in use by another patient",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Identifier U1208100037-031 already in use by another patient\",\"message\":\"Identifier U1208100037-031 already in use by another patient\"}],\"fieldErrors\":{}}}",
+   "seconds": 4.43,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PID-10",
+   "suite": "PID",
+   "title": "Same patient, same value, same location (location-unique type)",
+   "covers": [
+    "IUC.R3 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "DuplicateIdentifierException"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Identifier V1208100037-034 already in use by this patient"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nIdentifier V1208100037-034 already in use by this patient",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Identifier V1208100037-034 already in use by this patient\",\"message\":\"Identifier V1208100037-034 already in use by this patient\"}],\"fieldErrors\":{}}}",
+   "seconds": 4.43,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient/ab8a94eb-f345-4d2d-abfd-5784051a8d4c/identifier",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PID-11",
+   "suite": "PID",
+   "title": "Same patient, same value, other location (location-unique type)",
+   "covers": [
+    "IUC.R4 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"display\":\"AT LOCUNIQ 1208100037 = V1208100037-036\",\"uuid\":\"3f4a8d30-2aa3-4c13-ae15-9720d1a71c7c\",\"identifier\":\"V1208100037-036\",\"identifierType\":{\"uuid\":\"4a16aef4-f4f5-45c9-b343-f14920d0a1c9\",\"display\":\"AT LOCUNIQ 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patientidentifiertype/4a16aef4-f4f5-45c9-b343-f14920d0a1c9\"}]},\"location\":{\"uuid\":\"29b81f20-a381-404e-95d6-db444b2d8a91\",\"display\":\"AT L2 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/location/29b81f20-a381-404e-95d6-db444b2d8a91\"}]},\"preferred\":false,\"voided\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/f95e8ef5-9939-47c3-b15c-a7551e3f86a7/identifier/3f4a8d30-2aa3-4c13-ae15-9720d1a71c7c\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/f95e8ef5-9939-47c3-b15c-a7551e3f86a7/identifier/3f4a8d30-2aa3-4c13-ae15-9720d1a71c7c?v=full\"}],\"resourceVersion\":\"1.8\"}",
+   "seconds": 4.58,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient/f95e8ef5-9939-47c3-b15c-a7551e3f86a7/identifier",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PID-12",
+   "suite": "PID",
+   "title": "Same patient, same value, other location (globally unique type)",
+   "covers": [
+    "IUC.R4 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "FAIL",
+   "detail": [
+    "expected accepted, got HTTP 400"
+   ],
+   "http": 400,
+   "codes": [
+    "Identifier V1208100037-038 already in use by this patient"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nIdentifier V1208100037-038 already in use by this patient",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Identifier V1208100037-038 already in use by this patient\",\"message\":\"Identifier V1208100037-038 already in use by this patient\"}],\"fieldErrors\":{}}}",
+   "seconds": 4.71,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient/efc656e5-8dd5-4d5a-bf8c-7183578fdf77/identifier",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PID-13",
+   "suite": "PID",
+   "title": "Fresh unique identifier",
+   "covers": [
+    "IUC.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"d62b2221-c96e-4216-a46f-e3e8033f00ab\",\"display\":\"P1208100037-040 - Test AT1208100037-041\",\"identifiers\":[{\"uuid\":\"b611cc35-c5bb-4d02-ba88-0ec0f23a338e\",\"display\":\"AT PLAIN 1208100037 = P1208100037-040\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/d62b2221-c96e-4216-a46f-e3e8033f00ab/identifier/b611cc35-c5bb-4d02-ba88-0ec0f23a338e\"}]}],\"person\":{\"uuid\":\"d62b2221-c96e-4216-a46f-e3e8033f00ab\",\"display\":\"Test AT1208100037-041\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"eb4c9c7b-6ad5-45e6-92dc-f9766a4418d1\",\"display\":\"Test AT1208100037-041\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/d62b2221-c96e-4216-a46f-e3e8033f00ab/name/eb4c9c7b-6ad5-45e6-92dc-f9766a4418d1\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/d62b2221-c96e-4216-a46f-e3e8033f00ab\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/d62b2221-c96e-4216-a46f-e3e8033f00ab?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/d62b2221-c96e-4216-a46f-e3e8033f00ab\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/d62b2221-c96e-4216-a46f-e3e8033f00ab?v=full\"}],\"resourceVersion\":\"1.8",
+   "seconds": 2.27,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PID-14",
+   "suite": "PID",
+   "title": "Blank identifier",
+   "covers": [
+    "IFV.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "PatientIdentifier.error.nullOrBlank"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "PatientIdentifier.error.nullOrBlank"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nIdentifier cannot be null or blank",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"PatientIdentifier.error.nullOrBlank\",\"message\":\"Identifier cannot be null or blank\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.12,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PID-15",
+   "suite": "PID",
+   "title": "Identifier not matching the type format",
+   "covers": [
+    "IFV.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "InvalidIdentifierFormatException"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Identifier \"12AB\" does not match : \"[0-9]{4}\""
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nIdentifier \"12AB\" does not match : \"[0-9]{4}\"",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Identifier \\\"12AB\\\" does not match : \\\"[0-9]{4}\\\"\",\"message\":\"Identifier \\\"12AB\\\" does not match : \\\"[0-9]{4}\\\"\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.11,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PID-16",
+   "suite": "PID",
+   "title": "Identifier matching the type format",
+   "covers": [
+    "IFV.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"64b00918-03a9-46af-be2a-da3a0bf50a06\",\"display\":\"1616 - Test AT1208100037-044\",\"identifiers\":[{\"uuid\":\"91487e6f-0260-4b6b-9849-83d6aea13b09\",\"display\":\"AT FMT 1208100037 = 1616\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/64b00918-03a9-46af-be2a-da3a0bf50a06/identifier/91487e6f-0260-4b6b-9849-83d6aea13b09\"}]}],\"person\":{\"uuid\":\"64b00918-03a9-46af-be2a-da3a0bf50a06\",\"display\":\"Test AT1208100037-044\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"9f17135f-a376-44cc-8f22-e0a4b58aff58\",\"display\":\"Test AT1208100037-044\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/64b00918-03a9-46af-be2a-da3a0bf50a06/name/9f17135f-a376-44cc-8f22-e0a4b58aff58\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/64b00918-03a9-46af-be2a-da3a0bf50a06\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/64b00918-03a9-46af-be2a-da3a0bf50a06?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/64b00918-03a9-46af-be2a-da3a0bf50a06\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/64b00918-03a9-46af-be2a-da3a0bf50a06?v=full\"}],\"resourceVersion\":\"1.8\"}",
+   "seconds": 2.6,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PID-17",
+   "suite": "PID",
+   "title": "Type without format",
+   "covers": [
+    "IFV.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"b88e6325-fe6a-4534-aa65-90650b9aadd1\",\"display\":\"any-Value_1 - Test AT1208100037-045\",\"identifiers\":[{\"uuid\":\"7a0fae3b-81a4-42e0-916e-8833fa7a4bc1\",\"display\":\"AT PLAIN 1208100037 = any-Value_1\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/b88e6325-fe6a-4534-aa65-90650b9aadd1/identifier/7a0fae3b-81a4-42e0-916e-8833fa7a4bc1\"}]}],\"person\":{\"uuid\":\"b88e6325-fe6a-4534-aa65-90650b9aadd1\",\"display\":\"Test AT1208100037-045\",\"gender\":\"F\",\"age\":30,\"birthdate\":\"1996-12-08T00:00:00.000+0500\",\"birthdateEstimated\":false,\"dead\":false,\"deathDate\":null,\"causeOfDeath\":null,\"preferredName\":{\"uuid\":\"80447a64-c967-4db3-ab12-cd0d4caa7503\",\"display\":\"Test AT1208100037-045\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/b88e6325-fe6a-4534-aa65-90650b9aadd1/name/80447a64-c967-4db3-ab12-cd0d4caa7503\"}]},\"preferredAddress\":null,\"attributes\":[],\"voided\":false,\"birthtime\":null,\"deathdateEstimated\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/b88e6325-fe6a-4534-aa65-90650b9aadd1\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/b88e6325-fe6a-4534-aa65-90650b9aadd1?v=full\"}],\"resourceVersion\":\"1.11\"},\"voided\":false,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/b88e6325-fe6a-4534-aa65-90650b9aadd1\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/b88e6325-fe6a-4534-aa65-90650b9aadd1?v=full\"}],\"resourceVersion\":\"1.8\"}",
+   "seconds": 2.26,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PID-18",
+   "suite": "PID",
+   "title": "Blank identifier for a type with a format",
+   "covers": [
+    "IFV.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "PatientIdentifier.error.nullOrBlank"
+    ],
+    "absent": [
+     "InvalidIdentifierFormatException"
+    ]
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "PatientIdentifier.error.nullOrBlank"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nIdentifier cannot be null or blank",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"PatientIdentifier.error.nullOrBlank\",\"message\":\"Identifier cannot be null or blank\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.12,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-01",
+   "suite": "OBS",
+   "title": "Obs group without own value",
+   "covers": [
+    "OVR.R1 RC",
+    "OGX.R2 RC",
+    "OVR.R5 RC",
+    "OGX.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"c37bcd36-7c5e-4e19-af10-605910cf0874\",\"display\":\"AT GRP 1208100037: null\",\"concept\":{\"uuid\":\"858a8c75-e699-452a-9d0c-a9128b7e76af\",\"display\":\"AT GRP 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/858a8c75-e699-452a-9d0c-a9128b7e76af\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":[{\"uuid\":\"f1624a34-ba89-4b42-97f6-3041d212e546\",\"display\":\"AT NUM-N 1208100037: 5.0\",\"concept\":{\"uuid\":\"5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\",\"display\":\"AT NUM-N 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":{\"uuid\":\"c37bcd36-7c5e-4e19-af10-605910cf0874\",\"display\":\"AT GRP 1208100037: null\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/c37bcd36-7c5e-4e19-af10-605910cf0874\"}]},\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"loc",
+   "seconds": 2.24,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "OBS-02",
+   "suite": "OBS",
+   "title": "Obs group carrying a value",
+   "covers": [
+    "OGX.R1 RC",
+    "OVR.R1 RC",
+    "OVR.R5 RC",
+    "OGX.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.not.null@valueText"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.not.null",
+    "error.not.null@valueText"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.not.null",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"valueText\":[{\"code\":\"error.not.null\",\"message\":\"error.not.null\"}]}}}",
+   "seconds": 2.07,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-03",
+   "suite": "OBS",
+   "title": "Numeric obs without value",
+   "covers": [
+    "OGX.R3 RC",
+    "OVR.R5 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.noValue",
+     "error.null@valueNumeric"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.noValue",
+    "error.null",
+    "error.null@valueNumeric"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.noValue\nCannot be empty or null",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.noValue\",\"message\":\"error.noValue\"}],\"fieldErrors\":{\"valueNumeric\":[{\"code\":\"error.null\",\"message\":\"Cannot be empty or null\"}]}}}",
+   "seconds": 2.05,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-04",
+   "suite": "OBS",
+   "title": "Numeric obs with value",
+   "covers": [
+    "OGX.R4 RC",
+    "OVR.R5 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "value": 5
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "value": 5.0
+   },
+   "response": "{\"uuid\":\"d4239b46-31c1-4074-a8bf-12aca7063e04\",\"display\":\"AT NUM-N 1208100037: 5.0\",\"concept\":{\"uuid\":\"5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\",\"display\":\"AT NUM-N 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":5.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"NORMAL\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"b6d1cd92-7221-4895-8287-bea23a552d61\",\"hiNormal\":null,\"hiAbsolute\":null,\"hiCritical\":null,\"lowNormal\":null,\"lowAbsolute\":null,\"lowCritical\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/d4239b46-31c1-4074-a8bf-12aca7063e04/referencerange/b6d1cd92-7221-4895-8287-bea23a552d61\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/d4239b46-31c1-4074-a8bf-12aca7063e04/referencerange/b6d1cd92-7221-4895-8287-bea23a552d61?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/d4239b46-31c1-4074-a8bf-12aca7063e04\"},",
+   "seconds": 4.22,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/d4239b46-31c1-4074-a8bf-12aca7063e04?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-05",
+   "suite": "OBS",
+   "title": "Text obs without value",
+   "covers": [
+    "OGX.R3 RC",
+    "OVR.R6 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.noValue",
+     "error.null@valueText"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.noValue",
+    "error.null",
+    "error.null@valueText"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.noValue\nCannot be empty or null",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.noValue\",\"message\":\"error.noValue\"}],\"fieldErrors\":{\"valueText\":[{\"code\":\"error.null\",\"message\":\"Cannot be empty or null\"}]}}}",
+   "seconds": 2.06,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-06",
+   "suite": "OBS",
+   "title": "Text obs with value",
+   "covers": [
+    "OGX.R4 RC",
+    "OVR.R6 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "value": "abc"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "value": "abc"
+   },
+   "response": "{\"uuid\":\"47afccc5-ba39-499b-9cbb-61868c35ef99\",\"display\":\"AT TXT 1208100037: abc\",\"concept\":{\"uuid\":\"46d484a0-8ffc-4dee-bea3-aa00278a39bf\",\"display\":\"AT TXT 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/46d484a0-8ffc-4dee-bea3-aa00278a39bf\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":\"abc\",\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":null,\"referenceRange\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/47afccc5-ba39-499b-9cbb-61868c35ef99\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/47afccc5-ba39-499b-9cbb-61868c35ef99?v=full\"}],\"resourceVersion\":\"2.7\"}",
+   "seconds": 4.17,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/47afccc5-ba39-499b-9cbb-61868c35ef99?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-07",
+   "suite": "OBS",
+   "title": "Coded obs without value",
+   "covers": [
+    "OGX.R3 RC",
+    "OVR.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.noValue",
+     "error.null@valueCoded"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.noValue",
+    "error.null",
+    "error.null@valueCoded"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.noValue\nCannot be empty or null",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.noValue\",\"message\":\"error.noValue\"}],\"fieldErrors\":{\"valueCoded\":[{\"code\":\"error.null\",\"message\":\"Cannot be empty or null\"}]}}}",
+   "seconds": 2.06,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-08",
+   "suite": "OBS",
+   "title": "Coded obs with value",
+   "covers": [
+    "OGX.R4 RC",
+    "OVR.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "value": "ANS"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "value": "AT ANS 1208100037"
+   },
+   "response": "{\"uuid\":\"af8b3eba-bc0a-4f09-bd7d-c3cda8461efc\",\"display\":\"AT COD 1208100037: AT ANS 1208100037\",\"concept\":{\"uuid\":\"d1893da0-da7d-4a6b-b8b9-19e34bd1cc1d\",\"display\":\"AT COD 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/d1893da0-da7d-4a6b-b8b9-19e34bd1cc1d\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":{\"uuid\":\"01516914-a3fa-45f5-b7c5-d7c399a5699d\",\"display\":\"AT ANS 1208100037\",\"name\":{\"display\":\"AT ANS 1208100037\",\"uuid\":\"9a5c2ba4-d30e-4b7d-9b99-85b9e93f3e1e\",\"name\":\"AT ANS 1208100037\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/01516914-a3fa-45f5-b7c5-d7c399a5699d/name/9a5c2ba4-d30e-4b7d-9b99-85b9e93f3e1e\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/01516914-a3fa-45f5-b7c5-d7c399a5699d/name/9a5c2ba4-d30e-4b7d-9b99-85b9e93f3e1e?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptda",
+   "seconds": 4.2,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/af8b3eba-bc0a-4f09-bd7d-c3cda8461efc?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-09",
+   "suite": "OBS",
+   "title": "Boolean obs without value",
+   "covers": [
+    "OGX.R3 RC",
+    "OVR.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.noValue",
+     "error.null@valueBoolean|error.null@valueCoded"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.noValue",
+    "error.null",
+    "error.null@valueBoolean"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.noValue\nCannot be empty or null",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.noValue\",\"message\":\"error.noValue\"}],\"fieldErrors\":{\"valueBoolean\":[{\"code\":\"error.null\",\"message\":\"Cannot be empty or null\"}]}}}",
+   "seconds": 2.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-10",
+   "suite": "OBS",
+   "title": "Boolean obs with value",
+   "covers": [
+    "OGX.R4 RC",
+    "OVR.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "value": "TRUE"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "value": "True"
+   },
+   "response": "{\"uuid\":\"b25aef6d-71a5-46a2-8db4-83e36970f3e0\",\"display\":\"AT BOOL 1208100037: true\",\"concept\":{\"uuid\":\"fe65166e-2ffc-40e2-8303-d7e643d0c0d5\",\"display\":\"AT BOOL 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/fe65166e-2ffc-40e2-8303-d7e643d0c0d5\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":{\"uuid\":\"cf82933b-3f3f-45e7-a5ab-5d31aaee3da3\",\"display\":\"True\",\"name\":{\"display\":\"True\",\"uuid\":\"111eb000-3113-4d74-9d9b-98ae5d566a98\",\"name\":\"True\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/cf82933b-3f3f-45e7-a5ab-5d31aaee3da3/name/111eb000-3113-4d74-9d9b-98ae5d566a98\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/cf82933b-3f3f-45e7-a5ab-5d31aaee3da3/name/111eb000-3113-4d74-9d9b-98ae5d566a98?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"c",
+   "seconds": 4.25,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/b25aef6d-71a5-46a2-8db4-83e36970f3e0?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-11",
+   "suite": "OBS",
+   "title": "Date obs without value",
+   "covers": [
+    "OGX.R3 RC",
+    "OVR.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.noValue",
+     "error.null@valueDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.noValue",
+    "error.null",
+    "error.null@valueDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.noValue\nCannot be empty or null",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.noValue\",\"message\":\"error.noValue\"}],\"fieldErrors\":{\"valueDatetime\":[{\"code\":\"error.null\",\"message\":\"Cannot be empty or null\"}]}}}",
+   "seconds": 2.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-12",
+   "suite": "OBS",
+   "title": "Datetime obs without value",
+   "covers": [
+    "OGX.R3 RC",
+    "OVR.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.noValue",
+     "error.null@valueDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.noValue",
+    "error.null",
+    "error.null@valueDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.noValue\nCannot be empty or null",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.noValue\",\"message\":\"error.noValue\"}],\"fieldErrors\":{\"valueDatetime\":[{\"code\":\"error.null\",\"message\":\"Cannot be empty or null\"}]}}}",
+   "seconds": 2.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-13",
+   "suite": "OBS",
+   "title": "Time obs without value",
+   "covers": [
+    "OGX.R3 RC",
+    "OVR.R4 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.noValue",
+     "error.null@valueDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.noValue",
+    "error.null",
+    "error.null@valueDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.noValue\nCannot be empty or null",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.noValue\",\"message\":\"error.noValue\"}],\"fieldErrors\":{\"valueDatetime\":[{\"code\":\"error.null\",\"message\":\"Cannot be empty or null\"}]}}}",
+   "seconds": 2.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-14",
+   "suite": "OBS",
+   "title": "Datetime obs with value",
+   "covers": [
+    "OGX.R4 RC",
+    "OVR.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"f4f1f97e-ffff-4275-ae2d-c6917f0a1876\",\"display\":\"AT DATETIME 1208100037: December 7, 2026, 10:00:00\u202fAM PKT\",\"concept\":{\"uuid\":\"e3070113-6255-4ee6-8fe6-1084022f2a42\",\"display\":\"AT DATETIME 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/e3070113-6255-4ee6-8fe6-1084022f2a42\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":\"2026-12-07T10:00:00.000+0500\",\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":null,\"referenceRange\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/f4f1f97e-ffff-4275-ae2d-c6917f0a1876\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/f4f1f97e-ffff-4275-ae2d-c6917f0a1876?v=full\"}],\"resourceVersion\":\"2.7\"}",
+   "seconds": 2.1,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "OBS-15",
+   "suite": "OBS",
+   "title": "Decimal value, decimals allowed",
+   "covers": [
+    "NPV.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"265dd105-fd76-4724-8abd-589e8dde18ac\",\"display\":\"AT NUM-N 1208100037: 7.5\",\"concept\":{\"uuid\":\"5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\",\"display\":\"AT NUM-N 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":7.5,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"NORMAL\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"9040ab6e-bc8e-495a-9478-6f8d03970554\",\"hiNormal\":null,\"hiAbsolute\":null,\"hiCritical\":null,\"lowNormal\":null,\"lowAbsolute\":null,\"lowCritical\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/265dd105-fd76-4724-8abd-589e8dde18ac/referencerange/9040ab6e-bc8e-495a-9478-6f8d03970554\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/265dd105-fd76-4724-8abd-589e8dde18ac/referencerange/9040ab6e-bc8e-495a-9478-6f8d03970554?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/265dd105-fd76-4724-8abd-589e8dde18ac\"},",
+   "seconds": 2.14,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "OBS-16",
+   "suite": "OBS",
+   "title": "Whole value, decimals not allowed",
+   "covers": [
+    "NPV.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"6c2b4b4b-7335-4f81-9634-14c1b98ddb1e\",\"display\":\"AT NUM-I 1208100037: 7\",\"concept\":{\"uuid\":\"7aa8d22d-f58a-4fbf-9517-8cb3848fb097\",\"display\":\"AT NUM-I 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/7aa8d22d-f58a-4fbf-9517-8cb3848fb097\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":7,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"NORMAL\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"6b522fb7-254f-4298-8dfb-8a3003064a6b\",\"hiNormal\":null,\"hiAbsolute\":null,\"hiCritical\":null,\"lowNormal\":null,\"lowAbsolute\":null,\"lowCritical\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/6c2b4b4b-7335-4f81-9634-14c1b98ddb1e/referencerange/6b522fb7-254f-4298-8dfb-8a3003064a6b\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/6c2b4b4b-7335-4f81-9634-14c1b98ddb1e/referencerange/6b522fb7-254f-4298-8dfb-8a3003064a6b?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/6c2b4b4b-7335-4f81-9634-14c1b98ddb1e\"},{\"re",
+   "seconds": 2.15,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "OBS-17",
+   "suite": "OBS",
+   "title": "Decimal value, decimals not allowed",
+   "covers": [
+    "NPV.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Obs.error.precision@valueNumeric"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Obs.error.precision",
+    "Obs.error.precision@valueNumeric"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nAssigning decimal value to numeric concept with \"Allowed decimal\" property set to false is not allowed.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"valueNumeric\":[{\"code\":\"Obs.error.precision\",\"message\":\"Assigning decimal value to numeric concept with \\\"Allowed decimal\\\" property set to false is not allowed.\"}]}}}",
+   "seconds": 2.09,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-18",
+   "suite": "OBS",
+   "title": "Value above hi absolute",
+   "covers": [
+    "NAR.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.value.outOfRange.high@valueNumeric"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.value.outOfRange.high",
+    "error.value.outOfRange.high@valueNumeric"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.value.outOfRange.high",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"valueNumeric\":[{\"code\":\"error.value.outOfRange.high\",\"message\":\"error.value.outOfRange.high\"}]}}}",
+   "seconds": 2.07,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-19",
+   "suite": "OBS",
+   "title": "Value equal to hi absolute",
+   "covers": [
+    "NAR.R3 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"0b3519c7-9eeb-4753-ac6a-8f7c356c4064\",\"display\":\"AT NUM-R 1208100037: 200.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":200.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"CRITICALLY_HIGH\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"9e02ab89-505f-4e67-8388-5699b04f9c86\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/0b3519c7-9eeb-4753-ac6a-8f7c356c4064/referencerange/9e02ab89-505f-4e67-8388-5699b04f9c86\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/0b3519c7-9eeb-4753-ac6a-8f7c356c4064/referencerange/9e02ab89-505f-4e67-8388-5699b04f9c86?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/0b3519c7-9eeb-4753-ac6a-",
+   "seconds": 2.19,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "OBS-20",
+   "suite": "OBS",
+   "title": "Value below low absolute",
+   "covers": [
+    "NAR.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.value.outOfRange.low@valueNumeric"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.value.outOfRange.low",
+    "error.value.outOfRange.low@valueNumeric"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nerror.value.outOfRange.low",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"valueNumeric\":[{\"code\":\"error.value.outOfRange.low\",\"message\":\"error.value.outOfRange.low\"}]}}}",
+   "seconds": 2.1,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "OBS-21",
+   "suite": "OBS",
+   "title": "Value equal to low absolute",
+   "covers": [
+    "NAR.R3 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"ec4f1128-938b-448b-ae23-7d018df543d6\",\"display\":\"AT NUM-R 1208100037: 0.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":0.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"CRITICALLY_LOW\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"5b8d4e85-f9dd-46f5-8e36-a3f71cf1b764\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/ec4f1128-938b-448b-ae23-7d018df543d6/referencerange/5b8d4e85-f9dd-46f5-8e36-a3f71cf1b764\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/ec4f1128-938b-448b-ae23-7d018df543d6/referencerange/5b8d4e85-f9dd-46f5-8e36-a3f71cf1b764?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/ec4f1128-938b-448b-ae23-7d018",
+   "seconds": 2.1,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "OBS-22",
+   "suite": "OBS",
+   "title": "No absolute range configured",
+   "covers": [
+    "NAR.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"6eaa8d7d-98d8-4cde-9253-24a26f525637\",\"display\":\"AT NUM-N 1208100037: 1000000.0\",\"concept\":{\"uuid\":\"5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\",\"display\":\"AT NUM-N 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":1000000.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"NORMAL\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"19188c27-4af9-4124-b50d-8bf9ef159795\",\"hiNormal\":null,\"hiAbsolute\":null,\"hiCritical\":null,\"lowNormal\":null,\"lowAbsolute\":null,\"lowCritical\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/6eaa8d7d-98d8-4cde-9253-24a26f525637/referencerange/19188c27-4af9-4124-b50d-8bf9ef159795\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/6eaa8d7d-98d8-4cde-9253-24a26f525637/referencerange/19188c27-4af9-4124-b50d-8bf9ef159795?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/6eaa8d7d-98d8-4cde-9253-24a",
+   "seconds": 2.11,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "OBS-23",
+   "suite": "OBS",
+   "title": "Value above hi critical",
+   "covers": [
+    "NIC.R1 RC",
+    "NIC.R1 HP"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "CRITICALLY_HIGH"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "CRITICALLY_HIGH"
+   },
+   "response": "{\"uuid\":\"bf4cbc85-a173-42f9-ad72-ea0918d5e0bf\",\"display\":\"AT NUM-R 1208100037: 160.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":160.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"CRITICALLY_HIGH\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"0d67258e-519c-499f-8e8e-c76b6718e944\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/bf4cbc85-a173-42f9-ad72-ea0918d5e0bf/referencerange/0d67258e-519c-499f-8e8e-c76b6718e944\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/bf4cbc85-a173-42f9-ad72-ea0918d5e0bf/referencerange/0d67258e-519c-499f-8e8e-c76b6718e944?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/bf4cbc85-a173-42f9-ad72-",
+   "seconds": 4.22,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/bf4cbc85-a173-42f9-ad72-ea0918d5e0bf?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-24",
+   "suite": "OBS",
+   "title": "Value equal to hi critical",
+   "covers": [
+    "NIC.R1 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "CRITICALLY_HIGH"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "CRITICALLY_HIGH"
+   },
+   "response": "{\"uuid\":\"420341ae-962b-46c8-85f3-f778c03fe60f\",\"display\":\"AT NUM-R 1208100037: 150.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":150.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"CRITICALLY_HIGH\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"3b6838c0-26bf-40bf-a551-b3e56dce593a\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/420341ae-962b-46c8-85f3-f778c03fe60f/referencerange/3b6838c0-26bf-40bf-a551-b3e56dce593a\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/420341ae-962b-46c8-85f3-f778c03fe60f/referencerange/3b6838c0-26bf-40bf-a551-b3e56dce593a?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/420341ae-962b-46c8-85f3-",
+   "seconds": 4.35,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/420341ae-962b-46c8-85f3-f778c03fe60f?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-25",
+   "suite": "OBS",
+   "title": "Value just below hi critical",
+   "covers": [
+    "NIC.R2 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "HIGH"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "HIGH"
+   },
+   "response": "{\"uuid\":\"2fa3adc5-f5d5-404f-bbe4-99186e0d0f3d\",\"display\":\"AT NUM-R 1208100037: 149.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":149.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"HIGH\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"7fb0b1e7-cd20-4d8a-8cd1-20704f59c01e\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/2fa3adc5-f5d5-404f-bbe4-99186e0d0f3d/referencerange/7fb0b1e7-cd20-4d8a-8cd1-20704f59c01e\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/2fa3adc5-f5d5-404f-bbe4-99186e0d0f3d/referencerange/7fb0b1e7-cd20-4d8a-8cd1-20704f59c01e?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/2fa3adc5-f5d5-404f-bbe4-99186e0d0f3",
+   "seconds": 4.22,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/2fa3adc5-f5d5-404f-bbe4-99186e0d0f3d?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-26",
+   "suite": "OBS",
+   "title": "Value equal to hi normal",
+   "covers": [
+    "NIC.R5 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "NORMAL"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "NORMAL"
+   },
+   "response": "{\"uuid\":\"66b89b6e-ba72-4220-89f1-09a60e3d274e\",\"display\":\"AT NUM-R 1208100037: 100.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":100.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"NORMAL\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"56e592ec-22d2-4c53-aa25-19e4165fb70b\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/66b89b6e-ba72-4220-89f1-09a60e3d274e/referencerange/56e592ec-22d2-4c53-aa25-19e4165fb70b\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/66b89b6e-ba72-4220-89f1-09a60e3d274e/referencerange/56e592ec-22d2-4c53-aa25-19e4165fb70b?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/66b89b6e-ba72-4220-89f1-09a60e3d2",
+   "seconds": 4.19,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/66b89b6e-ba72-4220-89f1-09a60e3d274e?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-27",
+   "suite": "OBS",
+   "title": "Value equal to low critical",
+   "covers": [
+    "NIC.R3 BV",
+    "NIC.R3 HP"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "CRITICALLY_LOW"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "CRITICALLY_LOW"
+   },
+   "response": "{\"uuid\":\"5dc195e5-3594-4be6-b089-6192acf5be1a\",\"display\":\"AT NUM-R 1208100037: 20.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":20.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"CRITICALLY_LOW\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"ad23f695-ed88-4484-bf04-cb628db16aa8\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/5dc195e5-3594-4be6-b089-6192acf5be1a/referencerange/ad23f695-ed88-4484-bf04-cb628db16aa8\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/5dc195e5-3594-4be6-b089-6192acf5be1a/referencerange/ad23f695-ed88-4484-bf04-cb628db16aa8?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/5dc195e5-3594-4be6-b089-619",
+   "seconds": 4.19,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/5dc195e5-3594-4be6-b089-6192acf5be1a?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-28",
+   "suite": "OBS",
+   "title": "Value just above low critical",
+   "covers": [
+    "NIC.R4 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "LOW"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "LOW"
+   },
+   "response": "{\"uuid\":\"c19d2c1a-0a3d-4f62-9d33-f2f0e83a6068\",\"display\":\"AT NUM-R 1208100037: 21.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":21.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"LOW\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"a544b598-c0d4-438b-992e-86ce0b3fd343\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/c19d2c1a-0a3d-4f62-9d33-f2f0e83a6068/referencerange/a544b598-c0d4-438b-992e-86ce0b3fd343\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/c19d2c1a-0a3d-4f62-9d33-f2f0e83a6068/referencerange/a544b598-c0d4-438b-992e-86ce0b3fd343?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/c19d2c1a-0a3d-4f62-9d33-f2f0e83a6068\"}",
+   "seconds": 4.19,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/c19d2c1a-0a3d-4f62-9d33-f2f0e83a6068?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-29",
+   "suite": "OBS",
+   "title": "Value equal to low normal",
+   "covers": [
+    "NIC.R5 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "NORMAL"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "NORMAL"
+   },
+   "response": "{\"uuid\":\"596e226e-f27a-467c-b8d3-6d99fa037862\",\"display\":\"AT NUM-R 1208100037: 50.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":50.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"NORMAL\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"e07a1df5-5af3-4902-b286-483d97fc6767\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/596e226e-f27a-467c-b8d3-6d99fa037862/referencerange/e07a1df5-5af3-4902-b286-483d97fc6767\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/596e226e-f27a-467c-b8d3-6d99fa037862/referencerange/e07a1df5-5af3-4902-b286-483d97fc6767?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/596e226e-f27a-467c-b8d3-6d99fa03786",
+   "seconds": 4.19,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/596e226e-f27a-467c-b8d3-6d99fa037862?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-30",
+   "suite": "OBS",
+   "title": "Value inside the normal range",
+   "covers": [
+    "NIC.R5 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "NORMAL"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "NORMAL"
+   },
+   "response": "{\"uuid\":\"d208a5d5-234f-406a-85fd-988f72b94f1a\",\"display\":\"AT NUM-R 1208100037: 75.0\",\"concept\":{\"uuid\":\"979898cc-d92a-4126-84e6-5790843e6c45\",\"display\":\"AT NUM-R 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/979898cc-d92a-4126-84e6-5790843e6c45\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":75.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"NORMAL\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"b6d96925-4888-437d-9ad1-90af1edc163a\",\"hiNormal\":100.0,\"hiAbsolute\":200.0,\"hiCritical\":150.0,\"lowNormal\":50.0,\"lowAbsolute\":0.0,\"lowCritical\":20.0,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/d208a5d5-234f-406a-85fd-988f72b94f1a/referencerange/b6d96925-4888-437d-9ad1-90af1edc163a\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/d208a5d5-234f-406a-85fd-988f72b94f1a/referencerange/b6d96925-4888-437d-9ad1-90af1edc163a?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/d208a5d5-234f-406a-85fd-988f72b94f1",
+   "seconds": 4.15,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/d208a5d5-234f-406a-85fd-988f72b94f1a?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OBS-31",
+   "suite": "OBS",
+   "title": "No reference values configured",
+   "covers": [
+    "NIC.R5 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "interpretation": "NORMAL"
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "interpretation": "NORMAL"
+   },
+   "response": "{\"uuid\":\"bd4d5176-5f02-499e-8ddb-28f3649d5b3f\",\"display\":\"AT NUM-N 1208100037: 5.0\",\"concept\":{\"uuid\":\"5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\",\"display\":\"AT NUM-N 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/5a3c2a69-2b16-40e6-b02b-0a9c4b2928ba\"}]},\"person\":{\"uuid\":\"181e0fc1-2742-44a4-8470-4ae0886fb249\",\"display\":\"B1208100037-048 - Test AT1208100037-047\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/181e0fc1-2742-44a4-8470-4ae0886fb249\"}]},\"obsDatetime\":\"2026-12-08T09:03:08.000+0500\",\"accessionNumber\":null,\"obsGroup\":null,\"valueCodedName\":null,\"groupMembers\":null,\"comment\":null,\"location\":null,\"order\":null,\"encounter\":null,\"voided\":false,\"value\":5.0,\"valueModifier\":null,\"formFieldPath\":null,\"formFieldNamespace\":null,\"status\":\"FINAL\",\"interpretation\":\"NORMAL\",\"referenceRange\":{\"display\":\"\",\"uuid\":\"86be421e-e652-4d8a-a8bd-13e1d1d9d71c\",\"hiNormal\":null,\"hiAbsolute\":null,\"hiCritical\":null,\"lowNormal\":null,\"lowAbsolute\":null,\"lowCritical\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/bd4d5176-5f02-499e-8ddb-28f3649d5b3f/referencerange/86be421e-e652-4d8a-a8bd-13e1d1d9d71c\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/bd4d5176-5f02-499e-8ddb-28f3649d5b3f/referencerange/86be421e-e652-4d8a-a8bd-13e1d1d9d71c?v=full\"}],\"resourceVersion\":\"2.7\"},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/obs/bd4d5176-5f02-499e-8ddb-28f3649d5b3f\"},",
+   "seconds": 4.19,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/obs",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/obs/bd4d5176-5f02-499e-8ddb-28f3649d5b3f?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "CPT-01",
+   "suite": "CPT",
+   "title": "Well-formed names: preferred FSN, synonym, short name",
+   "covers": [
+    "CPN.R5 RC",
+    "CPN.R1 RC",
+    "CLP.R2 RC",
+    "CFU.R2 RC",
+    "CSU.R2 RC",
+    "CFP.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"1ec0e48f-4b54-4477-b923-b9067069e4f3\",\"display\":\"AT FSN 1208100037-049\",\"name\":{\"display\":\"AT FSN 1208100037-049\",\"uuid\":\"1b290488-3a9f-4f78-94db-400c8cad60d0\",\"name\":\"AT FSN 1208100037-049\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/1ec0e48f-4b54-4477-b923-b9067069e4f3/name/1b290488-3a9f-4f78-94db-400c8cad60d0\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/1ec0e48f-4b54-4477-b923-b9067069e4f3/name/1b290488-3a9f-4f78-94db-400c8cad60d0?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"13c81ae1-2f57-4414-83af-e27fd5a2ae18\",\"display\":\"AT SYN 1208100037-050\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/1ec0e48f-4b54-4477-b923-b9067069e4f3/name/13c81ae1-2f57-4414-83af-e27fd5a2ae18\"}]},{\"uuid\":\"1b290488-3a9f-4f78-94db-400c8cad60d0\",\"display\":\"AT FSN 1208100037-049\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/1ec0e48f-4b54-4477-b92",
+   "seconds": 2.97,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "CPT-02",
+   "suite": "CPT",
+   "title": "Index term marked preferred",
+   "covers": [
+    "CPN.R2 RC",
+    "CPN.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Concept.error.preferredName.is.indexTerm"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Concept.error.preferredName.is.indexTerm"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nAn index term cannot be the preferred name ",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Concept.error.preferredName.is.indexTerm\",\"message\":\"An index term cannot be the preferred name \"}],\"fieldErrors\":{}}}",
+   "seconds": 2.05,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "CPT-03",
+   "suite": "CPT",
+   "title": "Short name marked preferred",
+   "covers": [
+    "CPN.R3 RC",
+    "CPN.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Concept.error.preferredName.is.shortName"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Concept.error.preferredName.is.shortName"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nA short name cannot be the preferred name ",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Concept.error.preferredName.is.shortName\",\"message\":\"A short name cannot be the preferred name \"}],\"fieldErrors\":{}}}",
+   "seconds": 2.04,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "CPT-04",
+   "suite": "CPT",
+   "title": "Preferred name voided",
+   "covers": [
+    "CPN.R4 RC",
+    "CPN.R1 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Concept.error.preferredName.is.voided"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "expected rejected, got HTTP 204 (accepted)"
+   ],
+   "http": 204,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "preferred_names": [
+     "FULLY_SPECIFIED:FSN"
+    ]
+   },
+   "response": "",
+   "seconds": 9.24,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/concept/52296095-3c55-44a4-a833-8cb9152f015f?v=full",
+     "status": 200
+    },
+    {
+     "method": "DELETE",
+     "path": "/concept/52296095-3c55-44a4-a833-8cb9152f015f/name/99567afb-fe6d-4823-8fe6-81e5adb37a7d?reason=acceptance+test",
+     "status": 204
+    },
+    {
+     "method": "GET",
+     "path": "/concept/52296095-3c55-44a4-a833-8cb9152f015f?v=full",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "CPT-05",
+   "suite": "CPT",
+   "title": "Second fully specified name in a locale",
+   "covers": [
+    "CFU.R1 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Concept.error.multipleFullySpecifiedNames"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Concept.error.multipleFullySpecifiedNames"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nOnly one fully specifies name is allowed for each locale ",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Concept.error.multipleFullySpecifiedNames\",\"message\":\"Only one fully specifies name is allowed for each locale \"}],\"fieldErrors\":{}}}",
+   "seconds": 6.55,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/concept/83a3761e-d9dc-45e5-896f-302bf5219bef?v=full",
+     "status": 200
+    },
+    {
+     "method": "POST",
+     "path": "/concept/83a3761e-d9dc-45e5-896f-302bf5219bef/name/d3376534-3ee5-49ce-8c32-3a92aca3b87f",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "CPT-06",
+   "suite": "CPT",
+   "title": "One fully specified name in each of two locales",
+   "covers": [
+    "CFU.R2 BV",
+    "CFP.R1 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"9c6a4614-35b1-4cc8-9814-45883d675496\",\"display\":\"AT FSN-EN 1208100037-060\",\"name\":{\"display\":\"AT FSN-EN 1208100037-060\",\"uuid\":\"30eaa80e-56e3-4824-8ba0-b99001a48f9d\",\"name\":\"AT FSN-EN 1208100037-060\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/9c6a4614-35b1-4cc8-9814-45883d675496/name/30eaa80e-56e3-4824-8ba0-b99001a48f9d\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/9c6a4614-35b1-4cc8-9814-45883d675496/name/30eaa80e-56e3-4824-8ba0-b99001a48f9d?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"3b6f4341-84a2-4e81-bf7a-f2b21add0305\",\"display\":\"AT FSN-FR 1208100037-061\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/9c6a4614-35b1-4cc8-9814-45883d675496/name/3b6f4341-84a2-4e81-bf7a-f2b21add0305\"}]},{\"uuid\":\"30eaa80e-56e3-4824-8ba0-b99001a48f9d\",\"display\":\"AT FSN-EN 1208100037-060\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/9c6a461",
+   "seconds": 2.45,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "CPT-07",
+   "suite": "CPT",
+   "title": "Second short name in a locale",
+   "covers": [
+    "CSU.R1 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Concept.error.multipleShortNames"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Concept.error.multipleShortNames"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nOnly one short name is allowed for each locale ",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Concept.error.multipleShortNames\",\"message\":\"Only one short name is allowed for each locale \"}],\"fieldErrors\":{}}}",
+   "seconds": 6.92,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/concept/0a59425b-38ff-49a3-b6f8-bf54d4284c43?v=full",
+     "status": 200
+    },
+    {
+     "method": "POST",
+     "path": "/concept/0a59425b-38ff-49a3-b6f8-bf54d4284c43/name/35bdb3ed-41a0-47eb-b349-bd056151df97",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "CPT-08",
+   "suite": "CPT",
+   "title": "Second preferred name in a locale",
+   "covers": [
+    "CLP.R1 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Concept.error.multipleLocalePreferredNames"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Concept.error.multipleLocalePreferredNames"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nOnly one preferred name is allowed for each locale",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Concept.error.multipleLocalePreferredNames\",\"message\":\"Only one preferred name is allowed for each locale\"}],\"fieldErrors\":{}}}",
+   "seconds": 6.51,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/concept/9777b50a-241e-4bc7-ae74-508f459996d9?v=full",
+     "status": 200
+    },
+    {
+     "method": "POST",
+     "path": "/concept/9777b50a-241e-4bc7-ae74-508f459996d9/name/9369dfe5-e8a1-412a-9178-da24f1204882",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "CPT-09",
+   "suite": "CPT",
+   "title": "No fully specified name left",
+   "covers": [
+    "CFP.R2 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Concept.error.no.FullySpecifiedName"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Concept.error.no.FullySpecifiedName"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nNo fully specified name for this concept",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Concept.error.no.FullySpecifiedName\",\"message\":\"No fully specified name for this concept\"}],\"fieldErrors\":{}}}",
+   "seconds": 6.44,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/concept/320bc484-288c-4be9-bfa3-659df1d56886?v=full",
+     "status": 200
+    },
+    {
+     "method": "POST",
+     "path": "/concept/320bc484-288c-4be9-bfa3-659df1d56886/name/8c81fc4d-714d-487c-a6ee-60f2a56e77a9",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "CPT-10",
+   "suite": "CPT",
+   "title": "Only fully specified name is in another locale",
+   "covers": [
+    "CFP.R1 BV",
+    "CFU.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"b2468388-3693-4bd9-b9dd-59904027ccdd\",\"display\":\"AT SYN-EN 1208100037-070\",\"name\":{\"display\":\"AT SYN-EN 1208100037-070\",\"uuid\":\"334efd88-e5dc-4c0b-bfcf-2cf6fa8d468d\",\"name\":\"AT SYN-EN 1208100037-070\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/b2468388-3693-4bd9-b9dd-59904027ccdd/name/334efd88-e5dc-4c0b-bfcf-2cf6fa8d468d\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/b2468388-3693-4bd9-b9dd-59904027ccdd/name/334efd88-e5dc-4c0b-bfcf-2cf6fa8d468d?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"a141ff19-b94b-4abd-8077-2c34b664bc06\",\"display\":\"AT FSN-FR 1208100037-069\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/b2468388-3693-4bd9-b9dd-59904027ccdd/name/a141ff19-b94b-4abd-8077-2c34b664bc06\"}]},{\"uuid\":\"334efd88-e5dc-4c0b-bfcf-2cf6fa8d468d\",\"display\":\"AT SYN-EN 1208100037-070\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/b2468388-3693-4bd9-b",
+   "seconds": 2.37,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/concept",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ORD-01",
+   "suite": "ORD",
+   "title": "Scheduled date with ON_SCHEDULED_DATE urgency",
+   "covers": [
+    "OSU.R1 RC",
+    "ODC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "orders_saved": 1
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "orders_saved": 1
+   },
+   "response": "{\"uuid\":\"78e6cf5e-b80b-4649-8752-39d8fda7c06a\",\"display\":\"AT ORD ENC 1208100037 12/07/2026\",\"encounterDatetime\":\"2026-12-07T10:05:39.000+0500\",\"patient\":{\"uuid\":\"1ad74644-ca4c-47fa-9859-c5b5e18a58e6\",\"display\":\"B1208100037-073 - Test AT1208100037-072\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/1ad74644-ca4c-47fa-9859-c5b5e18a58e6\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"19bca7a8-da34-44ee-9f41-33140d8f2acf\",\"display\":\"AT ORD ENC 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/19bca7a8-da34-44ee-9f41-33140d8f2acf\"}]},\"obs\":[],\"orders\":[{\"uuid\":\"20e99019-7040-4baa-855a-c51f0de25f00\",\"display\":\"AT TESTORDER 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/order/20e99019-7040-4baa-855a-c51f0de25f00\"}],\"type\":\"testorder\"}],\"voided\":false,\"visit\":null,\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/78e6cf5e-b80b-4649-8752-39d8fda7c06a\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/78e6cf5e-b80b-4649-8752-39d8fda7c06a?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 6.46,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/order?patient=1ad74644-ca4c-47fa-9859-c5b5e18a58e6&careSetting=6f0c9a92-6f24-11e3-af88-005056821db0&status=any",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ORD-02",
+   "suite": "ORD",
+   "title": "Scheduled date with ROUTINE urgency",
+   "covers": [
+    "OSU.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.urgencyNotOnScheduledDate@urgency"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Order.error.urgencyNotOnScheduledDate",
+    "Order.error.urgencyNotOnScheduledDate@urgency"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nScheduled date should not be set when urgency is not set to on scheduled date\nScheduled date should not be set when urgency is not set to on scheduled date\nScheduled date should not be set when urgency is not set to on scheduled date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"urgency\":[{\"code\":\"Order.error.urgencyNotOnScheduledDate\",\"message\":\"Scheduled date should not be set when urgency is not set to on scheduled date\"},{\"code\":\"Order.error.urgencyNotOnScheduledDate\",\"message\":\"Scheduled date should not be set when urgency is not set to on scheduled date\"},{\"code\":\"Order.error.urgencyNotOnScheduledDate\",\"message\":\"Scheduled date should not be set when urgency is not set to on scheduled date\"}]}}}",
+   "seconds": 4.4,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ORD-03",
+   "suite": "ORD",
+   "title": "ON_SCHEDULED_DATE without scheduled date",
+   "covers": [
+    "OSU.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.scheduledDateNullForOnScheduledDateUrgency@scheduledDate"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Order.error.scheduledDateNullForOnScheduledDateUrgency",
+    "Order.error.scheduledDateNullForOnScheduledDateUrgency@scheduledDate"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nScheduled date is required when urgency is set to on scheduled date\nScheduled date is required when urgency is set to on scheduled date\nScheduled date is required when urgency is set to on scheduled date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"scheduledDate\":[{\"code\":\"Order.error.scheduledDateNullForOnScheduledDateUrgency\",\"message\":\"Scheduled date is required when urgency is set to on scheduled date\"},{\"code\":\"Order.error.scheduledDateNullForOnScheduledDateUrgency\",\"message\":\"Scheduled date is required when urgency is set to on scheduled date\"},{\"code\":\"Order.error.scheduledDateNullForOnScheduledDateUrgency\",\"message\":\"Scheduled date is required when urgency is set to on scheduled date\"}]}}}",
+   "seconds": 4.33,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ORD-04",
+   "suite": "ORD",
+   "title": "ROUTINE without scheduled date",
+   "covers": [
+    "OSU.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "orders_saved": 1
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "orders_saved": 1
+   },
+   "response": "{\"uuid\":\"7b911c5c-9417-43f0-8495-af963bcb3126\",\"display\":\"AT ORD ENC 1208100037 12/07/2026\",\"encounterDatetime\":\"2026-12-07T10:05:55.000+0500\",\"patient\":{\"uuid\":\"e11af2ce-89e1-44a4-ba3d-31b392343adc\",\"display\":\"B1208100037-079 - Test AT1208100037-078\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/e11af2ce-89e1-44a4-ba3d-31b392343adc\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"19bca7a8-da34-44ee-9f41-33140d8f2acf\",\"display\":\"AT ORD ENC 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/19bca7a8-da34-44ee-9f41-33140d8f2acf\"}]},\"obs\":[],\"orders\":[{\"uuid\":\"bd62ded6-c94d-4d5a-9f74-153057e63e37\",\"display\":\"AT TESTORDER 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/order/bd62ded6-c94d-4d5a-9f74-153057e63e37\"}],\"type\":\"testorder\"}],\"voided\":false,\"visit\":null,\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/7b911c5c-9417-43f0-8495-af963bcb3126\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/7b911c5c-9417-43f0-8495-af963bcb3126?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 6.78,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/order?patient=e11af2ce-89e1-44a4-ba3d-31b392343adc&careSetting=6f0c9a92-6f24-11e3-af88-005056821db0&status=any",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ORD-05",
+   "suite": "ORD",
+   "title": "STAT without scheduled date",
+   "covers": [
+    "OSU.R4 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "orders_saved": 1
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "orders_saved": 1
+   },
+   "response": "{\"uuid\":\"54aee92b-06f6-49d9-9cfd-ce2593ce6f67\",\"display\":\"AT ORD ENC 1208100037 12/07/2026\",\"encounterDatetime\":\"2026-12-07T10:06:01.000+0500\",\"patient\":{\"uuid\":\"5edde245-4b62-4b75-a455-c98f90dfa2b3\",\"display\":\"B1208100037-081 - Test AT1208100037-080\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/5edde245-4b62-4b75-a455-c98f90dfa2b3\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"19bca7a8-da34-44ee-9f41-33140d8f2acf\",\"display\":\"AT ORD ENC 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/19bca7a8-da34-44ee-9f41-33140d8f2acf\"}]},\"obs\":[],\"orders\":[{\"uuid\":\"559daef3-ac1e-413a-a665-bb0808edc196\",\"display\":\"AT TESTORDER 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/order/559daef3-ac1e-413a-a665-bb0808edc196\"}],\"type\":\"testorder\"}],\"voided\":false,\"visit\":null,\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/54aee92b-06f6-49d9-9cfd-ce2593ce6f67\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/54aee92b-06f6-49d9-9cfd-ce2593ce6f67?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 6.52,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/order?patient=5edde245-4b62-4b75-a455-c98f90dfa2b3&careSetting=6f0c9a92-6f24-11e3-af88-005056821db0&status=any",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ORD-06",
+   "suite": "ORD",
+   "title": "Date activated tomorrow",
+   "covers": [
+    "ODV.R1 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedInFuture@dateActivated"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Order.error.dateActivatedInFuture",
+    "Order.error.dateActivatedInFuture@dateActivated"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nDate activated cannot be in the future\nDate activated cannot be in the future\nDate activated cannot be in the future",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateActivated\":[{\"code\":\"Order.error.dateActivatedInFuture\",\"message\":\"Date activated cannot be in the future\"},{\"code\":\"Order.error.dateActivatedInFuture\",\"message\":\"Date activated cannot be in the future\"},{\"code\":\"Order.error.dateActivatedInFuture\",\"message\":\"Date activated cannot be in the future\"}]}}}",
+   "seconds": 4.42,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ORD-07",
+   "suite": "ORD",
+   "title": "Date activated after auto-expire date",
+   "covers": [
+    "ODV.R3 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedAfterAutoExpireDate@dateActivated"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Order.error.dateActivatedAfterAutoExpireDate",
+    "Order.error.dateActivatedAfterAutoExpireDate@autoExpireDate",
+    "Order.error.dateActivatedAfterAutoExpireDate@dateActivated"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nDate activated must be before auto-expire date\nDate activated must be before auto-expire date\nDate activated must be before auto-expire date\nDate activated must be before auto-expire date\nDate activated must be before auto-expire date\nDate activated must be before auto-expire date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateActivated\":[{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"}],\"autoExpireDate\":[{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"}]}}}",
+   "seconds": 4.68,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ORD-08",
+   "suite": "ORD",
+   "title": "Encounter after date activated",
+   "covers": [
+    "ODV.R4 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.encounterDatetimeAfterDateActivated@dateActivated"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Order.error.encounterDatetimeAfterDateActivated",
+    "Order.error.encounterDatetimeAfterDateActivated@dateActivated"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nDate activated cannot be before that of the associated encounter\nDate activated cannot be before that of the associated encounter\nDate activated cannot be before that of the associated encounter",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateActivated\":[{\"code\":\"Order.error.encounterDatetimeAfterDateActivated\",\"message\":\"Date activated cannot be before that of the associated encounter\"},{\"code\":\"Order.error.encounterDatetimeAfterDateActivated\",\"message\":\"Date activated cannot be before that of the associated encounter\"},{\"code\":\"Order.error.encounterDatetimeAfterDateActivated\",\"message\":\"Date activated cannot be before that of the associated encounter\"}]}}}",
+   "seconds": 4.41,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ORD-09",
+   "suite": "ORD",
+   "title": "Auto-expire and encounter violations together",
+   "covers": [
+    "ODV.R3 CO",
+    "ODV.R4 CO",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedAfterAutoExpireDate@dateActivated",
+     "Order.error.encounterDatetimeAfterDateActivated@dateActivated"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Order.error.dateActivatedAfterAutoExpireDate",
+    "Order.error.dateActivatedAfterAutoExpireDate@autoExpireDate",
+    "Order.error.dateActivatedAfterAutoExpireDate@dateActivated",
+    "Order.error.encounterDatetimeAfterDateActivated",
+    "Order.error.encounterDatetimeAfterDateActivated@dateActivated"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nDate activated must be before auto-expire date\nDate activated cannot be before that of the associated encounter\nDate activated must be before auto-expire date\nDate activated cannot be before that of the associated encounter\nDate activated must be before auto-expire date\nDate activated cannot be before that of the associated encounter\nDate activated must be before auto-expire date\nDate activated must be before auto-expire date\nDate activated must be before auto-expire date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateActivated\":[{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.encounterDatetimeAfterDateActivated\",\"message\":\"Date activated cannot be before that of the associated encounter\"},{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.encounterDatetimeAfterDateActivated\",\"message\":\"Date activated cannot be before that of the associated encounter\"},{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.encounterDatetimeAfterDateActivated\",\"message\":\"Date activated cannot be before that of the associated encounter\"}],\"autoExpireDate\":[{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"},{\"code\":\"Order.error.dateActivatedAfterAutoExpireDate\",\"message\":\"Date activated must be before auto-expire date\"}]}}}",
+   "seconds": 4.35,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ORD-10",
+   "suite": "ORD",
+   "title": "Date activated equal to encounter datetime",
+   "covers": [
+    "ODC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted",
+    "read": {
+     "orders_saved": 1
+    }
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {
+    "orders_saved": 1
+   },
+   "response": "{\"uuid\":\"fe38e2ca-05bc-4b6f-9473-4251239ee3a9\",\"display\":\"AT ORD ENC 1208100037 12/07/2026\",\"encounterDatetime\":\"2026-12-07T10:06:26.000+0500\",\"patient\":{\"uuid\":\"6b3764e3-1efe-4989-8d28-1ab3d940b4c7\",\"display\":\"B1208100037-091 - Test AT1208100037-090\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/6b3764e3-1efe-4989-8d28-1ab3d940b4c7\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"19bca7a8-da34-44ee-9f41-33140d8f2acf\",\"display\":\"AT ORD ENC 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/19bca7a8-da34-44ee-9f41-33140d8f2acf\"}]},\"obs\":[],\"orders\":[{\"uuid\":\"f227dcd2-f08f-4d2b-8a92-92341e6e2c1e\",\"display\":\"AT TESTORDER 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/order/f227dcd2-f08f-4d2b-8a92-92341e6e2c1e\"}],\"type\":\"testorder\"}],\"voided\":false,\"visit\":null,\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/fe38e2ca-05bc-4b6f-9473-4251239ee3a9\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/fe38e2ca-05bc-4b6f-9473-4251239ee3a9?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 6.46,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/order?patient=6b3764e3-1efe-4989-8d28-1ab3d940b4c7&careSetting=6f0c9a92-6f24-11e3-af88-005056821db0&status=any",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ORD-11",
+   "suite": "ORD",
+   "title": "Future date activated that is also after the auto-expire date",
+   "covers": [
+    "ODV.R1 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedInFuture@dateActivated"
+    ],
+    "absent": [
+     "Order.error.dateActivatedAfterAutoExpireDate"
+    ]
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Order.error.dateActivatedInFuture",
+    "Order.error.dateActivatedInFuture@dateActivated"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nDate activated cannot be in the future\nDate activated cannot be in the future\nDate activated cannot be in the future",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateActivated\":[{\"code\":\"Order.error.dateActivatedInFuture\",\"message\":\"Date activated cannot be in the future\"},{\"code\":\"Order.error.dateActivatedInFuture\",\"message\":\"Date activated cannot be in the future\"},{\"code\":\"Order.error.dateActivatedInFuture\",\"message\":\"Date activated cannot be in the future\"}]}}}",
+   "seconds": 4.36,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ORD-12",
+   "suite": "ORD",
+   "title": "Order stopped before it was activated",
+   "covers": [
+    "ODV.R2 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedAfterDiscontinuedDate"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "missing reason Order.error.dateActivatedAfterDiscontinuedDate"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[Cannot stop an order that is already stopped, expired or voided]\norg.openmrs.api.impl.OrderServiceImpl:892\norg.openmrs.api.CannotStopInactiveOrderException: Cannot stop an order that is already stopped, expired or voided\r\n\tat org.openmrs.api.impl.OrderServiceImpl.stopOrder(OrderServiceImpl.java:892)\r\n\tat org.openmrs.api.impl.OrderServiceImpl.discontinueExistingOrdersIfNecessary(OrderServiceImpl.java:436)\r\n\tat org.openmrs.api.impl.OrderServiceImpl.saveOrder(OrderServiceImpl.java:189)\r\n\tat org.openmrs.api.impl.OrderServiceImpl.saveOrder(OrderServiceImpl.java:116)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)\r\n\tat org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)\r\n\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)\r\n\tat org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:82)\r\n\tat org.openmrs.aop.OpenmrsServiceEventAdvice.intercept(OpenmrsServiceEventAdvice.java:117)\r\n\tat org.openmrs.aop.OpenmrsServiceEventAdvice.interceptSaveOrCreate(OpenmrsServiceEventAdvice.java:65)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[Cannot stop an order that is already stopped, expired or voided]\",\"code\":\"org.openmrs.api.impl.OrderServiceImpl:892\",\"detail\":\"org.openmrs.api.CannotStopInactiveOrderException: Cannot stop an order that is already stopped, expired or voided\\r\\n\\tat org.openmrs.api.impl.OrderServiceImpl.stopOrder(OrderServiceImpl.java:892)\\r\\n\\tat org.openmrs.api.impl.OrderServiceImpl.discontinueExistingOrdersIfNecessary(OrderServiceImpl.java:436)\\r\\n\\tat org.openmrs.api.impl.OrderServiceImpl.saveOrder(OrderServiceImpl.java:189)\\r\\n\\tat org.openmrs.api.impl.OrderServiceImpl.saveOrder(OrderServiceImpl.java:116)\\r\\n\\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\\r\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\\r\\n\\tat org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)\\r\\n\\tat org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)\\r\\n\\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)\\r\\n\\tat org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:82)\\r\\n\\tat org.openmrs.aop.OpenmrsServiceEventAdvice.intercept(OpenmrsServiceEventAdvice.java:117)\\r\\n\\tat org.openmrs.aop.OpenmrsServiceEventAdvice.interceptSaveOrCreate(OpenmrsServiceEventAdvice.java:65)\\r\\n\\tat java.base/jdk.internal.ref",
+   "seconds": 8.68,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "GET",
+     "path": "/order?patient=209f2fd6-9204-4ba4-8fad-f47ff3e21a27&careSetting=6f0c9a92-6f24-11e3-af88-005056821db0&status=any",
+     "status": 200
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "PRG-01",
+   "suite": "PRG",
+   "title": "Enrolled yesterday, not completed",
+   "covers": [
+    "PEC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"67d2497d-a220-47c2-8367-604fe52c1eb5\",\"patient\":{\"uuid\":\"16bf7ce6-e9ba-4f74-bd33-3eb7f52c9a11\",\"display\":\"B1208100037-099 - Test AT1208100037-098\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/16bf7ce6-e9ba-4f74-bd33-3eb7f52c9a11\"}]},\"program\":{\"uuid\":\"bf8a4e9c-d84f-4b0f-af38-941fae4bd862\",\"display\":\"AT PROGRAM 1208100037\",\"name\":\"AT PROGRAM 1208100037\",\"retired\":false,\"allWorkflows\":[{\"uuid\":\"e76f3011-44ab-4434-87aa-04875fa507a2\",\"concept\":{\"uuid\":\"bb6224fc-7a82-44e4-a1bd-c64ac516147d\",\"display\":\"AT WORKFLOW 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/bb6224fc-7a82-44e4-a1bd-c64ac516147d\"}]},\"retired\":false,\"states\":[{\"uuid\":\"c4eccb0b-7db5-4cc8-bf7f-e5d6e83e5d4a\",\"retired\":false,\"concept\":{\"uuid\":\"65716795-9688-42d8-b328-52315a4f7354\",\"display\":\"AT STATE-2 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/65716795-9688-42d8-b328-52315a4f7354\"}]},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/workflow/e76f3011-44ab-4434-87aa-04875fa507a2/state/c4eccb0b-7db5-4cc8-bf7f-e5d6e83e5d4a\"}]},{\"uuid\":\"3b40dfc1-7f59-442b-8ee0-fd2e042b71fc\",\"retired\":false,\"concept\":{\"uuid\":\"84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8\",\"display\":\"AT STATE-1 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8\"}]},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/wo",
+   "seconds": 4.4,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PRG-02",
+   "suite": "PRG",
+   "title": "Enrolled tomorrow",
+   "covers": [
+    "PEV.R1 RC",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.enrolledDateDateCannotBeInFuture",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnrolled date can't be in future, Please select a date on or before today",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateEnrolled\":[{\"code\":\"error.patientProgram.enrolledDateDateCannotBeInFuture\",\"message\":\"Enrolled date can't be in future, Please select a date on or before today\"}]}}}",
+   "seconds": 4.31,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-03",
+   "suite": "PRG",
+   "title": "Completed tomorrow",
+   "covers": [
+    "PEV.R2 RC",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.completionDateCannotBeInFuture@dateCompleted"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.completionDateCannotBeInFuture",
+    "error.patientProgram.completionDateCannotBeInFuture@dateCompleted"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nCompleted date can't be in future, Please select a date on or before today",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateCompleted\":[{\"code\":\"error.patientProgram.completionDateCannotBeInFuture\",\"message\":\"Completed date can't be in future, Please select a date on or before today\"}]}}}",
+   "seconds": 4.69,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-04",
+   "suite": "PRG",
+   "title": "Completed before enrolled",
+   "covers": [
+    "PEV.R3 RC",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.enrolledDateShouldBeBeforecompletionDate@dateCompleted"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.enrolledDateShouldBeBeforecompletionDate",
+    "error.patientProgram.enrolledDateShouldBeBeforecompletionDate@dateCompleted"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnrolled Date should be before completion Date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateCompleted\":[{\"code\":\"error.patientProgram.enrolledDateShouldBeBeforecompletionDate\",\"message\":\"Enrolled Date should be before completion Date\"}]}}}",
+   "seconds": 4.32,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-05",
+   "suite": "PRG",
+   "title": "Enrolled and completed in the future",
+   "covers": [
+    "PEV.R1 CO",
+    "PEV.R2 CO",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled",
+     "error.patientProgram.completionDateCannotBeInFuture@dateCompleted"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.completionDateCannotBeInFuture",
+    "error.patientProgram.completionDateCannotBeInFuture@dateCompleted",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnrolled date can't be in future, Please select a date on or before today\nCompleted date can't be in future, Please select a date on or before today",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateEnrolled\":[{\"code\":\"error.patientProgram.enrolledDateDateCannotBeInFuture\",\"message\":\"Enrolled date can't be in future, Please select a date on or before today\"}],\"dateCompleted\":[{\"code\":\"error.patientProgram.completionDateCannotBeInFuture\",\"message\":\"Completed date can't be in future, Please select a date on or before today\"}]}}}",
+   "seconds": 4.39,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-06",
+   "suite": "PRG",
+   "title": "All three enrollment violations",
+   "covers": [
+    "PEV.R1 CO",
+    "PEV.R2 CO",
+    "PEV.R3 CO",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled",
+     "error.patientProgram.completionDateCannotBeInFuture@dateCompleted",
+     "error.patientProgram.enrolledDateShouldBeBeforecompletionDate@dateCompleted"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.completionDateCannotBeInFuture",
+    "error.patientProgram.completionDateCannotBeInFuture@dateCompleted",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled",
+    "error.patientProgram.enrolledDateShouldBeBeforecompletionDate",
+    "error.patientProgram.enrolledDateShouldBeBeforecompletionDate@dateCompleted"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnrolled date can't be in future, Please select a date on or before today\nCompleted date can't be in future, Please select a date on or before today\nEnrolled Date should be before completion Date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateEnrolled\":[{\"code\":\"error.patientProgram.enrolledDateDateCannotBeInFuture\",\"message\":\"Enrolled date can't be in future, Please select a date on or before today\"}],\"dateCompleted\":[{\"code\":\"error.patientProgram.completionDateCannotBeInFuture\",\"message\":\"Completed date can't be in future, Please select a date on or before today\"},{\"code\":\"error.patientProgram.enrolledDateShouldBeBeforecompletionDate\",\"message\":\"Enrolled Date should be before completion Date\"}]}}}",
+   "seconds": 4.29,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-07",
+   "suite": "PRG",
+   "title": "Completed on the enrollment date",
+   "covers": [
+    "PEC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"eb74e25d-b05b-42a8-a978-436865c7e0d5\",\"patient\":{\"uuid\":\"46e19924-7f4f-493c-b7d2-c1bf572d47e6\",\"display\":\"B1208100037-111 - Test AT1208100037-110\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/46e19924-7f4f-493c-b7d2-c1bf572d47e6\"}]},\"program\":{\"uuid\":\"bf8a4e9c-d84f-4b0f-af38-941fae4bd862\",\"display\":\"AT PROGRAM 1208100037\",\"name\":\"AT PROGRAM 1208100037\",\"retired\":false,\"allWorkflows\":[{\"uuid\":\"e76f3011-44ab-4434-87aa-04875fa507a2\",\"concept\":{\"uuid\":\"bb6224fc-7a82-44e4-a1bd-c64ac516147d\",\"display\":\"AT WORKFLOW 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/bb6224fc-7a82-44e4-a1bd-c64ac516147d\"}]},\"retired\":false,\"states\":[{\"uuid\":\"c4eccb0b-7db5-4cc8-bf7f-e5d6e83e5d4a\",\"retired\":false,\"concept\":{\"uuid\":\"65716795-9688-42d8-b328-52315a4f7354\",\"display\":\"AT STATE-2 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/65716795-9688-42d8-b328-52315a4f7354\"}]},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/workflow/e76f3011-44ab-4434-87aa-04875fa507a2/state/c4eccb0b-7db5-4cc8-bf7f-e5d6e83e5d4a\"}]},{\"uuid\":\"3b40dfc1-7f59-442b-8ee0-fd2e042b71fc\",\"retired\":false,\"concept\":{\"uuid\":\"84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8\",\"display\":\"AT STATE-1 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8\"}]},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/wo",
+   "seconds": 4.45,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PRG-08",
+   "suite": "PRG",
+   "title": "State ended after it started",
+   "covers": [
+    "PSD.R3 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"state\":{\"uuid\":\"3b40dfc1-7f59-442b-8ee0-fd2e042b71fc\",\"description\":null,\"retired\":false,\"concept\":{\"uuid\":\"84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8\",\"display\":\"AT STATE-1 1208100037\",\"name\":{\"display\":\"AT STATE-1 1208100037\",\"uuid\":\"68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\",\"name\":\"AT STATE-1 1208100037\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\",\"display\":\"AT STATE-1 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\"}]}],\"descriptions\":[],\"mappings\":[],\"answers\":[],\"setMembers\":[],\"attributes\":[],\"li",
+   "seconds": 6.57,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/c144be9e-0a1c-4510-b40e-aa18f2877170/state",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PRG-09",
+   "suite": "PRG",
+   "title": "State ended before it started",
+   "covers": [
+    "PSD.R1 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "PatientState.error.endDateCannotBeBeforeStartDate@states"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "PatientState.error.endDateCannotBeBeforeStartDate",
+    "PatientState.error.endDateCannotBeBeforeStartDate@states"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnd date can't be before start date for a patient state",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"states\":[{\"code\":\"PatientState.error.endDateCannotBeBeforeStartDate\",\"message\":\"End date can't be before start date for a patient state\"}]}}}",
+   "seconds": 6.89,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/afca0d31-7ddf-44d3-af65-c745b55c9593/state",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-10",
+   "suite": "PRG",
+   "title": "State with end date but no start date",
+   "covers": [
+    "PSD.R2 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "PatientState.error.endDateCannotBeBeforeStartDate@states"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "PatientState.error.endDateCannotBeBeforeStartDate",
+    "PatientState.error.endDateCannotBeBeforeStartDate@states"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnd date can't be before start date for a patient state",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"states\":[{\"code\":\"PatientState.error.endDateCannotBeBeforeStartDate\",\"message\":\"End date can't be before start date for a patient state\"}]}}}",
+   "seconds": 6.44,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/0c69301b-bba2-41a6-8e19-93c35f4bf41d/state",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-11",
+   "suite": "PRG",
+   "title": "Open-ended state",
+   "covers": [
+    "PSD.R4 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"state\":{\"uuid\":\"3b40dfc1-7f59-442b-8ee0-fd2e042b71fc\",\"description\":null,\"retired\":false,\"concept\":{\"uuid\":\"84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8\",\"display\":\"AT STATE-1 1208100037\",\"name\":{\"display\":\"AT STATE-1 1208100037\",\"uuid\":\"68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\",\"name\":\"AT STATE-1 1208100037\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\",\"display\":\"AT STATE-1 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\"}]}],\"descriptions\":[],\"mappings\":[],\"answers\":[],\"setMembers\":[],\"attributes\":[],\"li",
+   "seconds": 6.42,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/9282a7f1-17c1-4f9f-aed5-28cb1de65ba8/state",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PRG-12",
+   "suite": "PRG",
+   "title": "State ended on its start date",
+   "covers": [
+    "PSD.R3 BV"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"state\":{\"uuid\":\"3b40dfc1-7f59-442b-8ee0-fd2e042b71fc\",\"description\":null,\"retired\":false,\"concept\":{\"uuid\":\"84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8\",\"display\":\"AT STATE-1 1208100037\",\"name\":{\"display\":\"AT STATE-1 1208100037\",\"uuid\":\"68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\",\"name\":\"AT STATE-1 1208100037\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\",\"display\":\"AT STATE-1 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/84f1a6d8-9f1c-4e40-b4d0-ca619aa1d9b8/name/68f1cc9b-8d7e-4635-bd6a-cf3f1427236d\"}]}],\"descriptions\":[],\"mappings\":[],\"answers\":[],\"setMembers\":[],\"attributes\":[],\"li",
+   "seconds": 6.83,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/2ebdd8dd-2026-406a-9083-63a0f8d8ec0e/state",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "REL-01",
+   "suite": "REL",
+   "title": "Relationship with past start before end",
+   "covers": [
+    "RDC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"612d8231-9099-4b5d-b527-ee8a30ddf861\",\"display\":\"Test is the Sibling of Test\",\"personA\":{\"uuid\":\"452ea46a-9bdb-4d5e-a409-0b817067052a\",\"display\":\"Test AT1208100037-122\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/452ea46a-9bdb-4d5e-a409-0b817067052a\"}]},\"relationshipType\":{\"uuid\":\"8d91a01c-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Sibling/Sibling\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationshiptype/8d91a01c-c2cc-11de-8d13-0010c6dffd0f\"}]},\"personB\":{\"uuid\":\"fadc68b3-da34-4efc-9698-e65820eec146\",\"display\":\"Test AT1208100037-123\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/fadc68b3-da34-4efc-9698-e65820eec146\"}]},\"voided\":false,\"startDate\":\"2026-11-28T09:00:00.000+0500\",\"endDate\":\"2026-12-03T09:00:00.000+0500\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/612d8231-9099-4b5d-b527-ee8a30ddf861\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/612d8231-9099-4b5d-b527-ee8a30ddf861?v=full\"}],\"resourceVersion\":\"1.9\"}",
+   "seconds": 2.15,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "REL-02",
+   "suite": "REL",
+   "title": "Relationship starting after it ends",
+   "covers": [
+    "RDV.R1 RC",
+    "RDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Relationship.InvalidEndDate.error"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Relationship.InvalidEndDate.error"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nPlease Select valid End Date which after Start Date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Relationship.InvalidEndDate.error\",\"message\":\"Please Select valid End Date which after Start Date\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.09,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "REL-03",
+   "suite": "REL",
+   "title": "Relationship starting tomorrow",
+   "covers": [
+    "RDV.R2 RC",
+    "RDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.date.future"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.date.future"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nCannot be a date in the future",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.date.future\",\"message\":\"Cannot be a date in the future\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.05,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "REL-04",
+   "suite": "REL",
+   "title": "Future start after a future end",
+   "covers": [
+    "RDV.R1 CO",
+    "RDV.R2 CO",
+    "RDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Relationship.InvalidEndDate.error",
+     "error.date.future"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Relationship.InvalidEndDate.error",
+    "error.date.future"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nPlease Select valid End Date which after Start Date\nCannot be a date in the future",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Relationship.InvalidEndDate.error\",\"message\":\"Please Select valid End Date which after Start Date\"},{\"code\":\"error.date.future\",\"message\":\"Cannot be a date in the future\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.06,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "REL-05",
+   "suite": "REL",
+   "title": "Relationship starting and ending the same day",
+   "covers": [
+    "RDC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"80d207c4-6ea9-4d38-b14e-78ce46c11b32\",\"display\":\"Test is the Sibling of Test\",\"personA\":{\"uuid\":\"452ea46a-9bdb-4d5e-a409-0b817067052a\",\"display\":\"Test AT1208100037-122\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/452ea46a-9bdb-4d5e-a409-0b817067052a\"}]},\"relationshipType\":{\"uuid\":\"8d91a01c-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Sibling/Sibling\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationshiptype/8d91a01c-c2cc-11de-8d13-0010c6dffd0f\"}]},\"personB\":{\"uuid\":\"fadc68b3-da34-4efc-9698-e65820eec146\",\"display\":\"Test AT1208100037-123\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/fadc68b3-da34-4efc-9698-e65820eec146\"}]},\"voided\":false,\"startDate\":\"2026-12-03T09:00:00.000+0500\",\"endDate\":\"2026-12-03T09:00:00.000+0500\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/80d207c4-6ea9-4d38-b14e-78ce46c11b32\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/80d207c4-6ea9-4d38-b14e-78ce46c11b32?v=full\"}],\"resourceVersion\":\"1.9\"}",
+   "seconds": 2.09,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "REL-06",
+   "suite": "REL",
+   "title": "Relationship without dates",
+   "covers": [
+    "RDC=true RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"3a7566a4-6b3e-4fd2-abb8-2ad25ebf6abf\",\"display\":\"Test is the Sibling of Test\",\"personA\":{\"uuid\":\"452ea46a-9bdb-4d5e-a409-0b817067052a\",\"display\":\"Test AT1208100037-122\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/452ea46a-9bdb-4d5e-a409-0b817067052a\"}]},\"relationshipType\":{\"uuid\":\"8d91a01c-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Sibling/Sibling\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationshiptype/8d91a01c-c2cc-11de-8d13-0010c6dffd0f\"}]},\"personB\":{\"uuid\":\"fadc68b3-da34-4efc-9698-e65820eec146\",\"display\":\"Test AT1208100037-123\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/fadc68b3-da34-4efc-9698-e65820eec146\"}]},\"voided\":false,\"startDate\":null,\"endDate\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/3a7566a4-6b3e-4fd2-abb8-2ad25ebf6abf\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/3a7566a4-6b3e-4fd2-abb8-2ad25ebf6abf?v=full\"}],\"resourceVersion\":\"1.9\"}",
+   "seconds": 2.07,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ENC-01",
+   "suite": "ENC",
+   "title": "Encounter inside its own patient's visit",
+   "covers": [
+    "EDC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"2c7780d3-e243-49f5-a91f-d78f4eca88db\",\"display\":\"AT ENC 1208100037 12/06/2026\",\"encounterDatetime\":\"2026-12-06T09:00:00.000+0500\",\"patient\":{\"uuid\":\"478a91b5-432a-4e95-b857-743a639bb8af\",\"display\":\"B1208100037-125 - Test AT1208100037-124\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/478a91b5-432a-4e95-b857-743a639bb8af\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"4356e12a-205c-4ce3-a80d-12503eb09cbc\",\"display\":\"AT ENC 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/4356e12a-205c-4ce3-a80d-12503eb09cbc\"}]},\"obs\":[],\"orders\":[],\"voided\":false,\"visit\":{\"uuid\":\"b170f87e-8393-45c9-8e4d-232e6c97b156\",\"display\":\"AT VISIT 1208100037 ? - 12/05/2026 09:00\u202fAM\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/visit/b170f87e-8393-45c9-8e4d-232e6c97b156\"}]},\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/2c7780d3-e243-49f5-a91f-d78f4eca88db\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/2c7780d3-e243-49f5-a91f-d78f4eca88db?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 6.5,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ENC-02",
+   "suite": "ENC",
+   "title": "Encounter in another patient's visit",
+   "covers": [
+    "EDV.R1 RC",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.visit.patients.dontMatch@visit"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.visit.patients.dontMatch",
+    "Encounter.visit.patients.dontMatch@visit"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter and the visit it belongs to must both belong to the same patient",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"visit\":[{\"code\":\"Encounter.visit.patients.dontMatch\",\"message\":\"The encounter and the visit it belongs to must both belong to the same patient\"}]}}}",
+   "seconds": 8.69,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ENC-03",
+   "suite": "ENC",
+   "title": "Encounter tomorrow, no visit",
+   "covers": [
+    "EDV.R2 RC",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.datetimeShouldBeBeforeCurrent@encounterDatetime"
+    ],
+    "absent": [
+     "Encounter.visit.patients.dontMatch"
+    ]
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.datetimeShouldBeBeforeCurrent",
+    "Encounter.datetimeShouldBeBeforeCurrent@encounterDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter datetime should be before the current date.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"encounterDatetime\":[{\"code\":\"Encounter.datetimeShouldBeBeforeCurrent\",\"message\":\"The encounter datetime should be before the current date.\"}]}}}",
+   "seconds": 4.63,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ENC-04",
+   "suite": "ENC",
+   "title": "Encounter before the visit started",
+   "covers": [
+    "EDV.R3 RC",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.datetimeShouldBeInVisitDatesRange",
+    "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter datetime should be between the visit start and stop dates.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"encounterDatetime\":[{\"code\":\"Encounter.datetimeShouldBeInVisitDatesRange\",\"message\":\"The encounter datetime should be between the visit start and stop dates.\"}]}}}",
+   "seconds": 6.4,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ENC-05",
+   "suite": "ENC",
+   "title": "Encounter after the visit stopped",
+   "covers": [
+    "EDV.R4 RC",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.datetimeShouldBeInVisitDatesRange",
+    "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter datetime should be between the visit start and stop dates.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"encounterDatetime\":[{\"code\":\"Encounter.datetimeShouldBeInVisitDatesRange\",\"message\":\"The encounter datetime should be between the visit start and stop dates.\"}]}}}",
+   "seconds": 6.51,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ENC-06",
+   "suite": "ENC",
+   "title": "Past encounter without visit",
+   "covers": [
+    "EDC=true RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"61ddcf98-48c6-42a1-81ab-18581612bb08\",\"display\":\"AT ENC 1208100037 12/07/2026\",\"encounterDatetime\":\"2026-12-07T10:09:05.000+0500\",\"patient\":{\"uuid\":\"7ed3226e-1c57-48d8-8afb-de6eda9de34c\",\"display\":\"B1208100037-137 - Test AT1208100037-136\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/7ed3226e-1c57-48d8-8afb-de6eda9de34c\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"4356e12a-205c-4ce3-a80d-12503eb09cbc\",\"display\":\"AT ENC 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/4356e12a-205c-4ce3-a80d-12503eb09cbc\"}]},\"obs\":[],\"orders\":[],\"voided\":false,\"visit\":null,\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/61ddcf98-48c6-42a1-81ab-18581612bb08\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/61ddcf98-48c6-42a1-81ab-18581612bb08?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 4.34,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ENC-07",
+   "suite": "ENC",
+   "title": "Encounter exactly at the visit start",
+   "covers": [
+    "EDC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"9a52695a-4e5b-465b-a782-6dd544555ca5\",\"display\":\"AT ENC 1208100037 12/05/2026\",\"encounterDatetime\":\"2026-12-05T09:00:00.000+0500\",\"patient\":{\"uuid\":\"844d40ea-bda1-4ced-a51a-24430b47c465\",\"display\":\"B1208100037-139 - Test AT1208100037-138\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/844d40ea-bda1-4ced-a51a-24430b47c465\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"4356e12a-205c-4ce3-a80d-12503eb09cbc\",\"display\":\"AT ENC 1208100037\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/4356e12a-205c-4ce3-a80d-12503eb09cbc\"}]},\"obs\":[],\"orders\":[],\"voided\":false,\"visit\":{\"uuid\":\"7de6b4e0-f313-4e38-ba69-4f09be2be854\",\"display\":\"AT VISIT 1208100037 ? - 12/05/2026 09:00\u202fAM\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/visit/7de6b4e0-f313-4e38-ba69-4f09be2be854\"}]},\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/9a52695a-4e5b-465b-a782-6dd544555ca5\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/9a52695a-4e5b-465b-a782-6dd544555ca5?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 6.44,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ENC-08",
+   "suite": "ENC",
+   "title": "Other patient's visit and after its stop",
+   "covers": [
+    "EDV.R1 CO",
+    "EDV.R4 CO",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.visit.patients.dontMatch@visit",
+     "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.datetimeShouldBeInVisitDatesRange",
+    "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime",
+    "Encounter.visit.patients.dontMatch",
+    "Encounter.visit.patients.dontMatch@visit"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter and the visit it belongs to must both belong to the same patient\nThe encounter datetime should be between the visit start and stop dates.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"visit\":[{\"code\":\"Encounter.visit.patients.dontMatch\",\"message\":\"The encounter and the visit it belongs to must both belong to the same patient\"}],\"encounterDatetime\":[{\"code\":\"Encounter.datetimeShouldBeInVisitDatesRange\",\"message\":\"The encounter datetime should be between the visit start and stop dates.\"}]}}}",
+   "seconds": 9.15,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+differences between generated and stored values (after undoing F1-F4): 641
+unexplained by the context log: 0
+
+count  context  table.column  generated -> stored  [DMN input column?]
+    4  C1       care_setting.creator  '1' -> '1'  
+   35  C1       concept.creator  '1' -> '1'  
+    1  C1       concept.creator  '10000001' -> '1'  
+    1  C1       concept.creator  '11000001' -> '1'  
+    1  C1       concept.creator  '12000001' -> '1'  
+    1  C1       concept.creator  '13000001' -> '1'  
+    1  C1       concept.creator  '9000001' -> '1'  
+    6  C1       concept_class.creator  '1' -> '1'  
+    1  C1       concept_datatype.creator  '1' -> '1'  
+    3  C1       concept_name.creator  '1' -> '1'  
+    3  C1       concept_name.creator  '2000001' -> '1'  
+    1  C1       concept_name.creator  '29000001' -> '1'  
+    1  C1       concept_name.creator  '30000001' -> '1'  
+    1  C1       concept_name.creator  '32000001' -> '1'  
+    1  C1       concept_name.creator  '33000001' -> '1'  
+    3  C1       concept_name.creator  '4000001' -> '1'  
+    3  C1       concept_name.creator  '6000001' -> '1'  
+    2  C1       drug.creator  '1' -> '1'  
+    4  C1       encounter.creator  '1' -> '1'  
+    1  C1       encounter_type.creator  '1' -> '1'  
+    1  C1       location.creator  '1' -> '1'  
+    2  C1       obs.creator  '1' -> '1'  
+    1  C1       obs.creator  '10000001' -> '1'  
+    1  C1       obs.creator  '11000001' -> '1'  
+    1  C1       obs.creator  '12000001' -> '1'  
+    1  C1       obs.creator  '13000001' -> '1'  
+    1  C1       obs.creator  '14000001' -> '1'  
+    1  C1       obs.creator  '15000001' -> '1'  
+    1  C1       obs.creator  '16000001' -> '1'  
+    1  C1       obs.creator  '17000001' -> '1'  
+    1  C1       obs.creator  '19000001' -> '1'  
+    1  C1       obs.creator  '20000001' -> '1'  
+    1  C1       obs.creator  '21000001' -> '1'  
+    1  C1       obs.creator  '22000001' -> '1'  
+    1  C1       obs.creator  '23000001' -> '1'  
+    1  C1       obs.creator  '24000001' -> '1'  
+    1  C1       obs.creator  '25000001' -> '1'  
+    1  C1       obs.creator  '26000001' -> '1'  
+    1  C1       obs.creator  '27000001' -> '1'  
+    1  C1       obs.creator  '28000001' -> '1'  
+    1  C1       obs.creator  '8000001' -> '1'  
+    1  C1       obs.creator  '9000001' -> '1'  
+    4  C1       order_type.creator  '1' -> '1'  
+    1  C1       orders.creator  '34000001' -> '1'  
+    1  C1       orders.creator  '35000001' -> '1'  
+    1  C1       orders.creator  '36000001' -> '1'  
+    1  C1       orders.creator  '37000001' -> '1'  
+   15  C1       patient.creator  '1' -> '1'  
+    3  C1       patient_identifier.creator  '1' -> '1'  
+    3  C1       patient_identifier.creator  '38000001' -> '1'  
+    1  C1       patient_identifier.creator  '39000001' -> '1'  
+    3  C1       patient_identifier.creator  '40000001' -> '1'  
+    1  C1       patient_identifier.creator  '41000001' -> '1'  
+    1  C1       patient_identifier.creator  '42000001' -> '1'  
+    1  C1       patient_identifier.creator  '43000001' -> '1'  
+    1  C1       patient_identifier.creator  '45000001' -> '1'  
+    1  C1       patient_identifier.creator  '49000001' -> '1'  
+    1  C1       patient_identifier.creator  '50000001' -> '1'  
+    1  C1       patient_identifier.creator  '51000001' -> '1'  
+   10  C1       patient_identifier_type.creator  '1' -> '1'  
+    1  C1       patient_identifier_type.creator  '42000001' -> '1'  
+    1  C1       patient_identifier_type.creator  '43000001' -> '1'  
+    1  C1       patient_identifier_type.creator  '44000001' -> '1'  
+    1  C1       patient_identifier_type.creator  '45000001' -> '1'  
+    1  C1       patient_identifier_type.creator  '47000001' -> '1'  
+    1  C1       patient_identifier_type.creator  '49000001' -> '1'  
+    1  C1       patient_identifier_type.creator  '50000001' -> '1'  
+    1  C1       patient_identifier_type.creator  '51000001' -> '1'  
+    4  C1       patient_program.creator  '1' -> '1'  
+    1  C1       patient_state.creator  '60000001' -> '1'  
+    1  C1       patient_state.creator  '61000001' -> '1'  
+    1  C1       patient_state.creator  '62000001' -> '1'  
+    1  C1       patient_state.creator  '63000001' -> '1'  
+    1  C1       program.creator  '1' -> '1'  
+    1  C1       program_workflow.creator  '1' -> '1'  
+    4  C1       program_workflow_state.creator  '1' -> '1'  
+    4  C1       provider.creator  '1' -> '1'  
+    4  C2       care_setting.retired  'X' -> '0'  
+   40  C2       concept.is_set  'X' -> '0'  
+   40  C2       concept.retired  'X' -> '0'  
+    6  C2       concept_class.retired  'X' -> '0'  
+    1  C2       concept_datatype.retired  'X' -> '0'  
+    2  C2       concept_name.voided  'X' -> '0'  [DMN input]
+    2  C2       drug.combination  'X' -> '0'  
+    2  C2       drug.retired  'X' -> '0'  
+    4  C2       encounter.voided  'X' -> '0'  
+    1  C2       encounter_type.retired  'X' -> '0'  
+    1  C2       location.retired  'X' -> '0'  
+   22  C2       obs.voided  'X' -> '0'  
+    4  C2       order_type.retired  'X' -> '0'  
+    4  C2       orders.voided  'X' -> '0'  
+   15  C2       patient.voided  'X' -> '0'  
+   14  C2       patient_identifier.preferred  'X' -> '0'  [DMN input]
+   17  C2       patient_identifier.voided  'X' -> '0'  [DMN input]
+   18  C2       patient_identifier_type.check_digit  'X' -> '0'  
+   18  C2       patient_identifier_type.required  'X' -> '0'  
+   18  C2       patient_identifier_type.retired  'X' -> '0'  
+    4  C2       patient_program.voided  'X' -> '0'  
+    4  C2       patient_state.voided  'X' -> '0'  
+   43  C2       person.birthdate_estimated  'X' -> '0'  
+   38  C2       person.dead  'X' -> '0'  [DMN input]
+   43  C2       person.deathdate_estimated  'X' -> '0'  
+   43  C2       person.voided  'X' -> '0'  
+    1  C2       program.retired  'X' -> '0'  
+    1  C2       program_workflow.retired  'X' -> '0'  
+    4  C2       program_workflow_state.initial  'X' -> '0'  
+    4  C2       program_workflow_state.retired  'X' -> '0'  
+    4  C2       program_workflow_state.terminal  'X' -> '0'  
+    4  C2       provider.retired  'X' -> '0'  
+    1  C3       concept.datatype_id  'Boolean' -> '10'  [DMN input]
+    1  C3       concept.datatype_id  'Coded' -> '2'  [DMN input]
+    1  C3       concept.datatype_id  'Date' -> '6'  [DMN input]
+    1  C3       concept.datatype_id  'Numeric' -> '1'  [DMN input]
+    1  C3       concept.datatype_id  'Text' -> '3'  [DMN input]
+   22  C4       obs.status  'X' -> 'FINAL'  
+   15  C6       person.gender  'None' -> 'U'  
+
+differences in DMN input columns, by row:
+  concept 26000002: datatype_id 'Boolean' -> '10' (C3)
+  concept 27000003: datatype_id 'Coded' -> '2' (C3)
+  concept 28000004: datatype_id 'Date' -> '6' (C3)
+  concept 29000005: datatype_id 'Numeric' -> '1' (C3)
+  concept 30000006: datatype_id 'Text' -> '3' (C3)
+  concept_name 29000025: voided 'X' -> '0' (C2)
+  concept_name 30000026: voided 'X' -> '0' (C2)
+  person 52000002: dead 'X' -> '0' (C2)
+  person 53000003: dead 'X' -> '0' (C2)
+  person 54000004: dead 'X' -> '0' (C2)
+  person 1: dead 'X' -> '0' (C2)
+  person 8000001: dead 'X' -> '0' (C2)
+  person 9000001: dead 'X' -> '0' (C2)
+  person 10000001: dead 'X' -> '0' (C2)
+  person 11000001: dead 'X' -> '0' (C2)
+  person 12000001: dead 'X' -> '0' (C2)
+  person 13000001: dead 'X' -> '0' (C2)
+  person 14000001: dead 'X' -> '0' (C2)
+  person 15000001: dead 'X' -> '0' (C2)
+  person 16000001: dead 'X' -> '0' (C2)
+  person 17000001: dead 'X' -> '0' (C2)
+  person 19000001: dead 'X' -> '0' (C2)
+  person 20000001: dead 'X' -> '0' (C2)
+  person 21000001: dead 'X' -> '0' (C2)
+  person 22000001: dead 'X' -> '0' (C2)
+  person 23000001: dead 'X' -> '0' (C2)
+  person 24000001: dead 'X' -> '0' (C2)
+  person 25000001: dead 'X' -> '0' (C2)
+  person 26000001: dead 'X' -> '0' (C2)
+  person 27000001: dead 'X' -> '0' (C2)
+  person 28000001: dead 'X' -> '0' (C2)
+  person 34000001: dead 'X' -> '0' (C2)
+  person 35000001: dead 'X' -> '0' (C2)
+  person 36000001: dead 'X' -> '0' (C2)
+  person 37000001: dead 'X' -> '0' (C2)
+  person 38000001: dead 'X' -> '0' (C2)
+  person 39000001: dead 'X' -> '0' (C2)
+  person 40000001: dead 'X' -> '0' (C2)
+  person 41000001: dead 'X' -> '0' (C2)
+  person 42000001: dead 'X' -> '0' (C2)
+  person 43000001: dead 'X' -> '0' (C2)
+  person 45000001: dead 'X' -> '0' (C2)
+  person 49000001: dead 'X' -> '0' (C2)
+  person 50000001: dead 'X' -> '0' (C2)
+  person 51000001: dead 'X' -> '0' (C2)
+  patient_identifier 38000001: voided 'X' -> '0' (C2)
+  patient_identifier 38000002: voided 'X' -> '0' (C2)
+  patient_identifier 38000003: voided 'X' -> '0' (C2)
+  patient_identifier 39000006: preferred 'X' -> '0' (C2)
+  patient_identifier 39000006: voided 'X' -> '0' (C2)
+  patient_identifier 40000010: preferred 'X' -> '0' (C2)
+  patient_identifier 40000010: voided 'X' -> '0' (C2)
+  patient_identifier 40000011: preferred 'X' -> '0' (C2)
+  patient_identifier 40000011: voided 'X' -> '0' (C2)
+  patient_identifier 40000012: preferred 'X' -> '0' (C2)
+  patient_identifier 40000012: voided 'X' -> '0' (C2)
+  patient_identifier 41000016: preferred 'X' -> '0' (C2)
+  patient_identifier 41000016: voided 'X' -> '0' (C2)
+  patient_identifier 42000017: preferred 'X' -> '0' (C2)
+  patient_identifier 42000017: voided 'X' -> '0' (C2)
+  patient_identifier 43000018: preferred 'X' -> '0' (C2)
+  patient_identifier 43000018: voided 'X' -> '0' (C2)
+  patient_identifier 51000028: preferred 'X' -> '0' (C2)
+  patient_identifier 51000028: voided 'X' -> '0' (C2)
+  patient_identifier 45000019: preferred 'X' -> '0' (C2)
+  patient_identifier 45000019: voided 'X' -> '0' (C2)
+  patient_identifier 51000029: preferred 'X' -> '0' (C2)
+  patient_identifier 51000029: voided 'X' -> '0' (C2)
+  patient_identifier 51000030: preferred 'X' -> '0' (C2)
+  patient_identifier 51000030: voided 'X' -> '0' (C2)
+  patient_identifier 49000025: preferred 'X' -> '0' (C2)
+  patient_identifier 49000025: voided 'X' -> '0' (C2)
+  patient_identifier 50000026: preferred 'X' -> '0' (C2)
+  patient_identifier 50000026: voided 'X' -> '0' (C2)
+  patient_identifier 51000027: preferred 'X' -> '0' (C2)
+  patient_identifier 51000027: voided 'X' -> '0' (C2)

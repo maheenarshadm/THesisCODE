@@ -1,0 +1,95 @@
+source: openmrs_merged.db
+target database: openmrs_bridge
+mode: as_generated
+id offset: 1000000000; day 0 = 2026-12-08 (evaluationTime 0)
+insert passes: 1
+rows: 280, loaded: 0, rejected: 280, not loaded: 0
+
+concept_datatype         loaded   0  rejected   6  not loaded   0
+concept_class            loaded   0  rejected   6  not loaded   0
+users                    loaded   0  rejected  48  not loaded   0
+person                   loaded   0  rejected  43  not loaded   0
+concept                  loaded   0  rejected  40  not loaded   0
+concept_name             loaded   0  rejected  16  not loaded   0
+concept_numeric          loaded   0  rejected  11  not loaded   0
+drug                     loaded   0  rejected   2  not loaded   0
+location                 loaded   0  rejected   1  not loaded   0
+care_setting             loaded   0  rejected   4  not loaded   0
+encounter_type           loaded   0  rejected   1  not loaded   0
+order_type               loaded   0  rejected   4  not loaded   0
+patient_identifier_type  loaded   0  rejected  18  not loaded   0
+program                  loaded   0  rejected   1  not loaded   0
+program_workflow         loaded   0  rejected   1  not loaded   0
+program_workflow_state   loaded   0  rejected   4  not loaded   0
+patient                  loaded   0  rejected  15  not loaded   0
+provider                 loaded   0  rejected   4  not loaded   0
+encounter                loaded   0  rejected   4  not loaded   0
+patient_program          loaded   0  rejected   4  not loaded   0
+patient_state            loaded   0  rejected   4  not loaded   0
+patient_identifier       loaded   0  rejected  17  not loaded   0
+orders                   loaded   0  rejected   4  not loaded   0
+obs                      loaded   0  rejected  22  not loaded   0
+
+rejection reasons (count, reason, rows):
+   48  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`users`.`retired`
+       users:1, users:2000001, users:4000001, users:6000001, users:29000001, users:30000001, users:32000001, users:33000001, users:8000001, users:9000001, users:10000001, users:11000001 ...
+   43  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`person`.`birthdate_estimated`
+       person:52000002, person:53000003, person:54000004, person:55000005, person:56000006, person:57000007, person:58000008, person:59000009, person:1, person:8000001, person:9000001, person:10000001 ...
+   40  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`concept`.`retired`
+       concept:26000002, concept:27000003, concept:28000004, concept:29000005, concept:30000006, concept:8000001, concept:1, concept:9000001, concept:10000001, concept:11000001, concept:12000001, concept:13000001 ...
+   22  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`obs`.`voided`
+       obs:8000001, obs:17000002, obs:19000002, obs:21000002, obs:23000002, obs:25000002, obs:27000002, obs:29000002, obs:31000002, obs:33000002, obs:36000002, obs:37000003 ...
+   18  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`patient_identifier_type`.`check_digit`
+       patient_identifier_type:42000002, patient_identifier_type:43000003, patient_identifier_type:44000004, patient_identifier_type:45000005, patient_identifier_type:47000007, patient_identifier_type:49000008, patient_identifier_type:50000009, patient_identifier_type:51000010, patient_identifier_type:38000001, patient_identifier_type:39000001, patient_identifier_type:40000001, patient_identifier_type:41000001 ...
+   15  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`patient`.`voided`
+       patient:34000001, patient:1, patient:35000001, patient:36000001, patient:37000001, patient:38000001, patient:39000001, patient:40000001, patient:41000001, patient:42000001, patient:43000001, patient:45000001 ...
+   14  ERROR 1452: Cannot add or update a child row: a foreign key constraint fails (`openmrs_bridge`.`concept_name`, CONSTRAINT `user_who_created_name` FOREIGN KEY (`creator`) 
+       concept_name:1, concept_name:2, concept_name:3, concept_name:2000007, concept_name:2000008, concept_name:2000009, concept_name:4000013, concept_name:4000014, concept_name:4000015, concept_name:6000019, concept_name:6000020, concept_name:6000021 ...
+   14  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`patient_identifier`.`preferred`
+       patient_identifier:39000006, patient_identifier:40000010, patient_identifier:40000011, patient_identifier:40000012, patient_identifier:41000016, patient_identifier:42000017, patient_identifier:43000018, patient_identifier:51000028, patient_identifier:45000019, patient_identifier:51000029, patient_identifier:51000030, patient_identifier:49000025 ...
+   11  ERROR 1452: Cannot add or update a child row: a foreign key constraint fails (`openmrs_bridge`.`concept_numeric`, CONSTRAINT `numeric_attributes` FOREIGN KEY (`concept_id
+       concept_numeric:18000001, concept_numeric:19000002, concept_numeric:20000003, concept_numeric:21000004, concept_numeric:22000005, concept_numeric:23000006, concept_numeric:24000007, concept_numeric:25000008, concept_numeric:26000009, concept_numeric:27000010, concept_numeric:28000011
+    6  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`concept_class`.`retired`
+       concept_class:1, concept_class:9000001, concept_class:10000001, concept_class:11000001, concept_class:12000001, concept_class:13000001
+    4  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`care_setting`.`retired`
+       care_setting:34000001, care_setting:35000001, care_setting:36000001, care_setting:37000001
+    4  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`order_type`.`retired`
+       order_type:34000001, order_type:35000001, order_type:36000001, order_type:37000001
+    4  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`program_workflow_state`.`initial`
+       program_workflow_state:60000001, program_workflow_state:61000001, program_workflow_state:62000001, program_workflow_state:63000001
+    4  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`provider`.`retired`
+       provider:34000001, provider:35000001, provider:36000001, provider:37000001
+    4  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`encounter`.`voided`
+       encounter:34000001, encounter:35000001, encounter:36000001, encounter:37000001
+    4  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`patient_program`.`voided`
+       patient_program:60000001, patient_program:61000001, patient_program:62000001, patient_program:63000001
+    4  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`patient_state`.`voided`
+       patient_state:60000001, patient_state:61000002, patient_state:62000003, patient_state:63000004
+    4  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`orders`.`voided`
+       orders:34000001, orders:35000002, orders:36000003, orders:37000004
+    3  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`patient_identifier`.`voided`
+       patient_identifier:38000001, patient_identifier:38000002, patient_identifier:38000003
+    2  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`concept_name`.`voided`
+       concept_name:29000025, concept_name:30000026
+    2  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`drug`.`combination`
+       drug:28000001, drug:34000001
+    1  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`concept_datatype`.`retired`
+       concept_datatype:1
+    1  ERROR 1366: Incorrect integer value: 'Boolean' for column `openmrs_bridge`.`concept_datatype`.`concept_datatype_id`
+       concept_datatype:Boolean
+    1  ERROR 1366: Incorrect integer value: 'Coded' for column `openmrs_bridge`.`concept_datatype`.`concept_datatype_id`
+       concept_datatype:Coded
+    1  ERROR 1366: Incorrect integer value: 'Date' for column `openmrs_bridge`.`concept_datatype`.`concept_datatype_id`
+       concept_datatype:Date
+    1  ERROR 1366: Incorrect integer value: 'Numeric' for column `openmrs_bridge`.`concept_datatype`.`concept_datatype_id`
+       concept_datatype:Numeric
+    1  ERROR 1366: Incorrect integer value: 'Text' for column `openmrs_bridge`.`concept_datatype`.`concept_datatype_id`
+       concept_datatype:Text
+    1  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`location`.`retired`
+       location:82000001
+    1  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`encounter_type`.`retired`
+       encounter_type:1
+    1  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`program`.`retired`
+       program:1
+    1  ERROR 1366: Incorrect integer value: 'X' for column `openmrs_bridge`.`program_workflow`.`retired`
+       program_workflow:1

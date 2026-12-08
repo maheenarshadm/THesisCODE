@@ -1,0 +1,1567 @@
+{
+ "run_tag": "1208094127",
+ "started": "2026-12-08T09:41:27+05:00",
+ "finished": "2026-12-08T09:45:43+05:00",
+ "base_url": "http://localhost:8081/openmrs/ws/rest/v1",
+ "sut": {
+  "systemInfo": {
+   "SystemInfo.title.openmrsInformation": {
+    "SystemInfo.OpenMRSInstallation.systemDate": "2026-12-08",
+    "SystemInfo.OpenMRSInstallation.systemTime": "09:41:29",
+    "SystemInfo.OpenMRSInstallation.openmrsVersion": "3.0.0 SNAPSHOT Build 24946d",
+    "SystemInfo.hostname": "DocBook"
+   },
+   "SystemInfo.title.javaRuntimeEnvironmentInformation": {
+    "SystemInfo.JavaRuntimeEnv.operatingSystem": "Windows 11",
+    "SystemInfo.JavaRuntimeEnv.operatingSystemArch": "amd64",
+    "SystemInfo.JavaRuntimeEnv.operatingSystemVersion": "10.0",
+    "SystemInfo.JavaRuntimeEnv.javaVersion": "21.0.3",
+    "SystemInfo.JavaRuntimeEnv.javaVendor": "Oracle Corporation",
+    "SystemInfo.JavaRuntimeEnv.jvmVersion": "21.0.3+7-LTS-152",
+    "SystemInfo.JavaRuntimeEnv.jvmVendor": "Oracle Corporation",
+    "SystemInfo.JavaRuntimeEnv.javaRuntimeName": "Java(TM) SE Runtime Environment",
+    "SystemInfo.JavaRuntimeEnv.javaRuntimeVersion": "21.0.3+7-LTS-152",
+    "SystemInfo.JavaRuntimeEnv.userName": "DELL PR",
+    "SystemInfo.JavaRuntimeEnv.systemLanguage": "en",
+    "SystemInfo.JavaRuntimeEnv.systemTimezone": "Asia/Karachi",
+    "SystemInfo.JavaRuntimeEnv.fileSystemEncoding": "Cp1252",
+    "SystemInfo.JavaRuntimeEnv.userDirectory": "D:\\maheen\\THesisCODE\\.claude\\worktrees\\lucid-ellis-8b596d",
+    "SystemInfo.JavaRuntimeEnv.tempDirectory": "D:\\thesis_revision\\case_study_3_openmrs\\openmrs_env\\tmp"
+   },
+   "SystemInfo.title.memoryInformation": {
+    "SystemInfo.Memory.totalMemory": "487 MB",
+    "SystemInfo.Memory.freeMemory": "255 MB",
+    "SystemInfo.Memory.maximumHeapSize": "2048 MB"
+   },
+   "SystemInfo.title.dataBaseInformation": {
+    "SystemInfo.Database.name": "openmrs",
+    "SystemInfo.Database.connectionURL": "jdbc:mariadb://localhost:3307/openmrs?autoReconnect=true&sessionVariables=default_storage_engine=InnoDB&useUnicode=true&characterEncoding=UTF-8",
+    "SystemInfo.Database.userName": "openmrs",
+    "SystemInfo.Database.driver": null,
+    "SystemInfo.Database.dialect": null
+   },
+   "SystemInfo.title.moduleInformation": {
+    "SystemInfo.Module.repositoryPath": "D:\\thesis_revision\\case_study_3_openmrs\\openmrs_env\\appdata\\modules",
+    "Rest Web Services OMOD": "5.0.0-SNAPSHOT.4d6d9c "
+   }
+  }
+ },
+ "configuration_changes": [],
+ "summary": {
+  "FAIL": 11,
+  "BLOCKED": 1,
+  "PASS": 26
+ },
+ "results": [
+  {
+   "id": "ORD-01",
+   "suite": "ORD",
+   "title": "Scheduled date with ON_SCHEDULED_DATE urgency",
+   "covers": [
+    "OSU.R1 RC",
+    "ODC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "FAIL",
+   "detail": [
+    "expected accepted, got HTTP 500"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=629) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=629) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.82,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-02",
+   "suite": "ORD",
+   "title": "Scheduled date with ROUTINE urgency",
+   "covers": [
+    "OSU.R2 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.urgencyNotOnScheduledDate@urgency"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "missing reason Order.error.urgencyNotOnScheduledDate@urgency"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.81,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-03",
+   "suite": "ORD",
+   "title": "ON_SCHEDULED_DATE without scheduled date",
+   "covers": [
+    "OSU.R3 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.scheduledDateNullForOnScheduledDateUrgency@scheduledDate"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "missing reason Order.error.scheduledDateNullForOnScheduledDateUrgency@scheduledDate"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.42,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-04",
+   "suite": "ORD",
+   "title": "ROUTINE without scheduled date",
+   "covers": [
+    "OSU.R4 RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "FAIL",
+   "detail": [
+    "expected accepted, got HTTP 500"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=629) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=629) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.53,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-05",
+   "suite": "ORD",
+   "title": "STAT without scheduled date",
+   "covers": [
+    "OSU.R4 BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "FAIL",
+   "detail": [
+    "expected accepted, got HTTP 500"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.45,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-06",
+   "suite": "ORD",
+   "title": "Date activated tomorrow",
+   "covers": [
+    "ODV.R1 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedInFuture@dateActivated"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "missing reason Order.error.dateActivatedInFuture@dateActivated"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=629) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=629) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.4,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-07",
+   "suite": "ORD",
+   "title": "Date activated after auto-expire date",
+   "covers": [
+    "ODV.R3 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedAfterAutoExpireDate@dateActivated"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "missing reason Order.error.dateActivatedAfterAutoExpireDate@dateActivated"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=629) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=629) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.44,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-08",
+   "suite": "ORD",
+   "title": "Encounter after date activated",
+   "covers": [
+    "ODV.R4 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.encounterDatetimeAfterDateActivated@dateActivated"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "missing reason Order.error.encounterDatetimeAfterDateActivated@dateActivated"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.39,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-09",
+   "suite": "ORD",
+   "title": "Auto-expire and encounter violations together",
+   "covers": [
+    "ODV.R3 CO",
+    "ODV.R4 CO",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedAfterAutoExpireDate@dateActivated",
+     "Order.error.encounterDatetimeAfterDateActivated@dateActivated"
+    ],
+    "absent": []
+   },
+   "status": "FAIL",
+   "detail": [
+    "missing reason Order.error.dateActivatedAfterAutoExpireDate@dateActivated",
+    "missing reason Order.error.encounterDatetimeAfterDateActivated@dateActivated"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.44,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-10",
+   "suite": "ORD",
+   "title": "Date activated equal to encounter datetime",
+   "covers": [
+    "ODC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "FAIL",
+   "detail": [
+    "expected accepted, got HTTP 500"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.75,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-11",
+   "suite": "ORD",
+   "title": "Future date activated that is also after the auto-expire date",
+   "covers": [
+    "ODV.R1 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedInFuture@dateActivated"
+    ],
+    "absent": [
+     "Order.error.dateActivatedAfterAutoExpireDate"
+    ]
+   },
+   "status": "FAIL",
+   "detail": [
+    "missing reason Order.error.dateActivatedInFuture@dateActivated"
+   ],
+   "http": 500,
+   "codes": [],
+   "error_text": "[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,og1_0.encounter_id,e2_",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setting,cs1_0.care_setting_id,cs1_0.care_setting_type,cs1_0.changed_by,cs1_0.creator,cs1_0.date_changed,cs1_0.date_created,cs1_0.date_retired,cs1_0.description,cs1_0.name,cs1_0.retire_reason,cs1_0.retired,cs1_0.retired_by,cs1_0.uuid,o1_0.changed_by,o1_0.comment_to_fulfiller,o1_0.concept_id,c2_0.concept_id,case when c2_2.concept_id is not null then 1 when c2_1.concept_id is not null then 2 when c2_0.concept_id is not null then 0 end,c2_0.changed_by,c2_0.class_id,c2_0.creator,c2_0.datatype_id,c2_0.date_changed,c2_0.date_created,c2_0.date_retired,c2_0.retire_reason,c2_0.retired,c2_0.retired_by,c2_0.is_set,c2_0.uuid,c2_0.version,c2_1.handler,c2_2.allow_decimal,c2_2.display_precision,c2_2.hi_absolute,c2_2.hi_critical,c2_2.hi_normal,c2_2.low_absolute,c2_2.low_critical,c2_2.low_normal,c2_2.units,o1_0.creator,o1_0.date_activated,o1_0.date_changed,o1_0.date_created,o1_0.date_stopped,o1_0.date_voided,o1_0.form_namespace_and_path,o1_0.fulfiller_comment,o1_0.fulfiller_status,o1_0.instructions,og1_0.order_group_id,og1_0.changed_by,og1_0.creator,og1_0.date_changed,og1_0.date_created,og1_0.date_voided,o",
+   "seconds": 6.67,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "ORD-12",
+   "suite": "ORD",
+   "title": "Order stopped before it was activated",
+   "covers": [
+    "ODV.R2 RC",
+    "ODC=false DRD"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Order.error.dateActivatedAfterDiscontinuedDate"
+    ],
+    "absent": []
+   },
+   "status": "BLOCKED",
+   "detail": [
+    "order to discontinue: 500 {\"error\":{\"message\":\"[JDBC exception executing SQL [(conn=628) Too many tables; MariaDB can only use 61 tables in a join] [select o1_0.encounter_id,o1_0.order_id,case when o1_1.order_id is not null then 1 when o1_2.order_id is not null then 2 when o1_3.order_id is not null then 3 when o1_0.order_id is not null then 0 end,o1_0.accession_number,o1_0.order_action,o1_0.auto_expire_date,o1_0.care_setti"
+   ],
+   "seconds": 6.4,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/order",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "id": "PRG-01",
+   "suite": "PRG",
+   "title": "Enrolled yesterday, not completed",
+   "covers": [
+    "PEC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"2c49cb40-17c0-4832-a2e4-fff0353f7962\",\"patient\":{\"uuid\":\"f48d5522-e42b-43d5-9e5d-40842e4a39a7\",\"display\":\"B1208094127-027 - Test AT1208094127-026\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/f48d5522-e42b-43d5-9e5d-40842e4a39a7\"}]},\"program\":{\"uuid\":\"c3f20963-487e-413e-bda0-0f2913ff5d9f\",\"display\":\"AT PROGRAM 1208094127\",\"name\":\"AT PROGRAM 1208094127\",\"retired\":false,\"allWorkflows\":[{\"uuid\":\"0ad62efa-27f8-4c53-ac56-ba46a8cee3b9\",\"concept\":{\"uuid\":\"1039d432-0397-4526-822e-92c331758af4\",\"display\":\"AT WORKFLOW 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/1039d432-0397-4526-822e-92c331758af4\"}]},\"retired\":false,\"states\":[{\"uuid\":\"6b2f70d0-a077-4544-91c4-216717d2995d\",\"retired\":false,\"concept\":{\"uuid\":\"849cb63f-f9f6-42ca-aeec-28beaaff8477\",\"display\":\"AT STATE-2 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/849cb63f-f9f6-42ca-aeec-28beaaff8477\"}]},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/workflow/0ad62efa-27f8-4c53-ac56-ba46a8cee3b9/state/6b2f70d0-a077-4544-91c4-216717d2995d\"}]},{\"uuid\":\"71d1431b-8d7b-424b-aca2-fd46e3e8d641\",\"retired\":false,\"concept\":{\"uuid\":\"c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc\",\"display\":\"AT STATE-1 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc\"}]},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/wo",
+   "seconds": 4.3,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PRG-02",
+   "suite": "PRG",
+   "title": "Enrolled tomorrow",
+   "covers": [
+    "PEV.R1 RC",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.enrolledDateDateCannotBeInFuture",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnrolled date can't be in future, Please select a date on or before today",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateEnrolled\":[{\"code\":\"error.patientProgram.enrolledDateDateCannotBeInFuture\",\"message\":\"Enrolled date can't be in future, Please select a date on or before today\"}]}}}",
+   "seconds": 4.29,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-03",
+   "suite": "PRG",
+   "title": "Completed tomorrow",
+   "covers": [
+    "PEV.R2 RC",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.completionDateCannotBeInFuture@dateCompleted"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.completionDateCannotBeInFuture",
+    "error.patientProgram.completionDateCannotBeInFuture@dateCompleted"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nCompleted date can't be in future, Please select a date on or before today",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateCompleted\":[{\"code\":\"error.patientProgram.completionDateCannotBeInFuture\",\"message\":\"Completed date can't be in future, Please select a date on or before today\"}]}}}",
+   "seconds": 4.27,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-04",
+   "suite": "PRG",
+   "title": "Completed before enrolled",
+   "covers": [
+    "PEV.R3 RC",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.enrolledDateShouldBeBeforecompletionDate@dateCompleted"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.enrolledDateShouldBeBeforecompletionDate",
+    "error.patientProgram.enrolledDateShouldBeBeforecompletionDate@dateCompleted"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnrolled Date should be before completion Date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateCompleted\":[{\"code\":\"error.patientProgram.enrolledDateShouldBeBeforecompletionDate\",\"message\":\"Enrolled Date should be before completion Date\"}]}}}",
+   "seconds": 4.31,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-05",
+   "suite": "PRG",
+   "title": "Enrolled and completed in the future",
+   "covers": [
+    "PEV.R1 CO",
+    "PEV.R2 CO",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled",
+     "error.patientProgram.completionDateCannotBeInFuture@dateCompleted"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.completionDateCannotBeInFuture",
+    "error.patientProgram.completionDateCannotBeInFuture@dateCompleted",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnrolled date can't be in future, Please select a date on or before today\nCompleted date can't be in future, Please select a date on or before today",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateEnrolled\":[{\"code\":\"error.patientProgram.enrolledDateDateCannotBeInFuture\",\"message\":\"Enrolled date can't be in future, Please select a date on or before today\"}],\"dateCompleted\":[{\"code\":\"error.patientProgram.completionDateCannotBeInFuture\",\"message\":\"Completed date can't be in future, Please select a date on or before today\"}]}}}",
+   "seconds": 4.31,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-06",
+   "suite": "PRG",
+   "title": "All three enrollment violations",
+   "covers": [
+    "PEV.R1 CO",
+    "PEV.R2 CO",
+    "PEV.R3 CO",
+    "PEC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled",
+     "error.patientProgram.completionDateCannotBeInFuture@dateCompleted",
+     "error.patientProgram.enrolledDateShouldBeBeforecompletionDate@dateCompleted"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.patientProgram.completionDateCannotBeInFuture",
+    "error.patientProgram.completionDateCannotBeInFuture@dateCompleted",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture",
+    "error.patientProgram.enrolledDateDateCannotBeInFuture@dateEnrolled",
+    "error.patientProgram.enrolledDateShouldBeBeforecompletionDate",
+    "error.patientProgram.enrolledDateShouldBeBeforecompletionDate@dateCompleted"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnrolled date can't be in future, Please select a date on or before today\nCompleted date can't be in future, Please select a date on or before today\nEnrolled Date should be before completion Date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"dateEnrolled\":[{\"code\":\"error.patientProgram.enrolledDateDateCannotBeInFuture\",\"message\":\"Enrolled date can't be in future, Please select a date on or before today\"}],\"dateCompleted\":[{\"code\":\"error.patientProgram.completionDateCannotBeInFuture\",\"message\":\"Completed date can't be in future, Please select a date on or before today\"},{\"code\":\"error.patientProgram.enrolledDateShouldBeBeforecompletionDate\",\"message\":\"Enrolled Date should be before completion Date\"}]}}}",
+   "seconds": 4.29,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-07",
+   "suite": "PRG",
+   "title": "Completed on the enrollment date",
+   "covers": [
+    "PEC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"b764e2d5-6c33-4f7c-a4cb-4425906c07ac\",\"patient\":{\"uuid\":\"53564315-40b9-43a8-8d4f-1bb2954fe416\",\"display\":\"B1208094127-039 - Test AT1208094127-038\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/53564315-40b9-43a8-8d4f-1bb2954fe416\"}]},\"program\":{\"uuid\":\"c3f20963-487e-413e-bda0-0f2913ff5d9f\",\"display\":\"AT PROGRAM 1208094127\",\"name\":\"AT PROGRAM 1208094127\",\"retired\":false,\"allWorkflows\":[{\"uuid\":\"0ad62efa-27f8-4c53-ac56-ba46a8cee3b9\",\"concept\":{\"uuid\":\"1039d432-0397-4526-822e-92c331758af4\",\"display\":\"AT WORKFLOW 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/1039d432-0397-4526-822e-92c331758af4\"}]},\"retired\":false,\"states\":[{\"uuid\":\"6b2f70d0-a077-4544-91c4-216717d2995d\",\"retired\":false,\"concept\":{\"uuid\":\"849cb63f-f9f6-42ca-aeec-28beaaff8477\",\"display\":\"AT STATE-2 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/849cb63f-f9f6-42ca-aeec-28beaaff8477\"}]},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/workflow/0ad62efa-27f8-4c53-ac56-ba46a8cee3b9/state/6b2f70d0-a077-4544-91c4-216717d2995d\"}]},{\"uuid\":\"71d1431b-8d7b-424b-aca2-fd46e3e8d641\",\"retired\":false,\"concept\":{\"uuid\":\"c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc\",\"display\":\"AT STATE-1 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc\"}]},\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/wo",
+   "seconds": 4.77,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PRG-08",
+   "suite": "PRG",
+   "title": "State ended after it started",
+   "covers": [
+    "PSD.R3 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"state\":{\"uuid\":\"71d1431b-8d7b-424b-aca2-fd46e3e8d641\",\"description\":null,\"retired\":false,\"concept\":{\"uuid\":\"c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc\",\"display\":\"AT STATE-1 1208094127\",\"name\":{\"display\":\"AT STATE-1 1208094127\",\"uuid\":\"11fbbf43-32eb-4b6f-bf31-bf82c5f62622\",\"name\":\"AT STATE-1 1208094127\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"11fbbf43-32eb-4b6f-bf31-bf82c5f62622\",\"display\":\"AT STATE-1 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622\"}]}],\"descriptions\":[],\"mappings\":[],\"answers\":[],\"setMembers\":[],\"attributes\":[],\"li",
+   "seconds": 6.81,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/67dbfa7a-e70e-4da6-a4b4-2d6ef6d70741/state",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PRG-09",
+   "suite": "PRG",
+   "title": "State ended before it started",
+   "covers": [
+    "PSD.R1 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "PatientState.error.endDateCannotBeBeforeStartDate@states"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "PatientState.error.endDateCannotBeBeforeStartDate",
+    "PatientState.error.endDateCannotBeBeforeStartDate@states"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnd date can't be before start date for a patient state",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"states\":[{\"code\":\"PatientState.error.endDateCannotBeBeforeStartDate\",\"message\":\"End date can't be before start date for a patient state\"}]}}}",
+   "seconds": 6.37,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/7f05409c-ff59-44fc-8107-4adfacf5753d/state",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-10",
+   "suite": "PRG",
+   "title": "State with end date but no start date",
+   "covers": [
+    "PSD.R2 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "PatientState.error.endDateCannotBeBeforeStartDate@states"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "PatientState.error.endDateCannotBeBeforeStartDate",
+    "PatientState.error.endDateCannotBeBeforeStartDate@states"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nEnd date can't be before start date for a patient state",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"states\":[{\"code\":\"PatientState.error.endDateCannotBeBeforeStartDate\",\"message\":\"End date can't be before start date for a patient state\"}]}}}",
+   "seconds": 6.4,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/c5a57c7b-7e97-4a1d-bb19-83b61d229df7/state",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "PRG-11",
+   "suite": "PRG",
+   "title": "Open-ended state",
+   "covers": [
+    "PSD.R4 RC"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"state\":{\"uuid\":\"71d1431b-8d7b-424b-aca2-fd46e3e8d641\",\"description\":null,\"retired\":false,\"concept\":{\"uuid\":\"c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc\",\"display\":\"AT STATE-1 1208094127\",\"name\":{\"display\":\"AT STATE-1 1208094127\",\"uuid\":\"11fbbf43-32eb-4b6f-bf31-bf82c5f62622\",\"name\":\"AT STATE-1 1208094127\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"11fbbf43-32eb-4b6f-bf31-bf82c5f62622\",\"display\":\"AT STATE-1 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622\"}]}],\"descriptions\":[],\"mappings\":[],\"answers\":[],\"setMembers\":[],\"attributes\":[],\"li",
+   "seconds": 6.37,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/51cbba9d-cf89-4165-969a-dd2fe8a63e87/state",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "PRG-12",
+   "suite": "PRG",
+   "title": "State ended on its start date",
+   "covers": [
+    "PSD.R3 BV"
+   ],
+   "feas": "API-SEQ",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"state\":{\"uuid\":\"71d1431b-8d7b-424b-aca2-fd46e3e8d641\",\"description\":null,\"retired\":false,\"concept\":{\"uuid\":\"c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc\",\"display\":\"AT STATE-1 1208094127\",\"name\":{\"display\":\"AT STATE-1 1208094127\",\"uuid\":\"11fbbf43-32eb-4b6f-bf31-bf82c5f62622\",\"name\":\"AT STATE-1 1208094127\",\"locale\":\"en\",\"localePreferred\":true,\"conceptNameType\":\"FULLY_SPECIFIED\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622?v=full\"}],\"resourceVersion\":\"1.9\"},\"datatype\":{\"uuid\":\"8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"N/A\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptdatatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f\"}]},\"conceptClass\":{\"uuid\":\"8d492774-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Misc\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/conceptclass/8d492774-c2cc-11de-8d13-0010c6dffd0f\"}]},\"set\":false,\"version\":null,\"retired\":false,\"names\":[{\"uuid\":\"11fbbf43-32eb-4b6f-bf31-bf82c5f62622\",\"display\":\"AT STATE-1 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/concept/c649fd3e-1e26-4a2c-a4fb-ccb8779cb6bc/name/11fbbf43-32eb-4b6f-bf31-bf82c5f62622\"}]}],\"descriptions\":[],\"mappings\":[],\"answers\":[],\"setMembers\":[],\"attributes\":[],\"li",
+   "seconds": 6.37,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/programenrollment/ee880521-1d9c-48c1-b77f-3c8fed6919f1/state",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "REL-01",
+   "suite": "REL",
+   "title": "Relationship with past start before end",
+   "covers": [
+    "RDC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"f15f113a-4617-4894-b343-678615d4929c\",\"display\":\"Test is the Sibling of Test\",\"personA\":{\"uuid\":\"8e35010b-0e3e-4b68-9ea2-8e0eae76fb8d\",\"display\":\"Test AT1208094127-050\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/8e35010b-0e3e-4b68-9ea2-8e0eae76fb8d\"}]},\"relationshipType\":{\"uuid\":\"8d91a01c-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Sibling/Sibling\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationshiptype/8d91a01c-c2cc-11de-8d13-0010c6dffd0f\"}]},\"personB\":{\"uuid\":\"f7ce459e-b108-41a6-962c-c06da2e8ec11\",\"display\":\"Test AT1208094127-051\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f7ce459e-b108-41a6-962c-c06da2e8ec11\"}]},\"voided\":false,\"startDate\":\"2026-11-28T09:00:00.000+0500\",\"endDate\":\"2026-12-03T09:00:00.000+0500\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/f15f113a-4617-4894-b343-678615d4929c\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/f15f113a-4617-4894-b343-678615d4929c?v=full\"}],\"resourceVersion\":\"1.9\"}",
+   "seconds": 2.09,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "REL-02",
+   "suite": "REL",
+   "title": "Relationship starting after it ends",
+   "covers": [
+    "RDV.R1 RC",
+    "RDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Relationship.InvalidEndDate.error"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Relationship.InvalidEndDate.error"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nPlease Select valid End Date which after Start Date",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Relationship.InvalidEndDate.error\",\"message\":\"Please Select valid End Date which after Start Date\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.09,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "REL-03",
+   "suite": "REL",
+   "title": "Relationship starting tomorrow",
+   "covers": [
+    "RDV.R2 RC",
+    "RDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "error.date.future"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "error.date.future"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nCannot be a date in the future",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"error.date.future\",\"message\":\"Cannot be a date in the future\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.06,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "REL-04",
+   "suite": "REL",
+   "title": "Future start after a future end",
+   "covers": [
+    "RDV.R1 CO",
+    "RDV.R2 CO",
+    "RDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Relationship.InvalidEndDate.error",
+     "error.date.future"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Relationship.InvalidEndDate.error",
+    "error.date.future"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nPlease Select valid End Date which after Start Date\nCannot be a date in the future",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[{\"code\":\"Relationship.InvalidEndDate.error\",\"message\":\"Please Select valid End Date which after Start Date\"},{\"code\":\"error.date.future\",\"message\":\"Cannot be a date in the future\"}],\"fieldErrors\":{}}}",
+   "seconds": 2.11,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "REL-05",
+   "suite": "REL",
+   "title": "Relationship starting and ending the same day",
+   "covers": [
+    "RDC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"15d46500-346c-484f-a126-73ca4487c62c\",\"display\":\"Test is the Sibling of Test\",\"personA\":{\"uuid\":\"8e35010b-0e3e-4b68-9ea2-8e0eae76fb8d\",\"display\":\"Test AT1208094127-050\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/8e35010b-0e3e-4b68-9ea2-8e0eae76fb8d\"}]},\"relationshipType\":{\"uuid\":\"8d91a01c-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Sibling/Sibling\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationshiptype/8d91a01c-c2cc-11de-8d13-0010c6dffd0f\"}]},\"personB\":{\"uuid\":\"f7ce459e-b108-41a6-962c-c06da2e8ec11\",\"display\":\"Test AT1208094127-051\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f7ce459e-b108-41a6-962c-c06da2e8ec11\"}]},\"voided\":false,\"startDate\":\"2026-12-03T09:00:00.000+0500\",\"endDate\":\"2026-12-03T09:00:00.000+0500\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/15d46500-346c-484f-a126-73ca4487c62c\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/15d46500-346c-484f-a126-73ca4487c62c?v=full\"}],\"resourceVersion\":\"1.9\"}",
+   "seconds": 2.06,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "REL-06",
+   "suite": "REL",
+   "title": "Relationship without dates",
+   "covers": [
+    "RDC=true RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"1199ddd8-4038-426e-b715-0594a623086a\",\"display\":\"Test is the Sibling of Test\",\"personA\":{\"uuid\":\"8e35010b-0e3e-4b68-9ea2-8e0eae76fb8d\",\"display\":\"Test AT1208094127-050\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/8e35010b-0e3e-4b68-9ea2-8e0eae76fb8d\"}]},\"relationshipType\":{\"uuid\":\"8d91a01c-c2cc-11de-8d13-0010c6dffd0f\",\"display\":\"Sibling/Sibling\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationshiptype/8d91a01c-c2cc-11de-8d13-0010c6dffd0f\"}]},\"personB\":{\"uuid\":\"f7ce459e-b108-41a6-962c-c06da2e8ec11\",\"display\":\"Test AT1208094127-051\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/person/f7ce459e-b108-41a6-962c-c06da2e8ec11\"}]},\"voided\":false,\"startDate\":null,\"endDate\":null,\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/1199ddd8-4038-426e-b715-0594a623086a\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/relationship/1199ddd8-4038-426e-b715-0594a623086a?v=full\"}],\"resourceVersion\":\"1.9\"}",
+   "seconds": 2.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/relationship",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ENC-01",
+   "suite": "ENC",
+   "title": "Encounter inside its own patient's visit",
+   "covers": [
+    "EDC=true DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"98053771-9cf0-4440-a39d-b3862dcc3981\",\"display\":\"AT ENC 1208094127 12/06/2026\",\"encounterDatetime\":\"2026-12-06T09:00:00.000+0500\",\"patient\":{\"uuid\":\"628ae341-5b04-404e-ad61-f50e6ed4ca45\",\"display\":\"B1208094127-053 - Test AT1208094127-052\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/628ae341-5b04-404e-ad61-f50e6ed4ca45\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"c2d50bfb-7fcc-473d-abbe-4c3efb8c5d25\",\"display\":\"AT ENC 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/c2d50bfb-7fcc-473d-abbe-4c3efb8c5d25\"}]},\"obs\":[],\"orders\":[],\"voided\":false,\"visit\":{\"uuid\":\"df2df550-0205-4d28-ab4c-32bb6fdff62a\",\"display\":\"AT VISIT 1208094127 ? - 12/05/2026 09:00\u202fAM\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/visit/df2df550-0205-4d28-ab4c-32bb6fdff62a\"}]},\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/98053771-9cf0-4440-a39d-b3862dcc3981\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/98053771-9cf0-4440-a39d-b3862dcc3981?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 6.55,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ENC-02",
+   "suite": "ENC",
+   "title": "Encounter in another patient's visit",
+   "covers": [
+    "EDV.R1 RC",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.visit.patients.dontMatch@visit"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.visit.patients.dontMatch",
+    "Encounter.visit.patients.dontMatch@visit"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter and the visit it belongs to must both belong to the same patient",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"visit\":[{\"code\":\"Encounter.visit.patients.dontMatch\",\"message\":\"The encounter and the visit it belongs to must both belong to the same patient\"}]}}}",
+   "seconds": 9.08,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ENC-03",
+   "suite": "ENC",
+   "title": "Encounter tomorrow, no visit",
+   "covers": [
+    "EDV.R2 RC",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.datetimeShouldBeBeforeCurrent@encounterDatetime"
+    ],
+    "absent": [
+     "Encounter.visit.patients.dontMatch"
+    ]
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.datetimeShouldBeBeforeCurrent",
+    "Encounter.datetimeShouldBeBeforeCurrent@encounterDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter datetime should be before the current date.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"encounterDatetime\":[{\"code\":\"Encounter.datetimeShouldBeBeforeCurrent\",\"message\":\"The encounter datetime should be before the current date.\"}]}}}",
+   "seconds": 4.26,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ENC-04",
+   "suite": "ENC",
+   "title": "Encounter before the visit started",
+   "covers": [
+    "EDV.R3 RC",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.datetimeShouldBeInVisitDatesRange",
+    "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter datetime should be between the visit start and stop dates.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"encounterDatetime\":[{\"code\":\"Encounter.datetimeShouldBeInVisitDatesRange\",\"message\":\"The encounter datetime should be between the visit start and stop dates.\"}]}}}",
+   "seconds": 6.72,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ENC-05",
+   "suite": "ENC",
+   "title": "Encounter after the visit stopped",
+   "covers": [
+    "EDV.R4 RC",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.datetimeShouldBeInVisitDatesRange",
+    "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter datetime should be between the visit start and stop dates.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"encounterDatetime\":[{\"code\":\"Encounter.datetimeShouldBeInVisitDatesRange\",\"message\":\"The encounter datetime should be between the visit start and stop dates.\"}]}}}",
+   "seconds": 6.38,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  },
+  {
+   "id": "ENC-06",
+   "suite": "ENC",
+   "title": "Past encounter without visit",
+   "covers": [
+    "EDC=true RC"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"1e11af6e-f76b-47b2-967d-0b9b12a4c273\",\"display\":\"AT ENC 1208094127 12/07/2026\",\"encounterDatetime\":\"2026-12-07T09:45:23.000+0500\",\"patient\":{\"uuid\":\"ed0abb48-f504-47b4-8572-5f87f783cdae\",\"display\":\"B1208094127-065 - Test AT1208094127-064\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/ed0abb48-f504-47b4-8572-5f87f783cdae\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"c2d50bfb-7fcc-473d-abbe-4c3efb8c5d25\",\"display\":\"AT ENC 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/c2d50bfb-7fcc-473d-abbe-4c3efb8c5d25\"}]},\"obs\":[],\"orders\":[],\"voided\":false,\"visit\":null,\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/1e11af6e-f76b-47b2-967d-0b9b12a4c273\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/1e11af6e-f76b-47b2-967d-0b9b12a4c273?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 4.32,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ENC-07",
+   "suite": "ENC",
+   "title": "Encounter exactly at the visit start",
+   "covers": [
+    "EDC=true BV"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "accepted"
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 201,
+   "codes": [],
+   "error_text": "",
+   "reads": {},
+   "response": "{\"uuid\":\"a0ed2e75-8438-4538-a91b-cf659280d1d5\",\"display\":\"AT ENC 1208094127 12/05/2026\",\"encounterDatetime\":\"2026-12-05T09:00:00.000+0500\",\"patient\":{\"uuid\":\"c227ea5d-5319-47d7-b42f-79467f89c25b\",\"display\":\"B1208094127-067 - Test AT1208094127-066\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/patient/c227ea5d-5319-47d7-b42f-79467f89c25b\"}]},\"location\":null,\"form\":null,\"encounterType\":{\"uuid\":\"c2d50bfb-7fcc-473d-abbe-4c3efb8c5d25\",\"display\":\"AT ENC 1208094127\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encountertype/c2d50bfb-7fcc-473d-abbe-4c3efb8c5d25\"}]},\"obs\":[],\"orders\":[],\"voided\":false,\"visit\":{\"uuid\":\"5bce661a-12fc-4436-891f-ba70984cc725\",\"display\":\"AT VISIT 1208094127 ? - 12/05/2026 09:00\u202fAM\",\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/visit/5bce661a-12fc-4436-891f-ba70984cc725\"}]},\"encounterProviders\":[],\"diagnoses\":[],\"links\":[{\"rel\":\"self\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/a0ed2e75-8438-4538-a91b-cf659280d1d5\"},{\"rel\":\"full\",\"uri\":\"http://localhost:8081/openmrs/ws/rest/v1/encounter/a0ed2e75-8438-4538-a91b-cf659280d1d5?v=full\"}],\"resourceVersion\":\"2.2\"}",
+   "seconds": 6.44,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 201
+    }
+   ]
+  },
+  {
+   "id": "ENC-08",
+   "suite": "ENC",
+   "title": "Other patient's visit and after its stop",
+   "covers": [
+    "EDV.R1 CO",
+    "EDV.R4 CO",
+    "EDC=false DRD"
+   ],
+   "feas": "API",
+   "expect": {
+    "outcome": "rejected",
+    "reasons": [
+     "Encounter.visit.patients.dontMatch@visit",
+     "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime"
+    ],
+    "absent": []
+   },
+   "status": "PASS",
+   "detail": [],
+   "http": 400,
+   "codes": [
+    "Encounter.datetimeShouldBeInVisitDatesRange",
+    "Encounter.datetimeShouldBeInVisitDatesRange@encounterDatetime",
+    "Encounter.visit.patients.dontMatch",
+    "Encounter.visit.patients.dontMatch@visit"
+   ],
+   "error_text": "Invalid Submission\nwebservices.rest.error.invalid.submission\nThe encounter and the visit it belongs to must both belong to the same patient\nThe encounter datetime should be between the visit start and stop dates.",
+   "reads": {},
+   "response": "{\"error\":{\"message\":\"Invalid Submission\",\"code\":\"webservices.rest.error.invalid.submission\",\"globalErrors\":[],\"fieldErrors\":{\"visit\":[{\"code\":\"Encounter.visit.patients.dontMatch\",\"message\":\"The encounter and the visit it belongs to must both belong to the same patient\"}],\"encounterDatetime\":[{\"code\":\"Encounter.datetimeShouldBeInVisitDatesRange\",\"message\":\"The encounter datetime should be between the visit start and stop dates.\"}]}}}",
+   "seconds": 8.66,
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/patient",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/visit",
+     "status": 201
+    },
+    {
+     "method": "POST",
+     "path": "/encounter",
+     "status": 400
+    }
+   ]
+  }
+ ]
+}

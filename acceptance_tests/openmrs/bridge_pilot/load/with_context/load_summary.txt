@@ -1,0 +1,33 @@
+source: openmrs_merged.db
+target database: openmrs_bridge
+mode: with_context
+id offset: 1000000000; day 0 = 2026-12-08 (evaluationTime 0)
+insert passes: 2
+rows: 280, loaded: 227, rejected: 0, not loaded: 53
+
+concept_datatype         loaded   1  rejected   0  not loaded   5
+concept_class            loaded   6  rejected   0  not loaded   0
+users                    loaded   0  rejected   0  not loaded  48
+person                   loaded  43  rejected   0  not loaded   0
+concept                  loaded  40  rejected   0  not loaded   0
+concept_name             loaded  16  rejected   0  not loaded   0
+concept_numeric          loaded  11  rejected   0  not loaded   0
+drug                     loaded   2  rejected   0  not loaded   0
+location                 loaded   1  rejected   0  not loaded   0
+care_setting             loaded   4  rejected   0  not loaded   0
+encounter_type           loaded   1  rejected   0  not loaded   0
+order_type               loaded   4  rejected   0  not loaded   0
+patient_identifier_type  loaded  18  rejected   0  not loaded   0
+program                  loaded   1  rejected   0  not loaded   0
+program_workflow         loaded   1  rejected   0  not loaded   0
+program_workflow_state   loaded   4  rejected   0  not loaded   0
+patient                  loaded  15  rejected   0  not loaded   0
+provider                 loaded   4  rejected   0  not loaded   0
+encounter                loaded   4  rejected   0  not loaded   0
+patient_program          loaded   4  rejected   0  not loaded   0
+patient_state            loaded   4  rejected   0  not loaded   0
+patient_identifier       loaded  17  rejected   0  not loaded   0
+orders                   loaded   4  rejected   0  not loaded   0
+obs                      loaded  22  rejected   0  not loaded   0
+
+rejection reasons (count, reason, rows):
